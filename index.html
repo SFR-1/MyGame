@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>تحدّي المجلس - فقرات إضافية</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#1c1b22;--red:#b3202a;--teal:#0f6e66;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17161d;--card:#24222c;--ink:#f1eff5;--red:#e4555e;--teal:#43b5a9}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17161d;--card:#24222c;--ink:#f1eff5;--red:#e4555e;--teal:#43b5a9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px Tajawal,sans-serif;text-align:center}
+.sadu{height:18px;background:conic-gradient(from 45deg,var(--red) 25%,var(--ink) 0 50%,var(--red) 0 75%,var(--card) 0) 0 0/18px 18px}
+main{max-width:760px;margin:auto;padding:16px 16px 40px}
+h1,h2,.num{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;margin:8px}
+h1{font-size:2.6rem}
+button,input{font:800 1rem Tajawal,sans-serif;border-radius:8px;border:2px solid var(--ink);padding:10px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+button:disabled{opacity:.25;cursor:default}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.team{background:var(--card);border-top:6px solid var(--c);padding:8px;border-radius:8px}
+.team.on{outline:3px solid var(--c)}
+.team .num{font-size:2.4rem;color:var(--c)}
+.cat{margin-top:14px}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side{display:flex;gap:6px}
+.side button{flex:1;border-color:var(--c);padding:10px 2px}
+.box{background:var(--card);border-radius:12px;padding:24px 16px;margin-top:16px}
+.q{font-size:1.5rem;font-weight:800;line-height:1.7}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+input{width:100%;margin:6px 0}
+.q-picture{width:min(340px,100%);margin:14px auto 10px;padding:8px;border-radius:14px;background:linear-gradient(145deg,#f7f8fb,#e6eaf1);border:1px solid #d4d9e2;box-shadow:0 4px 14px #00000012;overflow:hidden}
+.q-picture svg{display:block;width:100%;height:auto;max-height:230px;object-fit:contain}
+.q-picture.external{background:linear-gradient(145deg,#f7f8fb,#e6eaf1);min-height:150px;display:flex;align-items:center;justify-content:center}
+.external-image{width:100%;min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:.95rem;color:#4c5665}
+.external-photo-link{display:block;width:100%}
+.q-picture.external img{display:block;width:100%;height:210px;object-fit:contain;border-radius:9px}
+.image-credit{display:block;font-size:.72rem;margin:2px 0 0;color:#596579;text-decoration:underline}
+.external-fallback{display:block;padding:20px 8px;color:#135ea8;text-decoration:underline;font-size:1rem;font-weight:800}
+.bank-count{font-size:1.05rem;font-weight:800;color:var(--teal);margin:10px 0}
+.picture-prompt{margin:6px auto 2px;font-size:1.18rem;font-weight:800}
+.added-topic{display:flex;align-items:center;justify-content:center;gap:14px;max-width:560px;margin:12px auto;padding:18px;border-radius:14px;background:linear-gradient(135deg,#f4f7fb,#e5edf5);color:#1c2630;border:1px solid #d4dce5}
+.added-topic span{font-size:2.4rem;line-height:1}
+.added-topic div{font-size:1.18rem;font-weight:800;line-height:1.7}
+.media-card{max-width:560px;margin:14px auto;padding:16px;border-radius:14px;background:linear-gradient(135deg,#f6f0ff,#e8f1fa);border:1px solid #d8d0e8;color:#252338}
+.media-card p{font-size:1.08rem;font-weight:800;line-height:1.6;margin:0 0 12px}
+.media-card small{display:block;margin-top:9px;color:#5d6070;font-size:.82rem;line-height:1.6}
+.media-player-wrap{display:none;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden;margin:10px 0}
+.media-player-wrap>div{width:100%;height:100%;min-height:190px}
+.media-url-label{display:block;text-align:right;font-weight:800;font-size:.92rem;margin:12px 0 5px}
+.media-url-input{width:100%;direction:ltr;text-align:left;margin:4px 0 8px;border:1px solid #8792a5;border-radius:8px;padding:11px;background:#fff;color:#1c1b22;font:500 .92rem Arial,sans-serif}
+.media-time-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px 0}.media-time-field{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:800}.media-time-input{width:76px!important;margin:0!important;padding:8px!important;text-align:center;background:#fff!important;color:#1c1b22!important;border:1px solid #8792a5!important;border-radius:8px!important;font:700 .95rem Arial,sans-serif!important;direction:ltr}.media-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.media-card button{border:0;border-radius:8px;padding:10px 14px;background:#0f6e66;color:#fff;font:800 .92rem Tajawal,sans-serif}
+.media-card button.secondary{background:#475569}
+.media-card button:disabled{opacity:.45}
+.media-status{font-size:.84rem;color:#374151;margin-top:9px;min-height:24px;line-height:1.5}
+.media-card .media-continue-button{background:#9a4d13}
+.media-card .media-start-button{background:#0f6e66}
+.media-card button[hidden]{display:none!important}
+.category-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;text-align:right;margin:10px 0 16px;font-size:.91rem}
+.category-counts span{padding:5px 7px;background:var(--bg);border-radius:7px}
+@media(max-width:420px){.category-counts{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:no-preference){.q-picture{animation:pictureIn .22s ease-out}@keyframes pictureIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+
+.media-player-wrap{display:block!important;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden;margin:10px 0}
+.media-player-wrap>div{width:100%;height:100%;min-height:190px}
+.media-sound-frame-wrap{display:flex;justify-content:center;align-items:center;min-height:150px;margin:8px auto}
+.media-sound-embed{width:220px;height:160px;max-width:100%;border:0;border-radius:10px;background:#fff;overflow:hidden}
+.media-card .media-replay-button{background:#475569}
+.media-card .media-continue-button{background:#9a4d13}
+.media-card .media-status{font-size:.94rem;font-weight:800;margin-top:8px;color:#23554d}
+#local-file-warning{max-width:760px;margin:12px auto 0;padding:12px 14px;border:1px solid #d79a28;border-radius:10px;background:#fff7df;color:#6b4300;font-weight:800;line-height:1.7;text-align:center}
+@media(prefers-color-scheme:dark){#local-file-warning{background:#3a2d13;color:#ffe3a1;border-color:#8f6b21}}
+</style>
+</head>
+<body>
+<div class="sadu"></div>
+<div style="position:fixed;left:8px;bottom:0;padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px));font-size:.8rem;opacity:.7;pointer-events:auto;user-select:none;touch-action:manipulation" id="sfr">صنعت من قبل <bdi>SFR</bdi></div>
+<main id="app"></main>
+<script>
+const DATA={
+"جغرافيا":[["ما عاصمة أستراليا؟","كانبرا"],["ما أكبر محيط في العالم؟","المحيط الهادئ"],["في أي دولة تقع مدينة مراكش؟","المغرب"],["ما المضيق الذي يفصل المغرب عن إسبانيا؟","مضيق جبل طارق"],["ما عاصمة كندا؟","أوتاوا"],["ما أصغر دولة في العالم مساحةً؟","الفاتيكان"]],
+"السعودية":[["ما عاصمة المملكة العربية السعودية؟","الرياض"],["ما لون العلم السعودي؟","أخضر"],["في أي منطقة تقع واحة الأحساء؟","المنطقة الشرقية"],["في أي محافظة يقع موقع الحِجر الأثري؟","العُلا"],["في أي عام أُعلن توحيد المملكة باسمها الحالي؟","1932م"],["ما اسم أول بئر أنتجت النفط بكميات تجارية في المملكة؟","بئر الدمام رقم 7 (بئر الخير)"]],
+"علوم":[["ما الغاز الذي تمتصه النباتات في البناء الضوئي؟","ثاني أكسيد الكربون"],["ما أقرب كوكب إلى الشمس؟","عطارد"],["ما الرمز الكيميائي للذهب؟","Au"],["كم عدد عظام الإنسان البالغ؟","206"],["ما أصلب مادة طبيعية معروفة من هذه: الحديد، الألماس، الكوارتز؟","الألماس"],["ما العنصر الأكثر وفرة في الكون؟","الهيدروجين"]],
+"منوعات":[["كم عدد لاعبي فريق كرة القدم داخل الملعب؟","11"],["كم يوماً في السنة الكبيسة؟","366"],["كم عدد ألوان قوس قزح المتعارف عليها؟","7"],["كم عدد أضلاع الشكل السداسي؟","6"],["في أي عام هبط الإنسان على القمر أول مرة؟","1969"],["في أي مدينة أقيمت أول ألعاب أولمبية حديثة عام 1896؟","أثينا"]],
+"أفلام":[["ما اسم الأسد الصغير بطل فيلم «الأسد الملك»؟","سيمبا"],["ما اسم راعي البقر في فيلم Toy Story؟","وودي"],["ما اسم مدرسة السحر في أفلام هاري بوتر؟","هوغوورتس"],["من أخرج فيلم Titanic؟","جيمس كاميرون"],["من أخرج فيلم Inception؟","كريستوفر نولان"],["ما المعدن الخيالي المصنوع منه درع كابتن أمريكا في أفلام مارفل؟","الفيبرانيوم"]],
+"ألعاب":[["ما اسم السبّاك بطل ألعاب نينتندو الشهيرة؟","ماريو"],["في أي لعبة تبني عالمك بالمكعبات وتهرب من «الكريبر»؟","ماينكرافت"],["ما اسم أخي ماريو؟","لويجي"],["ما الشركة المعروفة بتطوير سلسلة GTA؟","روكستار"],["ما اسم البطل الذي تتحكم به عادةً في سلسلة The Legend of Zelda؟","لينك"],["ما اسم بطل سلسلة God of War؟","كريتوس"]],
+"أنمي":[["من قائد طاقم قبعة القش في «ون بيس»؟","لوفي"],["ما الاسم الحقيقي للمحقق كونان؟","شينيتشي كودو (سينشي)"],["ما اسم الوحش ذي الذيول التسعة المختوم داخل ناروتو؟","كوراما"],["من بطل أنمي «هجوم العمالقة»؟","إيرين ييغر"],["من مؤلف قصة مانغا Death Note؟","تسوغومي أوبا"],["من مبتكر مانغا «القناص» (Hunter x Hunter)؟","يوشيهيرو توغاشي"]],
+"سيارات":[["ما الشركة التي تصنع سيارة كامري؟","تويوتا"],["ما الشركة التي شعارها أربع حلقات متشابكة؟","أودي"],["ما الحيوان الظاهر في شعار فيراري؟","الحصان"],["من أي دولة شركة فولفو؟","السويد"],["ما الشركة التي تنتج سيارة 911 الشهيرة؟","بورشه"],["من صاحب الشركة التي اشتهرت بإنتاج سيارة Model T؟","هنري فورد"]]};
+let cats;
+const EX={"جغرافيا": ["ما عاصمة مصر؟|القاهرة~ما عاصمة اليابان؟|طوكيو~في أي قارة تقع البرازيل؟|أمريكا الجنوبية~ما عاصمة فرنسا؟|باريس", "ما عاصمة تركيا؟|أنقرة~ما أكبر دولة في العالم مساحةً؟|روسيا~ما عاصمة سلطنة عُمان؟|مسقط~في أي دولة يقع برج بيزا المائل؟|إيطاليا", "ما عاصمة النرويج؟|أوسلو~ما أعمق بحيرة في العالم؟|بحيرة بايكال~ما عاصمة نيوزيلندا؟|ويلينغتون~ما أطول سلسلة جبال على اليابسة؟|جبال الأنديز"], "السعودية": ["ما العملة الرسمية للمملكة؟|الريال السعودي~في أي مدينة يقع المسجد الحرام؟|مكة المكرمة~في أي مدينة يقع المسجد النبوي؟|المدينة المنورة~ما الشجرة الظاهرة في شعار المملكة؟|النخلة", "متى يوافق اليوم الوطني السعودي؟|23 سبتمبر~متى يوافق يوم التأسيس؟|22 فبراير~ما المدينة الملقبة بعروس البحر الأحمر؟|جدة~ما عاصمة منطقة عسير؟|أبها", "في أي عام استعاد الملك عبدالعزيز الرياض؟|1902~ما الحي التاريخي في الدرعية المسجل في اليونسكو؟|حي الطريف~في أي منطقة تقع بحيرة دومة الجندل؟|الجوف~كم عدد المناطق الإدارية في المملكة؟|13~في أي عام أُطلقت رؤية 2030؟|2016"], "علوم": ["ما الرمز الكيميائي للماء؟|H2O~ما الكوكب المعروف بالكوكب الأحمر؟|المريخ~ما العضو الذي يضخ الدم في الجسم؟|القلب~عند أي درجة مئوية يتجمد الماء النقي (في الضغط العادي)؟|صفر", "ما أكبر كوكب في المجموعة الشمسية؟|المشتري~ما أكبر عضو في جسم الإنسان؟|الجلد~ما الغاز الأكثر وفرة في الغلاف الجوي؟|النيتروجين~ما الرمز الكيميائي للحديد؟|Fe", "ما وحدة قياس المقاومة الكهربائية؟|الأوم~ما الجزء المسؤول عن إنتاج الطاقة في الخلية؟|الميتوكوندريا~من اكتشف البنسلين؟|ألكسندر فلمنج~ما العدد الذري للكربون؟|6~ما أصغر عظمة في جسم الإنسان؟|عظمة الركاب"], "منوعات": ["كم دقيقة في الساعة؟|60~كم شهراً في السنة؟|12~ما لون ناتج خلط الأزرق والأصفر في الرسم؟|الأخضر~كم ضلعاً للمثلث؟|3", "كم سنة في القرن؟|100~ما اللغة الرسمية في البرازيل؟|البرتغالية~كم قطعة شطرنج لكل لاعب في البداية؟|16~ما العملة الرسمية في اليابان؟|الين", "من رسم لوحة «ليلة النجوم»؟|فان جوخ~كم مفتاحاً في البيانو القياسي؟|88~ما الرقم الروماني L؟|50~من مؤلف مسرحية «هاملت»؟|شكسبير"], "أفلام": ["ما اسم الغول الأخضر بطل فيلم كرتوني شهير؟|شريك~ما اسم السمكة الصغيرة المفقودة في فيلم بيكسار؟|نيمو~ما اسم شخصية باتمان الحقيقية؟|بروس واين~ما اسم رجل الثلج في فيلم Frozen؟|أولاف", "ما اسم سيارة السباق الحمراء بطلة فيلم Cars؟|لايتنينغ ماكوين~من مثّل شخصية جاك سبارو؟|جوني ديب~ما اسم الفأر الطباخ في فيلم Ratatouille؟|ريمي~من أدى دور Iron Man في أفلام مارفل؟|روبرت داوني جونيور", "من أخرج فيلم Jurassic Park؟|ستيفن سبيلبرغ~ما اسم الكوكب الذي تدور عليه أحداث Avatar؟|باندورا~ما اسم الكمبيوتر الذكي في فيلم 2001: A Space Odyssey؟|HAL 9000~من أخرج فيلم الرسالة؟|مصطفى العقاد~ما أول فيلم طويل من إنتاج بيكسار؟|Toy Story"], "ألعاب": ["ما لون القنفذ Sonic؟|أزرق~ما اسم الشخصية الصفراء التي تأكل النقاط في المتاهة؟|باك مان~ما الشركة المصنعة لجهاز PlayStation؟|سوني~ما الرياضة في لعبة EA Sports FC؟|كرة القدم", "ما اسم الأميرة التي ينقذها ماريو عادة؟|بيتش~ما الشركة المصنعة لجهاز Xbox؟|مايكروسوفت~ما اسم لعبة تركيب القطع المتساقطة الشهيرة؟|تتريس~ما الشركة المطورة للعبة Fortnite؟|إيبك قيمز", "ما اسم البطلة في سلسلة Tomb Raider؟|لارا كروفت~ما اسم بطل Red Dead Redemption 2؟|آرثر مورغان~ما الشركة المطورة للعبة Elden Ring؟|فروم سوفتوير~من مبتكر لعبة Minecraft الأصلي؟|ماركوس بيرسون (نوتش)~ما اسم مدينة أحداث GTA V؟|لوس سانتوس"], "أنمي": ["ما اسم الفأر الكهربائي الأصفر رفيق آش؟|بيكاتشو~ما اسم بطل أنمي دراغون بول؟|غوكو~ما الرياضة في أنمي «الكابتن ماجد»؟|كرة القدم~ما لون بدلة ناروتو المشهورة؟|برتقالي", "ما اسم أخ ساسكي الأكبر؟|إيتاشي~ما اسم سياف طاقم قبعة القش؟|زورو~ما اسم أخت تانجيرو في Demon Slayer؟|نيزوكو~ما اسم صديق غون المقرب في «القناص»؟|كيلوا", "ما اسم الشينيغامي صاحب الدفتر الذي التقطه لايت؟|ريوك~ما اسم بطل Fullmetal Alchemist؟|إدوارد إلريك~من مبتكر مانغا «ون بيس»؟|إييتشيرو أودا~ما اسم بطل أنمي Bleach؟|إيتشيغو كوروساكي"], "سيارات": ["ما الشركة المصنعة لسيارة موستانج؟|فورد~من أي دولة شركة تويوتا؟|اليابان~من أي دولة شركة مرسيدس؟|ألمانيا~كم إطاراً أساسياً في السيارة العادية؟|4", "ما الشركة المالكة لعلامة لكزس؟|تويوتا~ما الحيوان في شعار لامبورغيني؟|الثور~من أي دولة شركة هيونداي؟|كوريا الجنوبية~ما الشركة المصنعة لسيارة باترول؟|نيسان", "إلى ماذا يرمز اختصار ABS؟|نظام منع انغلاق المكابح~ما العلامة الفاخرة التابعة لنيسان؟|إنفينيتي~من أي دولة نشأت شركة رولز رويس؟|بريطانيا~ما الشركة المصنعة لسيارة كورفيت؟|شيفروليه"]};
+let G;const seen=new Set();
+const deal=k=>[0,1,2].flatMap(l=>{
+ const normal=DATA[k].slice(2*l,2*l+2).concat(EX[k][l].split("~").map(x=>x.split("|")));
+ const regular=mix(normal).sort((a,b)=>(seen.has(a[0])?1:0)-(seen.has(b[0])?1:0))[0];
+ const visualQuestion=mix([...VQ[k][l]])[0];
+ return mix([regular,visualQuestion]);
+});
+const svg=b=>`<svg viewBox="0 0 6 4" style="display:block;width:220px;max-width:100%;margin:10px auto;outline:1px solid #888">${b}</svg>`,R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const V=(...c)=>svg(c.map((k,i)=>R(i*2,0,2,4,k)).join("")),H=(...c)=>svg(c.map((k,i)=>R(0,i*4/c.length,6,4/c.length,k)).join(""));
+const flag=s=>"علم أي دولة هذا؟"+s,em=e=>`ما اسم الفيلم؟<span style="display:block;font-size:3.5rem">${e}</span>`;
+const cross=(bg,c)=>svg(R(0,0,6,4,bg)+R(1.7,0,.75,4,c)+R(0,1.6,6,.8,c));
+const F={
+"اليابان":svg(R(0,0,6,4,"#fff")+'<circle cx="3" cy="2" r="1.2" fill="#bc002d"/>'),
+"فرنسا":V("#0055a4","#fff","#ef4135"),"إيطاليا":V("#009246","#fff","#ce2b37"),"ألمانيا":H("#000","#d00","#fc0"),
+"السويد":cross("#006aa7","#fecc00"),"هولندا":H("#ae1c28","#fff","#21468b"),"أوكرانيا":H("#0057b7","#ffd700"),"بولندا":H("#fff","#dc143c"),
+"فنلندا":cross("#fff","#003580"),"النمسا":H("#ed2939","#fff","#ed2939"),"تايلاند":H("#a51931","#f4f5f8","#2d2a4a","#2d2a4a","#f4f5f8","#a51931"),"نيجيريا":V("#008751","#fff","#008751")};
+const fq=Object.entries(F).map(([n,v])=>[flag(v),n]);
+DATA["أعلام"]=[0,1,4,5,8,9].map(i=>fq[i]);
+EX["أعلام"]=[2,6,10].map(i=>fq.slice(i,i+2).map(x=>x.join("|")).join("~"));
+DATA["إيموجي"]=[[em("🦁👑"),"الأسد الملك"],[em("🕷️👨"),"سبايدرمان"],[em("🚢🧊💔"),"Titanic"],[em("🐠🔍🌊"),"البحث عن نيمو"],[em("🐀👨‍🍳🇫🇷"),"Ratatouille"],[em("🎈🏠👴"),"Up"]];
+EX["إيموجي"]=[em("❄️👸⛄")+"|Frozen",em("🦖🏝️🚙")+"|Jurassic Park",em("🧙‍♂️💍🌋")+"|سيد الخواتم"];
+[0,1,2].forEach(l=>EX["أفلام"][l]+="~"+DATA["إيموجي"].slice(2*l,2*l+2).map(x=>x.join("|")).concat(EX["إيموجي"][l]).join("~"));
+delete DATA["إيموجي"];delete EX["إيموجي"];
+Object.entries({"جغرافيا": ["ما عاصمة الأردن؟|عمّان~ما عاصمة إسبانيا؟|مدريد", "ما عاصمة كوريا الجنوبية؟|سيول~في أي قارة تقع صحراء أتاكاما؟|أمريكا الجنوبية", "ما عاصمة كازاخستان؟|أستانا~ما الدولة التي تضم أكبر عدد من الجزر؟|السويد"], "السعودية": ["ما رمز الاتصال الدولي للمملكة؟|966~على أي بحر تقع مدينة الدمام؟|الخليج العربي", "ما المدينة المشهورة بمهرجان الورد؟|الطائف~ما عاصمة منطقة القصيم؟|بريدة", "ما أشهر جبل في حائل يرتبط بحاتم الطائي وقومه؟|جبل أجا (أو سلمى)~ما اسم المشروع المستقبلي الكبير في منطقة تبوك؟|نيوم"], "علوم": ["كم عدد حواس الإنسان الأساسية؟|5~ما النجم الأقرب إلى الأرض؟|الشمس", "ما الكوكب المشهور بحلقاته الواضحة؟|زحل~ما العملية التي يتحول بها السائل إلى بخار؟|التبخر", "ما الرمز الكيميائي للصوديوم؟|Na~كم عدد الكروموسومات في الخلية الجسدية للإنسان؟|46"], "منوعات": ["كم يوماً في الأسبوع؟|7~كم ساعة في اليوم؟|24", "كم مربعاً في رقعة الشطرنج؟|64~ما المعدن السائل في درجة حرارة الغرفة؟|الزئبق", "كم عدد أوتار الكمان؟|4~ما الرقم الروماني C؟|100"], "أفلام": ["ما اسم دمية رائد الفضاء في Toy Story؟|باز يطير~ما لون بشرة الجني في فيلم علاء الدين الكرتوني؟|أزرق", "ما اسم القرد صديق علاء الدين؟|أبو~ما اسم شرير فيلم الأسد الملك؟|سكار", "من أخرج فيلم Interstellar؟|كريستوفر نولان~من أدى دور Forrest Gump؟|توم هانكس"], "ألعاب": ["ما اللعبة التي تنتهي غالباً بعبارة Victory Royale؟|Fortnite~ما لون ديناصور ماريو «يوشي» المعتاد؟|أخضر", "ما الشركة المصنعة لجهاز Switch؟|نينتندو~ما اسم الكرة التي تُلتقط بها مخلوقات بوكيمون؟|بوكي بول", "ما الشركة المطورة للعبة The Witcher 3؟|CD Projekt Red~في أي عقد صدرت لعبة تتريس لأول مرة؟|الثمانينيات"], "أنمي": ["ما اسم القط الأزرق الآلي الشهير؟|دورايمون (عبقور)~ما اسم قرية ناروتو؟|قرية الورق (كونوها)", "ما اسم ابن غوكو الأكبر؟|غوهان~ما الرياضة في أنمي Haikyu؟|الكرة الطائرة", "من مبتكر مانغا دراغون بول؟|أكيرا تورياما~من مبتكر مانغا ناروتو؟|ماساشي كيشيموتو"], "سيارات": ["من أي دولة شركة فيراري؟|إيطاليا~ما لون إشارة المرور التي تعني قف؟|أحمر", "ما الشركة المصنعة لسيارة سيفيك؟|هوندا~ما الشركة المصنعة لسيارة لاندكروزر؟|تويوتا", "من أي دولة شركة رينو؟|فرنسا~ما الشركة المالكة لعلامة بوغاتي قبل شراكة ريماك عام 2021؟|فولكس فاجن"]}).forEach(([k,v])=>v.forEach((t,l)=>EX[k][l]+="~"+t));
+[[V("#000","#fdda24","#ef3340"),"بلجيكا",cross("#c8102e","#fff"),"الدنمارك"],[V("#169b62","#fff","#ff883e"),"أيرلندا",svg(R(0,0,6,4,"#006a4e")+'<circle cx="2.7" cy="2" r="1.2" fill="#f42a41"/>'),"بنغلاديش"],[H("#0072ce","#000","#fff"),"إستونيا",H("#fff","#00966e","#d62612"),"بلغاريا"]].forEach((a,l)=>EX["أعلام"][l]+="~"+flag(a[0])+"|"+a[1]+"~"+flag(a[2])+"|"+a[3]);
+Object.entries({"جغرافيا": ["ما عاصمة العراق؟|بغداد~ما عاصمة المغرب؟|الرباط~ما عاصمة إيطاليا؟|روما~ما عاصمة بريطانيا؟|لندن~في أي قارة تقع مصر أساساً؟|أفريقيا", "ما عاصمة اليونان؟|أثينا~ما عاصمة الصين؟|بكين~ما النهر الذي يمر في لندن؟|التايمز~ما عاصمة الأرجنتين؟|بوينس آيرس~في أي دولة تقع مدينة البندقية؟|إيطاليا", "ما عاصمة أيسلندا؟|ريكيافيك~ما عاصمة بيرو؟|ليما~ما عاصمة كينيا؟|نيروبي~ما عاصمة فنلندا؟|هلسنكي~ما أكبر جزيرة في العالم؟|غرينلاند~ما عاصمة أوروغواي؟|مونتيفيديو"], "السعودية": ["ما لغة المملكة الرسمية؟|العربية~ما الطائر الجارح المشهور في هواية القنص بالمملكة؟|الصقر~ما المشروب الذي يقدم مع التمر للضيف عادة؟|القهوة السعودية~في أي مدينة يقع برج المملكة؟|الرياض~في أي مدينة تقع نافورة الملك فهد؟|جدة", "ما عاصمة منطقة جازان؟|جازان~ما جزر البحر الأحمر التابعة لجازان المشهورة؟|جزر فرسان~في أي مدينة يقع مركز «إثراء»؟|الظهران~ما اسم شركة النفط الوطنية؟|أرامكو~ما اسم الرقصة الشعبية التي تؤدى بالسيوف؟|العرضة", "في أي عام تأسست الدولة السعودية الأولى؟|1727~من أول ملك خلف الملك عبدالعزيز؟|الملك سعود~في أي مدينة ينظم سوق عكاظ؟|الطائف~ما أول موقع سعودي سجل في قائمة التراث العالمي؟|الحِجر~ما عاصمة منطقة الحدود الشمالية؟|عرعر~ما عاصمة منطقة الجوف؟|سكاكا"], "علوم": ["ما الحيوان الذي ينتج العسل (من الحشرات)؟|النحل~ما الغاز الذي نحتاجه للتنفس؟|الأكسجين~كم عدد كواكب المجموعة الشمسية؟|8~ما الجزء الذي يمتص الماء في النبات؟|الجذور~ما العضو المسؤول عن التفكير؟|الدماغ", "ما الرمز الكيميائي للفضة؟|Ag~عند أي درجة مئوية يغلي الماء عند مستوى البحر؟|100~ما أبعد كوكب عن الشمس؟|نبتون~ما العضو الذي ينقي الدم من الفضلات ويكوّن البول؟|الكلية~ما القوة التي تجذب الأجسام نحو الأرض؟|الجاذبية", "ما الرمز الكيميائي للبوتاسيوم؟|K~ما وحدة قياس القوة؟|النيوتن~كم عدد أسنان الإنسان البالغ مع أضراس العقل؟|32~ما العدد الذري للأكسجين؟|8~ما أكبر أقمار كوكب زحل؟|تيتان~ما الرمز الكيميائي للرصاص؟|Pb"], "منوعات": ["كم إصبعاً في اليدين؟|10~ما فصل السنة الذي يأتي بعد الشتاء؟|الربيع~كم ثانية في الدقيقة؟|60~ما الشهر الهجري الذي نصوم فيه؟|رمضان~كم ضلعاً للمربع؟|4", "ما أول شهر في السنة الهجرية؟|محرم~كم يوماً في السنة العادية؟|365~ما الشكل ذو الأضلاع الثمانية؟|المثمن~كم غراماً في الكيلوغرام؟|1000~ما العملة الرسمية في بريطانيا؟|الجنيه الإسترليني", "ما العملة الرسمية في سويسرا؟|الفرنك السويسري~من مؤلف رواية «البؤساء»؟|فيكتور هوغو~كم عدد مجموع زوايا المثلث بالدرجات؟|180~ما أصغر عدد أولي؟|2~من مؤلف كتاب «البخلاء»؟|الجاحظ~ما الرقم الروماني D؟|500"], "أفلام": ["ما الحيوان في فيلم Kung Fu Panda؟|الباندا~ما اسم الأميرة في علاء الدين؟|ياسمين~ما اسم صديقة ميكي ماوس؟|ميني~من البطل الذي يطلق خيوط العنكبوت؟|سبايدرمان~ما لون هالك؟|أخضر", "ما اسم السمكة الزرقاء كثيرة النسيان في Finding Nemo؟|دوري~ما اسم الأخت الكبرى في Frozen؟|إلسا~ما اسم عدو هاري بوتر الأكبر؟|فولدمورت~ما اسم مدينة باتمان؟|غوثام~من أدى دور البطولة في Home Alone؟|ماكولي كولكين", "من أخرج فيلم The Godfather؟|فرانسيس فورد كوبولا~من أدى دور الجوكر في The Dark Knight؟|هيث ليدجر~ما أول فيلم في سلسلة Star Wars صدوراً؟|A New Hope~من ألّف موسيقى Interstellar؟|هانز زيمر~من أخرج فيلم Psycho؟|ألفريد هيتشكوك~ما الفيلم الكوري الفائز بأوسكار أفضل فيلم؟|Parasite"], "ألعاب": ["ما لون قبعة ماريو؟|أحمر~كم لاعباً يلعب الشطرنج في المباراة؟|2~في لعبة Angry Birds ما الذي نطلقه؟|الطيور~ما الحيوان في لعبة Snake الشهيرة؟|الثعبان~ما الأداة المستخدمة للتعدين في Minecraft؟|المعول", "ما الشركة المطورة للعبة FIFA سابقاً؟|EA~ما اسم عدو ماريو الرئيسي؟|باوزر~في لعبة Among Us ماذا يسمى الخائن؟|المحتال (Impostor)~ما اللعبة التي يشتهر فيها طور «الباتل رويال» بخريطة إيرانغل؟|ببجي~ما الشركة المطورة للعبة Call of Duty: Modern Warfare؟|إنفينيتي وارد", "ما الشركة المطورة للعبة Dark Souls؟|فروم سوفتوير~من مبتكر شخصية ماريو؟|شيغيرو مياموتو~ما اسم بطل سلسلة Metal Gear Solid؟|سوليد سنيك~ما اسم بطل سلسلة Halo؟|ماستر تشيف~من مبتكر لعبة تتريس؟|أليكسي باجيتنوف~ما اسم بطلة The Last of Us Part II؟|إيلي"], "أنمي": ["ما الفاكهة التي أكلها لوفي اشتهرت بأنها تجعل جسمه؟|مطاطياً~ما لون شعر ناروتو؟|أصفر~ما الذي يجمعه غوكو ورفاقه لتحقيق الأمنيات؟|كرات التنين~ما مهنة كونان؟|محقق~ما اسم مدرب بيكاتشو؟|آش", "ما اسم معلم ناروتو في الفريق السابع؟|كاكاشي~ما اسم طبيب طاقم قبعة القش؟|تشوبر~ما اسم بطل Demon Slayer؟|تانجيرو~ما اسم بطل My Hero Academia؟|ميدوريا إيزوكو~ما اسم أمير السايان المنافس لغوكو؟|فيجيتا", "من مبتكر مانغا المحقق كونان؟|غوشو أوياما~من أخرج فيلم Spirited Away؟|هاياو ميازاكي~ما اسم الاستوديو الذي أنتج My Neighbor Totoro؟|جيبلي~من مبتكر مانغا Attack on Titan؟|هاجيمي إيساياما~ما اسم بطل Code Geass؟|لولوش~من مبتكر مانغا Bleach؟|تيتي كوبو"], "سيارات": ["ما الجزء الذي نمسكه لتوجيه السيارة؟|المقود~ما الوقود الأكثر شيوعاً في السيارات؟|البنزين~من أي دولة شركة نيسان؟|اليابان~من أي دولة شركة BMW؟|ألمانيا", "ما الشركة المصنعة لسيارة أكورد؟|هوندا~من أي دولة شركة كيا؟|كوريا الجنوبية~ما الشركة المصنعة لسيارة تاهو؟|شيفروليه~من أي دولة شركة جاكوار نشأت؟|بريطانيا~ما الشركة المالكة لعلامة جينيسيس؟|هيونداي", "من أي دولة علامة سكودا؟|التشيك~ما الشركة المصنعة لسيارة GT-R؟|نيسان~من مؤسس شركة فيراري؟|إنزو فيراري~ما نوع محرك مازدا الدوار الشهير؟|وانكل~من أي دولة شركة داسيا؟|رومانيا~في أي مدينة ألمانية مقر بورشه؟|شتوتغارت"]}).forEach(([k,v])=>v.forEach((t,l)=>EX[k][l]+="~"+t));
+["من أنا؟ أحلم أن أصير ملك القراصنة وألبس قبعة قش.|لوفي~من أنا؟ محقق ذكي صغر جسمي بعد ما شربت سماً.|كونان~من أنا؟ نينجا أحلم أن أصير الهوكاجي.|ناروتو","من أنا؟ أقاتل بثلاثة سيوف وأضيع الطريق دائماً.|زورو~من أنا؟ أحمل أختي في صندوق على ظهري.|تانجيرو~من أنا؟ أمير السايان وأغار من قوة غوكو.|فيجيتا","من أنا؟ محقق عبقري أحب الحلويات وأجلس بطريقة غريبة، وأطارد كيرا.|L (إل)~من أنا؟ كيميائي بذراع معدنية وأزعل إذا قالوا إني قصير.|إدوارد إلريك~من أنا؟ قائد فرقة الاستطلاع المشهور بهوسه بالنظافة.|ليفاي"].forEach((t,l)=>EX["أنمي"][l]+="~"+t);
+["من أنا؟ شعري واقف وأحب الأكل والقتال، وضربتي المشهورة الكاميهاميها.|غوكو~من أنا؟ طبيب صغير على شكل رنة في طاقم قبعة القش.|تشوبر~من أنا؟ أحمل في فمي قطعة خيزران وأخي يحميني.|نيزوكو","من أنا؟ معلم أغطي وجهي وأقرأ كتابي دائماً، وعندي شارينغان.|كاكاشي~من أنا؟ طباخ أقاتل برجولي وأحمي يدي للطبخ.|سانجي~من أنا؟ بطل أصلع أهزم أعدائي بلكمة واحدة.|سايتاما","من أنا؟ طالب متفوق وجدت دفتراً وقررت أغيّر العالم.|لايت ياغامي~من أنا؟ من عائلة قتلة مأجورين وشعري أبيض وصديقي غون.|كيلوا~من أنا؟ أقوى ساحر جوجوتسو وأغطي عيني.|غوجو ساتورو~من أنا؟ أبدت عشيرتي وأخفيت الحقيقة عن أخي الأصغر.|إيتاشي"].forEach((t,l)=>EX["أنمي"][l]+="~"+t);
+// أسئلة مصوّرة مدمجة: لا تعتمد على صور خارجية أو روابط قد تتعطل.
+const picture=(body,bg="#f5f7fb")=>`<div class="q-picture"><svg viewBox="0 0 320 190" role="img" aria-label="صورة للتخمين" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="190" rx="12" fill="${bg}"/>${body}</svg></div>`;
+const visual=(body,prompt,bg)=>picture(body,bg)+`<div class="picture-prompt">${prompt}</div>`;
+const VQ={
+"جغرافيا":[
+ [
+  [visual('<path d="M160 22 L118 166 H202 Z" fill="#b96b35"/><path d="M145 60 H175 M136 91 H184 M127 122 H193 M118 166 H202" stroke="#6d3c25" stroke-width="5"/><path d="M150 22 L142 60 M170 22 L178 60" stroke="#6d3c25" stroke-width="3"/><rect x="108" y="166" width="104" height="8" rx="3" fill="#76513b"/>','ما اسم هذا المعلم؟'), 'برج إيفل'],
+  [visual('<path d="M76 146 H244 L229 132 H91 Z" fill="#c49b6c"/><path d="M105 132 Q160 35 215 132 Z" fill="#f5f0e5" stroke="#b99b76" stroke-width="4"/><path d="M132 132 Q160 82 188 132" fill="#d8c6a9"/><path d="M143 75 Q160 47 177 75" fill="#d9c8ad" stroke="#b99b76" stroke-width="3"/><path d="M151 146 V112 Q160 98 169 112 V146" fill="#9b7754"/><path d="M65 151 H255" stroke="#6a9a68" stroke-width="5"/>','ما اسم هذا المعلم؟'), 'تاج محل']
+ ],
+ [
+  [visual('<g transform="rotate(-8 150 100)"><path d="M105 160 L122 37 L183 37 L202 160 Z" fill="#d8c5a5" stroke="#987d5c" stroke-width="4"/><path d="M122 37 L183 37 L174 20 L132 20 Z" fill="#b89d79"/><path d="M118 75 H188 M113 108 H194 M108 141 H198" stroke="#9b805d" stroke-width="4"/><path d="M140 160 V120 H166 V160" fill="#7a6046"/></g>','ما اسم البرج المائل الشهير؟'), 'برج بيزا'],
+  [visual('<path d="M56 147 L160 42 L264 147 Z" fill="#c99b59" stroke="#8c6436" stroke-width="4"/><path d="M160 42 V147" stroke="#e5c18a" stroke-width="4"/><path d="M56 147 H264" stroke="#8c6436" stroke-width="5"/><path d="M130 147 V119 Q160 92 190 119 V147" fill="#73502e"/>','ما اسم هذا المعلم الأثري؟'), 'الأهرامات']
+ ],
+ [
+  [visual('<path d="M65 140 Q160 126 255 140 L245 154 H75 Z" fill="#c2b49a"/><path d="M104 132 V78 L160 38 L216 78 V132 Z" fill="#d7d0c1" stroke="#9e9588" stroke-width="4"/><path d="M93 80 H227 M115 80 V132 M142 80 V132 M178 80 V132 M205 80 V132" stroke="#9e9588" stroke-width="5"/><path d="M150 38 V23 H170 V38" fill="#c0b6a5"/>','ما اسم هذا المدرج التاريخي؟'), 'الكولوسيوم'],
+  [visual('<path d="M140 70 H180 V120 H140 Z" fill="#6f8f9f"/><path d="M130 70 H190 L180 55 H140 Z" fill="#87a2ad"/><path d="M145 55 L160 22 L175 55 Z" fill="#8b9da8"/><path d="M145 115 L110 145 H210 L175 115 Z" fill="#8a9da5"/><path d="M160 22 V8 M153 8 H167" stroke="#9b7850" stroke-width="5"/><path d="M160 120 V160 M140 130 L120 158 M180 130 L200 158" stroke="#9b7850" stroke-width="5"/><path d="M104 160 H216" stroke="#6b95a5" stroke-width="4"/>','ما اسم التمثال الشهير في نيويورك؟'), 'تمثال الحرية']
+ ],
+ ],
+"السعودية":[
+ [
+  [visual('<path d="M72 58 L160 28 L248 58 V146 H72 Z" fill="#141a1a" stroke="#a7a7a7" stroke-width="3"/><rect x="72" y="60" width="176" height="12" fill="#c6a34a"/><path d="M90 146 H230" stroke="#fff" stroke-width="5"/><path d="M118 104 Q160 94 202 104" stroke="#fff" stroke-width="3" fill="none"/><path d="M128 116 H192" stroke="#fff" stroke-width="3"/>','ما اسم هذا المكان المقدس؟'), 'الكعبة المشرفة'],
+  [visual('<path d="M86 152 L101 72 H219 L234 152 Z" fill="#4b626e"/><path d="M101 72 L160 30 L219 72 Z" fill="#78929f"/><path d="M145 30 L160 12 L175 30" fill="#a9bac1"/><rect x="148" y="91" width="24" height="61" fill="#d9e2e5"/><path d="M160 12 V152" stroke="#dbe3e5" stroke-width="3"/><path d="M68 155 H252" stroke="#788a92" stroke-width="5"/>','ما اسم البرج الموجود في الرياض؟'), 'برج المملكة']
+ ],
+ [
+  [visual('<path d="M35 145 Q55 80 110 90 Q138 28 190 66 Q244 78 285 145 Z" fill="#bd8b56"/><path d="M115 143 Q160 65 205 143" fill="#70523a"/><path d="M35 145 H285" stroke="#816044" stroke-width="5"/><path d="M132 145 V118 Q160 83 188 118 V145" fill="#3a2f26"/>','في أي منطقة يقع هذا التكوين الصخري الشهير؟'), 'العُلا'],
+  [visual('<path d="M50 120 Q80 35 125 70 Q160 15 195 70 Q245 34 270 120 L250 150 H70 Z" fill="#8eaaad"/><path d="M75 128 Q100 80 125 110 Q160 65 190 110 Q220 80 245 128" fill="#dce7e4"/><path d="M100 150 V120 M220 150 V120" stroke="#718d8b" stroke-width="5"/><path d="M70 153 H250" stroke="#8a9d8d" stroke-width="5"/>','ما اسم المركز الثقافي في الظهران؟'), 'إثراء']
+ ],
+ [
+  [visual('<rect x="42" y="32" width="236" height="126" rx="8" fill="#087a45"/><path d="M105 95 Q160 75 215 95" stroke="#fff" stroke-width="4" fill="none"/><path d="M130 112 H190" stroke="#fff" stroke-width="4"/><path d="M160 56 V128" stroke="#fff" stroke-width="3"/><path d="M152 49 Q160 32 168 49 M147 45 Q160 18 173 45" stroke="#fff" stroke-width="3" fill="none"/><path d="M115 130 H205" stroke="#fff" stroke-width="4"/>','ما الدولة صاحبة هذا العلم؟'), 'المملكة العربية السعودية'],
+  [visual('<path d="M50 150 L50 103 L82 78 L114 103 V150 Z M119 150 V91 L156 63 L193 91 V150 Z M199 150 V107 L237 81 L275 107 V150 Z" fill="#b77a45" stroke="#87572f" stroke-width="4"/><path d="M50 109 H114 M119 98 H193 M199 114 H275" stroke="#e2b982" stroke-width="5"/><rect x="145" y="117" width="24" height="33" fill="#5c402b"/>','ما اسم الحي التاريخي في الدرعية؟'), 'حي الطريف']
+ ]
+ ],
+"علوم":[
+ [
+  [visual('<circle cx="145" cy="92" r="42" fill="#d7a84b"/><path d="M69 90 Q156 8 254 88 Q160 170 69 90 Z" fill="none" stroke="#8e7ab8" stroke-width="13"/><path d="M69 90 Q156 8 254 88" fill="none" stroke="#c4b6df" stroke-width="5"/><circle cx="145" cy="92" r="42" fill="#d7a84b"/><path d="M121 66 Q145 48 166 64 M123 117 Q146 136 170 116" stroke="#b27e37" stroke-width="5" fill="none"/>','ما اسم هذا الكوكب؟'), 'زحل'],
+  [visual('<circle cx="160" cy="92" r="45" fill="#d84f45"/><path d="M130 60 L145 40 L164 66 L182 48 L198 74 L184 93 L204 118 L179 139 L158 116 L137 137 L115 110 L136 91 Z" fill="#e88b54"/><path d="M150 62 Q160 35 173 62 Q185 91 162 117 Q140 142 147 160" stroke="#fff0d5" stroke-width="5" fill="none"/>','ما اسم الكوكب الأحمر؟'), 'المريخ']
+ ],
+ [
+  [visual('<path d="M95 35 C220 55 100 130 220 155" stroke="#d44b56" stroke-width="9" fill="none"/><path d="M220 35 C100 55 220 130 100 155" stroke="#3a80c2" stroke-width="9" fill="none"/><g stroke="#8a93a5" stroke-width="3"><path d="M115 48 L205 48 M110 72 L210 72 M110 96 L210 96 M110 120 L210 120 M115 144 L205 144"/></g>','ما اسم هذا التركيب الحيوي؟'), 'الحمض النووي DNA'],
+  [visual('<path d="M160 42 C125 68 102 90 116 122 C130 156 184 158 205 125 C224 93 190 65 160 42 Z" fill="#d64b57" stroke="#a32e3b" stroke-width="4"/><path d="M160 55 V139 M130 82 L160 100 L190 82 M125 117 L160 105 L195 118" stroke="#f8c6c8" stroke-width="5" fill="none"/><path d="M145 42 Q150 25 160 26 Q170 25 175 42" stroke="#8a4250" stroke-width="5" fill="none"/>','ما اسم هذا العضو؟'), 'القلب']
+ ],
+ [
+  [visual('<path d="M110 45 V105 Q110 145 160 145 Q210 145 210 105 V45" stroke="#cc3547" stroke-width="25" fill="none" stroke-linecap="round"/><path d="M110 45 V105 Q110 145 160 145 Q210 145 210 105 V45" stroke="#285c9d" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M110 45 V25 M210 45 V25" stroke="#555" stroke-width="7"/>','ما اسم هذه الأداة المغناطيسية؟'), 'المغناطيس'],
+  [visual('<circle cx="160" cy="95" r="12" fill="#f0a83c"/><ellipse cx="160" cy="95" rx="91" ry="34" fill="none" stroke="#4677b9" stroke-width="5"/><ellipse cx="160" cy="95" rx="91" ry="34" transform="rotate(60 160 95)" fill="none" stroke="#d4545c" stroke-width="5"/><ellipse cx="160" cy="95" rx="91" ry="34" transform="rotate(120 160 95)" fill="none" stroke="#439b79" stroke-width="5"/><circle cx="245" cy="95" r="7" fill="#4677b9"/><circle cx="116" cy="23" r="7" fill="#d4545c"/>','ما النموذج الذي يوضّح بنية الذرة؟'), 'النموذج الذري']
+ ]
+ ],
+"منوعات":[
+ [
+  [visual('<circle cx="160" cy="96" r="65" fill="#fff" stroke="#222" stroke-width="5"/><path d="M160 31 L178 76 L225 65 L194 101 L220 144 L169 125 L134 161 L137 112 L91 88 L143 83 Z" fill="#1c1c1c"/><circle cx="160" cy="96" r="18" fill="#fff"/>','ما اسم هذه الرياضة؟'), 'كرة القدم'],
+  [visual('<circle cx="160" cy="96" r="67" fill="#e47b2d" stroke="#713b1e" stroke-width="4"/><path d="M160 29 Q115 95 160 163 M160 29 Q205 95 160 163 M96 68 Q160 110 224 68 M96 124 Q160 82 224 124" stroke="#4f3227" stroke-width="5" fill="none"/>','ما اسم هذه الكرة الرياضية؟'), 'كرة السلة']
+ ],
+ [
+  [visual('<path d="M160 27 L194 66 L180 115 L140 115 L126 66 Z" fill="#d6b06f" stroke="#75562f" stroke-width="4"/><path d="M126 66 H194 M140 115 L120 157 H200 L180 115" fill="#c39a59" stroke="#75562f" stroke-width="4"/><path d="M146 157 V174 M174 157 V174" stroke="#75562f" stroke-width="7"/>','ما القطعة الشطرنجية الظاهرة؟'), 'الملك'],
+  [visual('<rect x="55" y="56" width="210" height="96" rx="8" fill="#262b34"/><g fill="#fff"><rect x="70" y="120" width="20" height="26"/><rect x="94" y="120" width="20" height="26"/><rect x="118" y="120" width="20" height="26"/><rect x="142" y="120" width="20" height="26"/><rect x="166" y="120" width="20" height="26"/><rect x="190" y="120" width="20" height="26"/><rect x="214" y="120" width="20" height="26"/></g><g fill="#111"><rect x="84" y="104" width="13" height="24"/><rect x="108" y="104" width="13" height="24"/><rect x="156" y="104" width="13" height="24"/><rect x="180" y="104" width="13" height="24"/><rect x="204" y="104" width="13" height="24"/></g>','ما اسم هذه الآلة الموسيقية؟'), 'البيانو']
+ ],
+ [
+  [visual('<circle cx="160" cy="95" r="66" fill="#fff" stroke="#253447" stroke-width="6"/><path d="M160 33 V95 L205 119" stroke="#253447" stroke-width="7" stroke-linecap="round"/><path d="M160 44 V51 M211 95 H204 M160 147 V139 M109 95 H116" stroke="#253447" stroke-width="5"/>','ما الأداة التي تقيس الوقت؟'), 'الساعة'],
+  [visual('<path d="M70 144 Q160 28 250 144" fill="none" stroke="#4487b7" stroke-width="13"/><path d="M95 125 L160 42 L225 125" fill="none" stroke="#d9a94c" stroke-width="8"/><circle cx="160" cy="94" r="27" fill="#e5e9ef" stroke="#526678" stroke-width="4"/><path d="M160 94 L160 76 M160 94 L176 101" stroke="#526678" stroke-width="4"/>','ما الأداة التي تحدد الاتجاهات؟'), 'البوصلة']
+ ]
+ ],
+"أفلام":[
+ [
+  [visual('<circle cx="128" cy="97" r="34" fill="none" stroke="#222" stroke-width="8"/><circle cx="196" cy="97" r="34" fill="none" stroke="#222" stroke-width="8"/><path d="M162 96 H162 M151 96 L144 96 M177 96 L184 96" stroke="#222" stroke-width="8"/><path d="M156 57 L169 28 L183 60" stroke="#c73a35" stroke-width="7" fill="none"/>','من أي سلسلة أفلام اشتهرت هذه النظارة؟'), 'هاري بوتر'],
+  [visual('<path d="M45 123 L110 123 L130 86 H216 L257 122 L276 143 H40 Z" fill="#334d69" stroke="#172a3f" stroke-width="4"/><path d="M130 86 L149 57 H197 L216 86" fill="#9eb5c6" stroke="#334d69" stroke-width="4"/><circle cx="92" cy="143" r="18" fill="#222"/><circle cx="230" cy="143" r="18" fill="#222"/><path d="M48 125 H270" stroke="#e9eff5" stroke-width="5"/>','ما اسم الفيلم الذي تظهر فيه هذه السفينة؟'), 'Titanic']
+ ],
+ [
+  [visual('<path d="M158 22 L180 63 L224 70 L192 101 L200 147 L160 126 L120 147 L128 101 L96 70 L140 63 Z" fill="#68a9d6" stroke="#22557e" stroke-width="4"/><path d="M160 44 V132" stroke="#fff" stroke-width="4"/><path d="M128 101 H192" stroke="#fff" stroke-width="4"/>','من أي سلسلة سينمائية يشتهر هذا السيف الضوئي؟'), 'حرب النجوم'],
+  [visual('<circle cx="160" cy="95" r="62" fill="#f4d24b" stroke="#ad8a21" stroke-width="5"/><circle cx="160" cy="95" r="43" fill="none" stroke="#fff6b8" stroke-width="7"/><path d="M160 38 L160 152" stroke="#d6ad2d" stroke-width="4"/>','ما اسم السلسلة التي يدور محورها حول هذا الخاتم؟'), 'سيد الخواتم']
+ ],
+ [
+  [visual('<path d="M65 140 L85 98 L130 83 L153 55 L209 62 L241 94 L267 110 L263 143 Z" fill="#d5d9df" stroke="#515e6b" stroke-width="5"/><circle cx="111" cy="143" r="21" fill="#232a31"/><circle cx="111" cy="143" r="9" fill="#aab5bd"/><circle cx="226" cy="143" r="21" fill="#232a31"/><circle cx="226" cy="143" r="9" fill="#aab5bd"/><path d="M152 56 L175 32 L205 62" fill="#d5d9df" stroke="#515e6b" stroke-width="4"/>','ما اسم فيلم الرسوم المتحركة الذي تدور أحداثه حول سيارات السباق؟'), 'Cars'],
+  [visual('<path d="M160 27 L190 55 L190 103 Q190 145 160 162 Q130 145 130 103 V55 Z" fill="#e7b83f" stroke="#78521d" stroke-width="5"/><path d="M160 43 V142" stroke="#78521d" stroke-width="4"/><path d="M142 80 Q160 66 178 80" stroke="#78521d" stroke-width="4" fill="none"/>','ما اسم الفيلم الذي يظهر فيه هذا الدرع؟'), 'هاري بوتر']
+ ]
+ ],
+"ألعاب":[
+ [
+  [visual('<path d="M90 47 L224 47 L264 143 L160 175 L56 143 Z" fill="#8a5a32" stroke="#4c3826" stroke-width="5"/><path d="M90 47 L160 18 L224 47 L160 78 Z" fill="#69a94c" stroke="#456d35" stroke-width="4"/><path d="M160 78 V175 M90 47 V143 L160 175 M224 47 V143 L160 175" fill="none" stroke="#5b412b" stroke-width="5"/><path d="M56 143 L160 175 L264 143" stroke="#493321" stroke-width="5"/>','في أي لعبة تظهر هذه المكعبات؟'), 'ماينكرافت'],
+  [visual('<circle cx="150" cy="95" r="67" fill="#ffdb36"/><path d="M155 95 L214 60 A67 67 0 0 1 214 130 Z" fill="#f5f7fb"/><circle cx="166" cy="67" r="8" fill="#222"/>','ما اسم هذه الشخصية في ألعاب الأركيد؟'), 'باك مان']
+ ],
+ [
+  [visual('<path d="M83 79 Q160 25 237 79 L226 130 Q160 158 94 130 Z" fill="#d83b36" stroke="#812a2b" stroke-width="5"/><path d="M83 79 Q160 53 237 79" stroke="#fff" stroke-width="7"/><circle cx="160" cy="104" r="15" fill="#fff"/><path d="M145 104 H175 M160 89 V119" stroke="#d83b36" stroke-width="5"/>','ما اسم بطل هذه السلسلة من ألعاب نينتندو؟'), 'ماريو'],
+  [visual('<path d="M160 30 L189 82 H131 Z M109 94 L138 146 H80 Z M211 94 L240 146 H182 Z" fill="#e7c64c" stroke="#926d1e" stroke-width="5"/>','ما اسم سلسلة الألعاب التي يرتبط بها هذا الرمز؟'), 'The Legend of Zelda']
+ ],
+ [
+  [visual('<path d="M87 138 Q72 95 107 69 L126 28 L148 54 L163 16 L181 54 L207 31 L218 72 Q249 94 230 138 Z" fill="#2874c9" stroke="#164a82" stroke-width="5"/><circle cx="143" cy="100" r="8" fill="#fff"/><circle cx="182" cy="100" r="8" fill="#fff"/><path d="M148 122 Q163 133 180 121" stroke="#fff" stroke-width="4" fill="none"/>','من هذه الشخصية في ألعاب الفيديو؟'), 'سونيك'],
+  [visual('<path d="M160 32 Q115 28 102 75 L102 143 Q160 166 218 143 V75 Q205 28 160 32 Z" fill="#d94d43" stroke="#8b302d" stroke-width="5"/><rect x="139" y="89" width="42" height="45" rx="8" fill="#dbe5eb"/><path d="M132 32 L188 32" stroke="#fff" stroke-width="8"/>','ما اسم اللعبة التي تظهر فيها هذه الشخصية الفضائية؟'), 'Among Us']
+ ]
+ ],
+"أنمي":[
+ [
+  [visual('<path d="M108 81 L93 37 L136 54 L151 25 L172 53 L212 33 L205 73 L228 91 L215 118 L105 118 Z" fill="#20242a"/><circle cx="160" cy="101" r="43" fill="#efc49e"/><path d="M104 80 Q160 45 216 80 L230 63 Q222 34 186 39 L174 20 L155 40 L131 25 L128 45 Q95 42 90 66 Z" fill="#d5a343" stroke="#7d5c2b" stroke-width="4"/><path d="M95 75 Q160 58 225 75" stroke="#b6322e" stroke-width="12"/><circle cx="145" cy="100" r="4" fill="#222"/><circle cx="176" cy="100" r="4" fill="#222"/><path d="M145 116 Q160 124 175 116" stroke="#9e4e49" stroke-width="3" fill="none"/><path d="M146 124 L142 132" stroke="#9b4a45" stroke-width="4"/><path d="M107 147 Q160 126 213 147 L232 190 H88 Z" fill="#c93c36"/>','من هذه الشخصية؟'), 'لوفي'],
+  [visual('<path d="M101 83 L80 48 L117 56 L121 22 L148 49 L166 16 L185 51 L221 31 L206 72 L235 87 L214 113 H104 Z" fill="#e9a72d" stroke="#a76a20" stroke-width="4"/><circle cx="160" cy="100" r="42" fill="#efc49e"/><rect x="115" y="62" width="90" height="17" rx="5" fill="#344c68"/><rect x="135" y="62" width="50" height="17" rx="4" fill="#aab5bb"/><path d="M137 103 L149 107 M171 107 L184 103" stroke="#292929" stroke-width="4"/><path d="M126 112 L145 118 M124 121 L144 125 M176 118 L195 112 M176 125 L196 121" stroke="#9a5b48" stroke-width="3"/><path d="M110 147 Q160 127 210 147 L235 190 H85 Z" fill="#e87523"/>','من هذه الشخصية؟'), 'ناروتو']
+ ],
+ [
+  [visual('<path d="M98 82 L77 37 L122 55 L143 17 L161 51 L183 14 L190 55 L236 34 L213 85 Z" fill="#202128" stroke="#111" stroke-width="4"/><circle cx="160" cy="100" r="43" fill="#efc39a"/><path d="M119 93 Q160 75 201 93" stroke="#222" stroke-width="6" fill="none"/><circle cx="145" cy="104" r="5" fill="#222"/><circle cx="176" cy="104" r="5" fill="#222"/><path d="M125 148 Q160 130 195 148 L222 190 H98 Z" fill="#e66b22"/><path d="M131 149 L160 176 L189 149" fill="#2463a0"/>','من هذه الشخصية؟'), 'غوكو'],
+  [visual('<path d="M105 81 L92 46 L127 55 L146 23 L163 49 L188 25 L200 59 L227 48 L215 90 Z" fill="#e7e9ef"/><circle cx="160" cy="102" r="43" fill="#efc8a9"/><rect x="112" y="91" width="96" height="17" rx="8" fill="#151c2a"/><path d="M108 146 Q160 128 212 146 L227 190 H93 Z" fill="#202b45"/><path d="M132 146 L145 190 M188 146 L175 190" stroke="#4c6388" stroke-width="8"/>','من هذه الشخصية ذات الشعر الأبيض والعصابة السوداء؟'), 'غوجو ساتورو']
+ ],
+ [
+  [visual('<path d="M95 88 L103 50 L136 61 L153 30 L174 59 L208 46 L220 89 Z" fill="#3b2627"/><circle cx="160" cy="101" r="42" fill="#efc5a4"/><path d="M117 70 L203 70 L203 104 L117 104 Z" fill="#263c30"/><path d="M117 70 L145 70 L145 104 L117 104 Z M173 70 L203 70 L203 104 L173 104 Z" fill="#3e6548"/><path d="M150 111 L160 124 L170 111" stroke="#a45b4e" stroke-width="4" fill="none"/><path d="M95 145 H225 L248 190 H72 Z" fill="#35684a"/><path d="M98 150 L126 190 M142 150 L170 190 M184 150 L212 190" stroke="#d5d5cf" stroke-width="8"/>','من هذه الشخصية؟'), 'تانجيرو'],
+  [visual('<path d="M104 78 Q160 22 216 78 L207 108 H113 Z" fill="#263b55"/><path d="M110 75 Q160 50 210 75" fill="#e2b13f" stroke="#715626" stroke-width="5"/><circle cx="160" cy="104" r="42" fill="#efc59f"/><circle cx="143" cy="103" r="13" fill="none" stroke="#252c36" stroke-width="5"/><circle cx="177" cy="103" r="13" fill="none" stroke="#252c36" stroke-width="5"/><path d="M156 103 H164" stroke="#252c36" stroke-width="5"/><path d="M145 126 Q160 132 175 126" stroke="#9b5046" stroke-width="3" fill="none"/><path d="M105 147 Q160 128 215 147 L236 190 H84 Z" fill="#344c75"/><path d="M143 145 L160 160 L177 145" fill="#d13a39"/>','من هذه الشخصية؟'), 'كونان']
+ ]
+ ],
+"سيارات":[
+ [
+  [visual('<circle cx="91" cy="95" r="32" fill="none" stroke="#252a30" stroke-width="9"/><circle cx="137" cy="95" r="32" fill="none" stroke="#252a30" stroke-width="9"/><circle cx="183" cy="95" r="32" fill="none" stroke="#252a30" stroke-width="9"/><circle cx="229" cy="95" r="32" fill="none" stroke="#252a30" stroke-width="9"/>','لأي شركة سيارات يعود هذا الشعار؟'), 'أودي'],
+  [visual('<path d="M45 125 Q65 112 84 105 L112 79 Q143 62 202 75 L237 96 L269 111 L278 132 H43 Z" fill="#e1e5e9" stroke="#374553" stroke-width="5"/><path d="M112 81 Q145 66 193 79 L218 101 H91 Z" fill="#7894a6" stroke="#374553" stroke-width="4"/><circle cx="94" cy="135" r="19" fill="#202a32"/><circle cx="94" cy="135" r="8" fill="#b7c2ca"/><circle cx="232" cy="135" r="19" fill="#202a32"/><circle cx="232" cy="135" r="8" fill="#b7c2ca"/><path d="M45 125 H278" stroke="#374553" stroke-width="4"/>','ما اسم طراز هذه السيارة الرياضية؟'), 'بورشه 911']
+ ],
+ [
+  [visual('<circle cx="160" cy="95" r="67" fill="#fff" stroke="#222" stroke-width="9"/><circle cx="160" cy="95" r="48" fill="none" stroke="#222" stroke-width="5"/><path d="M160 29 L160 95 L218 129" stroke="#222" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M160 95 L102 129" stroke="#222" stroke-width="9" stroke-linecap="round"/>','لأي شركة سيارات يعود هذا الشعار؟'), 'مرسيدس بنز'],
+  [visual('<path d="M78 48 H242 L258 75 V146 H62 V75 Z" fill="#d9e0e5" stroke="#374553" stroke-width="5"/><rect x="91" y="65" width="138" height="35" rx="5" fill="#7893a6"/><rect x="105" y="105" width="110" height="26" rx="3" fill="#2a343d"/><path d="M126 105 V131 M143 105 V131 M160 105 V131 M177 105 V131 M194 105 V131" stroke="#d9e0e5" stroke-width="4"/><circle cx="99" cy="146" r="17" fill="#202a32"/><circle cx="221" cy="146" r="17" fill="#202a32"/><path d="M61 83 H259" stroke="#fff" stroke-width="5"/>','ما اسم طراز هذه السيارة الرياضية متعددة الاستخدامات؟'), 'تويوتا لاندكروزر']
+ ],
+ [
+  [visual('<path d="M86 49 Q160 19 234 49 V141 Q160 172 86 141 Z" fill="#f3cf36" stroke="#222" stroke-width="6"/><path d="M160 62 L181 75 L173 97 L196 105 L177 117 L183 135 L154 124 L135 138 L139 113 L119 100 L143 88 Z" fill="#242424"/><path d="M125 70 L195 70" stroke="#fff3ad" stroke-width="4"/>','لأي شركة سيارات يعود هذا الشعار؟'), 'فيراري'],
+  [visual('<path d="M39 125 Q57 115 80 111 L111 82 Q145 61 205 74 L242 96 L276 111 L282 133 H37 Z" fill="#d8dde2" stroke="#303c48" stroke-width="5"/><path d="M112 83 Q150 65 202 78 L227 101 H92 Z" fill="#64839b" stroke="#303c48" stroke-width="4"/><circle cx="91" cy="137" r="19" fill="#20262c"/><circle cx="91" cy="137" r="8" fill="#b5c2ca"/><circle cx="235" cy="137" r="19" fill="#20262c"/><circle cx="235" cy="137" r="8" fill="#b5c2ca"/><path d="M39 125 H282" stroke="#303c48" stroke-width="4"/>','ما اسم طراز هذه السيارة الرياضية؟'), 'فورد موستانج']
+ ]
+ ],
+"أعلام":[
+ [ [flag(F["اليابان"]),"اليابان"], [flag(F["فرنسا"]),"فرنسا"] ],
+ [ [flag(F["ألمانيا"]),"ألمانيا"], [flag(F["إيطاليا"]),"إيطاليا"] ],
+ [ [flag(F["السويد"]),"السويد"], [flag(F["هولندا"]),"هولندا"] ]
+ ]
+};
+
+
+// 162 سؤالاً إضافياً: 18 سؤالاً لكل فئة من الفئات التسع، موزعة على مستويات النقاط.
+const BONUS={
+"جغرافيا":[
+ [
+  ["ما عاصمة البرتغال؟","لشبونة"],["ما عاصمة سويسرا؟","برن"],["ما عاصمة المكسيك؟","مكسيكو سيتي"],["في أي دولة تقع مدينة كيوتو؟","اليابان"],["ما البحر الذي يفصل السعودية عن أفريقيا؟","البحر الأحمر"],["ما عاصمة قطر؟","الدوحة"]
+ ],
+ [
+  ["ما عاصمة أيرلندا؟","دبلن"],["ما أكبر صحراء حارة في العالم؟","الصحراء الكبرى"],["ما المضيق الذي يصل الخليج العربي بخليج عُمان؟","مضيق هرمز"],["ما النهر الذي يمر في باريس؟","نهر السين"],["ما الدولة التي عاصمتها بوخارست؟","رومانيا"],["في أي قارة تقع جبال الألب؟","أوروبا"]
+ ],
+ [
+  ["ما عاصمة منغوليا؟","أولان باتور"],["ما أعلى قمة جبلية في العالم؟","قمة إيفرست"],["ما النهر الذي يمر بمدينة القاهرة؟","نهر النيل"],["أي دولة تحيط بليسوتو من جميع الجهات؟","جنوب أفريقيا"],["ما البحر الذي يقع بين أوروبا وآسيا؟","البحر الأسود"],["ما عاصمة أوزبكستان؟","طشقند"]
+ ]
+],
+"السعودية":[
+ [
+  ["على أي بحر تطل مدينة جدة؟","البحر الأحمر"],["في أي منطقة تقع مدينة حائل؟","منطقة حائل"],["ما اسم الوادي الشهير الذي يمر بمدينة الرياض؟","وادي حنيفة"],["ما اسم المشروع السياحي الساحلي الكبير غرب المملكة؟","مشروع البحر الأحمر"],["ما اسم الجبل المعروف غرب مدينة الرياض؟","جبل طويق"],["في أي مدينة يقع مطار الملك فهد الدولي؟","الدمام"]
+ ],
+ [
+  ["ما اسم الواحة السعودية المشهورة بمزارع النخيل في الأحساء؟","واحة الأحساء"],["أي مدينة سعودية تشتهر بمهرجان الورد؟","الطائف"],["ما اسم المركز الثقافي المعروف في الظهران؟","إثراء"],["ما اسم المنطقة التاريخية المسجلة في اليونسكو في جدة؟","جدة التاريخية"],["ما اسم المعلم الصخري الشهير في العلا؟","جبل الفيل"],["ما اسم الجزر السياحية التابعة لمنطقة جازان؟","جزر فرسان"]
+ ],
+ [
+  ["ما اسم أول جامعة سعودية تأسست عام 1957؟","جامعة الملك سعود"],["في أي عام انضمت المملكة العربية السعودية إلى الأمم المتحدة؟","1945"],["ما اسم السوق التاريخي الشهير الذي يقام في الطائف؟","سوق عكاظ"],["ما اسم الميناء المعروف على ساحل البحر الأحمر في جدة؟","ميناء جدة الإسلامي"],["ما اسم الحي التاريخي في الدرعية الذي يضم قصوراً طينية؟","حي الطريف"],["ما اسم السوق الشعبي الشهير في جدة التاريخية؟","سوق العلوي"]
+ ]
+],
+"علوم":[
+ [
+  ["ما الكوكب الذي نعيش عليه؟","الأرض"],["ما العضوان المسؤولان عن التنفس؟","الرئتان"],["ما اسم تحول الثلج من الحالة الصلبة إلى السائلة؟","الانصهار"],["ما نوع الطاقة التي نراها في ضوء المصباح؟","الطاقة الضوئية"],["ما أصغر وحدة بنائية في الكائن الحي؟","الخلية"],["أي حالة من حالات المادة لها حجم ثابت وشكل متغير؟","السائلة"]
+ ],
+ [
+  ["ما اسم مركز الذرة الذي يحتوي على البروتونات؟","النواة"],["ما اسم المقياس الشهير لقياس شدة الزلازل؟","مقياس ريختر"],["كم حجرة في قلب الإنسان؟","أربع حجرات"],["ما الفيتامين الذي يساعد ضوء الشمس الجسم على إنتاجه؟","فيتامين D"],["ما العضيّة المسؤولة عن البناء الضوئي في الخلية النباتية؟","البلاستيدات الخضراء"],["ما الجسيم الذي يحمل شحنة سالبة في الذرة؟","الإلكترون"]
+ ],
+ [
+  ["ما وحدة قياس التردد؟","الهرتز"],["ما خلايا الدم التي تنقل الأكسجين؟","خلايا الدم الحمراء"],["كم تبلغ سرعة الضوء تقريباً بالكيلومتر في الثانية؟","300 ألف كيلومتر في الثانية"],["ما الرمز الكيميائي لعنصر السيليكون؟","Si"],["ما اسم عملية صنع نسخة مطابقة من الحمض النووي؟","تضاعف الحمض النووي"],["ما الجسيم الموجود في نواة الذرة ويحمل شحنة موجبة؟","البروتون"]
+ ]
+],
+"منوعات":[
+ [
+  ["من رسم لوحة الموناليزا؟","ليوناردو دا فينشي"],["كم حلقة في شعار الألعاب الأولمبية؟","خمس حلقات"],["ما العملة المستخدمة في كثير من دول الاتحاد الأوروبي؟","اليورو"],["ما الحاسة التي نستخدمها لسماع الأصوات؟","السمع"],["ما اسم اللعبة التي تستخدم فيها قطعاً ونرداً على لوحة؟","الطاولة"],["ما اسم الآلة الموسيقية ذات الأوتار والمفاتيح السوداء والبيضاء؟","البيانو"]
+ ],
+ [
+  ["ما اسم نظام الكتابة بالنقاط البارزة للمكفوفين؟","برايل"],["ما وحدة قياس مستوى شدة الصوت؟","الديسيبل"],["أي رياضة تستخدم فيها الريشة والمضرب؟","الريشة الطائرة"],["كم لاعباً من كل فريق داخل ملعب كرة السلة؟","خمسة لاعبين"],["ما اسم فن طي الورق الياباني؟","الأوريغامي"],["ما المادة التي تمنح الفلفل الحار مذاقه اللاذع؟","الكابسيسين"]
+ ],
+ [
+  ["في أي مدينة يقع متحف اللوفر؟","باريس"],["من مؤلف رواية 1984؟","جورج أورويل"],["ما اسم الشطرنج الياباني؟","شوغي"],["ما اللغة التي كُتبت بها الإلياذة أصلاً؟","اليونانية القديمة"],["ما اسم الجائزة الكبرى التي تمنح لأفضل فيلم في مهرجان كان؟","السعفة الذهبية"],["ما اسم الآلة الموسيقية اليابانية التقليدية ذات الأوتار الثلاثة؟","الشاميسن"]
+ ]
+],
+"أفلام":[
+ [
+  ["من الممثل الذي أدى دور هاري بوتر في سلسلة الأفلام؟","دانيال رادكليف"],["ما اسم صديق هاري بوتر ذي الشعر الأحمر؟","رون ويزلي"],["ما اسم الثعلب في فيلم زوتوبيا؟","نيك وايلد"],["ما اسم بطلة فيلم Moana؟","موانا"],["ما اسم الروبوت بطل فيلم WALL-E؟","وول-إي"],["ما اسم والد سيمبا في فيلم الأسد الملك؟","موفاسا"]
+ ],
+ [
+  ["من أخرج فيلم Jaws؟","ستيفن سبيلبرغ"],["ما اسم المرأة التي تروي قصة فيلم Titanic؟","روز"],["ما اسم مملكة فيلم Frozen؟","آريندل"],["ما اسم صديق شريك الوفي؟","الحمار"],["ما اسم الفأر الطباخ في Ratatouille؟","ريمي"],["ما اسم راعي البقر في Toy Story؟","وودي"]
+ ],
+ [
+  ["ما الفيلم الكوري الذي فاز بأوسكار أفضل فيلم في حفل عام 2020؟","Parasite"],["ما اسم شخصية الجوكر في فيلم Joker الصادر عام 2019؟","آرثر فليك"],["ما اسم السفينة في فيلم Titanic؟","RMS Titanic"],["من أدى دور فورست غامب؟","توم هانكس"],["ما اسم الفتاة التي تظهر في ذكريات كارل في فيلم Up؟","إيلي"],["من أخرج فيلم The Godfather؟","فرانسيس فورد كوبولا"]
+ ]
+],
+"ألعاب":[
+ [
+  ["ما اسم العملة الافتراضية في لعبة Fortnite؟","V-Bucks"],["ما اسم مطور ألعاب Pokémon؟","Game Freak"],["ما اسم بطل لعبة The Witcher 3؟","جيرالت من ريفيا"],["ما اسم حصان زيلدا الشهير؟","إيبونا"],["ما اسم الوحش الأخضر الذي ينفجر في Minecraft؟","كريبر"],["ما اسم بطل سلسلة God of War؟","كريتوس"]
+ ],
+ [
+  ["ما اسم المدينة التي تدور فيها أحداث Cyberpunk 2077؟","نايت سيتي"],["ما اسم السلاح الذي يطلق بوابات في لعبة Portal؟","مسدس البوابات"],["ما اسم بطل Assassin's Creed II؟","إيتسيو أوديتوري"],["ما اسم بطل Resident Evil 4؟","ليون كينيدي"],["ما اسم جهاز نينتندو المحمول القديم؟","Game Boy"],["ما اسم لعبة البناء والبقاء التي تضم كريبر؟","Minecraft"]
+ ],
+ [
+  ["ما اسم البطل في لعبة Sekiro؟","الذئب"],["ما اسم بطل لعبة Death Stranding؟","سام بورتر بريدجز"],["ما اسم الشخصية الرئيسية في سلسلة Metal Gear Solid؟","سوليد سنيك"],["ما اسم بطل سلسلة Halo؟","ماستر تشيف"],["من ابتكر لعبة تتريس؟","أليكسي باجيتنوف"],["ما اسم بطلة سلسلة Tomb Raider؟","لارا كروفت"]
+ ]
+],
+"أنمي":[
+ [
+  ["ما اسم أخ ناروتو في الفريق السابع؟","ساسكي"],["ما اسم بطل أنمي Slam Dunk؟","هاناميتشي ساكوراغي"],["ما اسم بطل أنمي Bleach ذي الشعر البرتقالي؟","إيتشيغو كوروساكي"],["ما اسم بطل My Hero Academia؟","إيزوكو ميدوريا"],["ما اسم رفيق غون في Hunter x Hunter؟","كيلوا"],["ما اسم أخ غوكو الأكبر؟","راديتز"]
+ ],
+ [
+  ["ما اسم والد غون في Hunter x Hunter؟","جين فريكس"],["ما اسم بطل Tokyo Ghoul؟","كين كانيكي"],["ما اسم بطل Jujutsu Kaisen؟","يوجي إيتادوري"],["ما اسم قاتل الشياطين صاحب الشعر الأصفر؟","زينيتسو أغاتسوما"],["ما اسم بطل One Punch Man؟","سايتاما"],["ما اسم الفيلق الذي يحارب العمالقة في Attack on Titan؟","فيلق الاستطلاع"]
+ ],
+ [
+  ["ما اسم استوديو الأنمي الذي أنتج فيلم Spirited Away؟","استوديو جيبلي"],["ما الاسم الساياني الأصلي لغوكو؟","كاكاروت"],["ما اسم السيف الذي ورثه زورو من كوينا؟","وادو إيتشيمونجي"],["من مؤلف مانغا Jujutsu Kaisen؟","غيغي أكوتامي"],["ما اسم بطل Code Geass؟","لولوش"],["من مبتكر مانغا Dragon Ball؟","أكيرا تورياما"]
+ ]
+],
+"سيارات":[
+ [
+  ["ما الشركة المصنعة لسيارة سوناتا؟","هيونداي"],["ما الشركة التي تنتج سيارة كامارو؟","شيفروليه"],["كم حلقة في شعار أودي؟","أربع حلقات"],["ما اسم سيارة SUV الشهيرة من تويوتا؟","RAV4"],["ما الشركة المصنعة لسيارة سيفيك؟","هوندا"],["ما الشركة المصنعة لسيارة باترول؟","نيسان"]
+ ],
+ [
+  ["في أي دولة تأسست شركة لامبورغيني؟","إيطاليا"],["ما الشركة المصنعة لسيارة سوبرا؟","تويوتا"],["ما الشركة الأم لعلامة إنفينيتي؟","نيسان"],["ما الشركة المصنعة لسيارة إكس تريل؟","نيسان"],["ما العلامة التي تستخدم نجمة ثلاثية في شعارها؟","مرسيدس بنز"],["ما الشركة المصنعة لسيارة تاهو؟","شيفروليه"]
+ ],
+ [
+  ["من مؤسس شركة بورشه؟","فرديناند بورشه"],["ما اسم أول سيارة رياضية كهربائية شهيرة أطلقتها تسلا؟","تسلا رودستر"],["ما الشركة المصنعة لسيارة تشارجر؟","دودج"],["إلى ماذا يشير اختصار SUV؟","سيارة رياضية متعددة الاستخدامات"],["ما العلامة الفاخرة التابعة لهوندا؟","أكيورا"],["ما الشركة المرتبطة بسيارات رينج روفر؟","لاند روفر"]
+ ]
+],
+"أعلام":[
+ [
+  ["أي دولة يظهر على علمها قرص أحمر في المنتصف؟","اليابان"],["ما الدولة صاحبة العلم ذي الأشرطة العمودية الأزرق والأبيض والأحمر؟","فرنسا"],["أي دولة يتكون علمها من ثلاثة أشرطة عمودية أخضر وأبيض وأخضر؟","نيجيريا"],["ما الدولة التي يظهر على علمها ورقة قيقب؟","كندا"],["أي دولة علمها نصفه العلوي أزرق والسفلي أصفر؟","أوكرانيا"],["ما الدولة التي تحمل رايتها صليباً أبيض على خلفية حمراء؟","سويسرا"]
+ ],
+ [
+  ["ما الدولة صاحبة العلم ذي الأشرطة الأفقية الأحمر والأبيض والأحمر؟","النمسا"],["أي دولة يحمل علمها دائرة حمراء وزرقاء في الوسط؟","كوريا الجنوبية"],["ما الدولة التي يظهر في علمها هلال ونجوم بيضاء على خلفية حمراء؟","سنغافورة"],["أي دولة يتوسط علمها شكل أصفر وأزرق على خلفية خضراء؟","البرازيل"],["ما الدولة التي يظهر هلال ونجمة بيضاء على علمها الأحمر؟","تركيا"],["ما الدولة التي يحمل علمها صليباً أزرق وأبيض؟","اليونان"]
+ ],
+ [
+  ["ما الدولة التي يتميز علمها بشكل حرف Y بألوان متعددة؟","جنوب أفريقيا"],["ما الدولة صاحبة العلم الوحيد غير المستطيل؟","نيبال"],["أي دولة يظهر على علمها شكل خريطة بلون نحاسي؟","قبرص"],["ما الدولة التي يتكون علمها من صليب أصفر على خلفية خضراء وسوداء؟","جامايكا"],["ما الدولة التي يحمل علمها صليباً أحمر بإطار أبيض على خلفية زرقاء؟","آيسلندا"],["ما الدولة التي يظهر شعار نسر على شجرة صبار في وسط علمها؟","المكسيك"]
+ ]
+]
+};
+Object.entries(BONUS).forEach(([category,levels])=>levels.forEach((questions,level)=>{
+ EX[category][level]+="~"+questions.map(([question,answer])=>question+"|"+answer).join("~");
+}));
+
+// عرض صور خارجية من صور المقالات في ويكيبيديا، مع رابط مصدر بديل في حال تعذّر جلب الصورة.
+const EXTERNAL_IMAGE_TITLES={
+ "جغرافيا":{"برج إيفل":"Eiffel Tower","تاج محل":"Taj Mahal","برج بيزا":"Leaning Tower of Pisa","الأهرامات":"Giza pyramid complex","الكولوسيوم":"Colosseum","تمثال الحرية":"Statue of Liberty"},
+ "السعودية":{"الكعبة المشرفة":"Kaaba","برج المملكة":"Kingdom Centre","العُلا":"Al-Ula","إثراء":"King Abdulaziz Center for World Culture","المملكة العربية السعودية":"Saudi Arabia","حي الطريف":"At-Turaif District"},
+ "علوم":{"زحل":"Saturn","المريخ":"Mars","الحمض النووي DNA":"DNA","القلب":"Human heart","المغناطيس":"Magnet","النموذج الذري":"Atom"},
+ "منوعات":{"كرة القدم":"Association football","كرة السلة":"Basketball","الملك":"King (chess)","البيانو":"Piano","الساعة":"Clock","البوصلة":"Compass"},
+ "أفلام":{"هاري بوتر":"Harry Potter","Titanic":"Titanic (1997 film)","حرب النجوم":"Star Wars","سيد الخواتم":"The Lord of the Rings","Cars":"Cars (film)"},
+ "ألعاب":{"ماينكرافت":"Minecraft","باك مان":"Pac-Man","ماريو":"Mario","The Legend of Zelda":"The Legend of Zelda","سونيك":"Sonic the Hedgehog","Among Us":"Among Us"},
+ "أنمي":{"لوفي":"Monkey D. Luffy","ناروتو":"Naruto Uzumaki","غوكو":"Son Goku","غوجو ساتورو":"Satoru Gojo","تانجيرو":"Tanjiro Kamado","كونان":"Conan Edogawa"},
+ "سيارات":{"أودي":"Audi","بورشه 911":"Porsche 911","مرسيدس بنز":"Mercedes-Benz","تويوتا لاندكروزر":"Toyota Land Cruiser","فيراري":"Ferrari","فورد موستانج":"Ford Mustang"},
+ "أعلام":{"اليابان":"Flag of Japan","فرنسا":"Flag of France","ألمانيا":"Flag of Germany","إيطاليا":"Flag of Italy","السويد":"Flag of Sweden","هولندا":"Flag of the Netherlands","بلجيكا":"Flag of Belgium","الدنمارك":"Flag of Denmark","أيرلندا":"Flag of Ireland","بنغلاديش":"Flag of Bangladesh","إستونيا":"Flag of Estonia","بلغاريا":"Flag of Bulgaria"}
+};
+// إضافات صور خارجية جديدة: 24 شخصية أنمي + 18 شخصية/عنصر ألعاب + 18 طراز سيارة = 60 سؤالاً مصوّراً إضافياً.
+// تُعرض الصور من Wikimedia Commons / Wikipedia مع رابط بديل للبحث عن الصورة.
+const EXTRA_EXTERNAL_TITLES={
+ "أنمي":{
+  "ساسكي أوتشيها":"Sasuke Uchiha","كاكاشي هاتاكي":"Kakashi Hatake","إيتاشي أوتشيها":"Itachi Uchiha","ساكورا هارونو":"Sakura Haruno","جيرايا":"Jiraiya (Naruto)","هيناتا هيوغا":"Hinata Hyuga",
+  "زينيتسو أغاتسوما":"Zenitsu Agatsuma","إينوسكي هاشيبيرا":"Inosuke Hashibira","رينغوكو كيوجورو":"Kyojuro Rengoku","شينوبو كوتشو":"Shinobu Kocho","موزان كيبوتسوجي":"Muzan Kibutsuji","أكازا":"Akaza (Demon Slayer)",
+  "يوجي إيتادوري":"Yuji Itadori","ريومن سوكونا":"Ryomen Sukuna","ميغومي فوشيغورو":"Megumi Fushiguro","نوبارا كوغيساكي":"Nobara Kugisaki",
+  "ليفاي أكرمان":"Levi Ackerman","ميكاسا أكرمان":"Mikasa Ackerman","إيرين ييغر":"Eren Yeager","أرمين أرليرت":"Armin Arlert",
+  "لايت ياغامي":"Light Yagami","ريوك":"Ryuk (Death Note)","سايتاما":"Saitama (One-Punch Man)","ميدوريا إيزوكو":"Izuku Midoriya"
+ },
+ "ألعاب":{
+  "كريتوس":"Kratos (God of War)","ألوي":"Aloy (Horizon Zero Dawn)","ماستر تشيف":"Master Chief (Halo)","تايلز":"Miles Tails Prower","شادو":"Shadow the Hedgehog","ستيف":"Steve (Minecraft)",
+  "كريبر":"Creeper (Minecraft)","إندرمان":"Enderman","آرثر مورغان":"Arthur Morgan","إيلي":"Ellie (The Last of Us)","ناثان دريك":"Nathan Drake (Uncharted)","ريو":"Ryu (Street Fighter)",
+  "سكوربيون":"Scorpion (Mortal Kombat)","جيرالت":"Geralt of Rivia","إيزيو أوديتوري":"Ezio Auditore da Firenze","كراش بانديكوت":"Crash Bandicoot","ليون كينيدي":"Leon S. Kennedy","سوليد سنيك":"Solid Snake"
+ },
+ "سيارات":{
+  "تويوتا سوبرا":"Toyota Supra","نيسان GT-R":"Nissan GT-R","شيفروليه كورفيت":"Chevrolet Corvette","دودج تشارجر":"Dodge Charger","لامبورغيني أفينتادور":"Lamborghini Aventador","فيراري F40":"Ferrari F40",
+  "BMW M3":"BMW M3","أودي R8":"Audi R8","هوندا سيفيك Type R":"Honda Civic Type R","بوغاتي شيرون":"Bugatti Chiron","ماكلارين P1":"McLaren P1","جيب رانجلر":"Jeep Wrangler",
+  "تسلا Model S":"Tesla Model S","رولز رويس فانتوم":"Rolls-Royce Phantom","سوبارو إمبريزا WRX":"Subaru Impreza WRX","مازدا RX-7":"Mazda RX-7","مرسيدس AMG GT":"Mercedes-AMG GT","لكزس LFA":"Lexus LFA"
+ }
+};
+Object.entries(EXTRA_EXTERNAL_TITLES).forEach(([category,items])=>{
+ Object.assign(EXTERNAL_IMAGE_TITLES[category],items);
+ const answers=Object.keys(items);
+ // توزيع الأسئلة الجديدة بالتساوي على مستويات 200 و400 و600.
+ answers.forEach((answer,index)=>VQ[category][index%3].push(["",answer]));
+});
+
+// 450 سؤالاً مصوّراً إضافياً: 50 سؤالاً جديداً لكل فئة من الفئات التسع.
+const CATEGORY_IMAGE_ADDITIONS = {"جغرافيا":[["سور الصين العظيم","Great Wall of China"],["ماتشو بيتشو","Machu Picchu"],["البتراء","Petra"],["برج خليفة","Burj Khalifa"],["دار أوبرا سيدني","Sydney Opera House"],["جسر البوابة الذهبية","Golden Gate Bridge"],["أنغكور وات","Angkor Wat"],["جبل فوجي","Mount Fuji"],["شلالات نياجارا","Niagara Falls"],["جبل إيفرست","Mount Everest"],["سانتوريني","Santorini"],["قصر الحمراء","Alhambra"],["آيا صوفيا","Hagia Sophia"],["ساعة بيغ بن","Big Ben"],["قصر باكنغهام","Buckingham Palace"],["كنيسة ساغرادا فاميليا","Sagrada Familia"],["قصر فرساي","Palace of Versailles"],["تشيتشن إيتزا","Chichen Itza"],["تماثيل مواي","Moai"],["بحيرة بايكال","Lake Baikal"],["الأخدود العظيم","Grand Canyon"],["صحراء أتاكاما","Atacama Desert"],["شلالات فيكتوريا","Victoria Falls"],["جبل كليمنجارو","Mount Kilimanjaro"],["جزر المالديف","Maldives"],["بحيرة كومو","Lake Como"],["جسر البرج","Tower Bridge"],["مبنى إمباير ستيت","Empire State Building"],["قصر بوتالا","Potala Palace"],["مسجد الشيخ زايد الكبير","Sheikh Zayed Grand Mosque"],["قصر نويشفانشتاين","Neuschwanstein Castle"],["جبل رشمور","Mount Rushmore"],["قصر شونبرون","Schönbrunn Palace"],["قصر بيترهوف","Peterhof Palace"],["مدينة دوبروفنيك","Dubrovnik"],["جزيرة بالي","Bali"],["جبل الطاولة","Table Mountain"],["جبل ماترهورن","Matterhorn"],["بحيرة تيتيكاكا","Lake Titicaca"],["نهر الأمازون","Amazon River"],["نهر النيل","Nile"],["دلتا نهر الدانوب","Danube Delta"],["مضيق جبل طارق","Strait of Gibraltar"],["جزر غالاباغوس","Galápagos Islands"],["جزر هاواي","Hawaii"],["مدينة البندقية","Venice"],["قناة بنما","Panama Canal"],["قناة السويس","Suez Canal"],["معبد بوروبودور","Borobudur"],["مدينة كيوتو","Kyoto"]],"السعودية":[["قصر المصمك","Masmak Fortress"],["قصر المربع","Murabba Palace"],["قصر الحكم","Qasr Al-Hukm"],["مركز الفيصلية","Al Faisaliyah Center"],["نافورة الملك فهد","King Fahd's Fountain"],["جدة التاريخية","Historic Jeddah"],["بيت نصيف","Naseef House"],["بوابة مكة","Makkah Gate"],["جسر الملك فهد","King Fahd Causeway"],["كورنيش الدمام","Dammam Corniche"],["كورنيش الخبر","Khobar Corniche"],["شاطئ نصف القمر","Half Moon Bay (Saudi Arabia)"],["قرية رجال ألمع","Rijal Alma"],["وادي الديسة","Wadi Al Disah"],["جبل اللوز","Jabal al-Lawz"],["حافة العالم","Edge of the World (Saudi Arabia)"],["جزر فرسان","Farasan Islands"],["جزيرة تاروت","Tarout Island"],["قلعة تاروت","Tarout Castle"],["قصر إبراهيم","Ibrahim Palace"],["جبل القارة","Al-Qarah Mountain"],["سوق القيصرية","Qaisariah Souq"],["سوق عكاظ","Souq Okaz"],["قصر شبرا","Shubra Palace"],["قصر خزام","Khuzam Palace"],["جبل أحد","Mount Uhud"],["مسجد قباء","Quba Mosque"],["مسجد القبلتين","Qiblatain Mosque"],["المسجد العائم في جدة","Floating Mosque (Jeddah)"],["المتحف الوطني السعودي","National Museum of Saudi Arabia"],["مركز الملك عبدالله المالي","King Abdullah Financial District"],["برج رافال","Rafal Tower"],["حي جاكس","JAX District"],["بوليفارد رياض سيتي","Boulevard Riyadh City"],["قلعة تبوك","Tabuk Castle"],["مسجد جواثا","Jawatha Mosque"],["قلعة مارد","Marid Castle"],["قصر كاف","Kaf Palace"],["واحة الأحساء","Al-Ahsa Oasis"],["شاطئ أملج","Umluj"],["الواجهة البحرية بالخبر","Khobar Waterfront"],["مركز الملك فهد الثقافي","King Fahd Cultural Centre"],["متحف الطيبات","Abdul Raouf Khalil Museum"],["مطار الملك عبدالعزيز الدولي","King Abdulaziz International Airport"],["مدينة الملك عبدالله الاقتصادية","King Abdullah Economic City"],["الدرعية","Diriyah"],["قصر الملك عبدالعزيز في الدوادمي","King Abdulaziz Palace (Saudi Arabia)"],["جبل شدا","Jabal Shada"],["منتزه عسير الوطني","Asir National Park"],["محمية عروق بني معارض","Uruq Bani Ma'arid"]],"علوم":[["تلسكوب جيمس ويب الفضائي","James Webb Space Telescope"],["تلسكوب هابل الفضائي","Hubble Space Telescope"],["محطة الفضاء الدولية","International Space Station"],["مكوك الفضاء","Space Shuttle"],["صاروخ ساتورن 5","Saturn V"],["كوكب عطارد","Mercury (planet)"],["كوكب الزهرة","Venus"],["كوكب المشتري","Jupiter"],["كوكب نبتون","Neptune"],["قمر الأرض","Moon"],["الشفق القطبي","Aurora"],["مجرة درب التبانة","Milky Way"],["سديم الجبار","Orion Nebula"],["الثقب الأسود","Black hole"],["مذنب هالي","Halley's Comet"],["البرق","Lightning"],["البركان","Volcano"],["الإعصار","Tropical cyclone"],["الزلزال","Earthquake"],["تسونامي","Tsunami"],["المجهر","Microscope"],["مقياس الحرارة","Thermometer"],["الرئة البشرية","Lung"],["الدماغ البشري","Human brain"],["الهيكل العظمي","Human skeleton"],["الخلية","Cell (biology)"],["الخلية العصبية","Neuron"],["كرية الدم الحمراء","Red blood cell"],["الصفائح الدموية","Platelet"],["بكتيريا الإشريكية القولونية","Escherichia coli"],["فيروس الإنفلونزا","Influenza virus"],["فطر عيش الغراب","Mushroom"],["نبات خناق الذباب","Venus flytrap"],["زهرة دوار الشمس","Helianthus annuus"],["الفراشة","Butterfly"],["النحلة","Honey bee"],["الأخطبوط","Octopus"],["الحوت الأزرق","Blue whale"],["القرش الأبيض الكبير","Great white shark"],["الضفدع","Frog"],["التمساح","Crocodile"],["ديناصور تي ريكس","Tyrannosaurus"],["حفرية الأمونيت","Ammonoidea"],["بلورة الكوارتز","Quartz"],["المفاعل النووي","Nuclear reactor"],["اللوح الشمسي","Solar panel"],["توربين الرياح","Wind turbine"],["المولد الكهربائي","Electric generator"],["المغناطيس الكهربائي","Electromagnet"],["مقياس الزلازل","Seismometer"]],"منوعات":[["كرة التنس","Tennis ball"],["كرة القدم الأمريكية","American football"],["كرة الريشة","Shuttlecock"],["مضرب التنس","Tennis racket"],["مضرب البيسبول","Baseball bat"],["كأس العالم لكرة القدم","FIFA World Cup Trophy"],["ميدالية ذهبية أولمبية","Gold medal"],["لوحة الموناليزا","Mona Lisa"],["لوحة الصرخة","The Scream"],["لوحة غيرنيكا","Guernica (Picasso)"],["تمثال داوود","David (Michelangelo)"],["تمثال المفكر","The Thinker"],["آلة الكمان","Violin"],["الغيتار الكهربائي","Electric guitar"],["آلة الساكسفون","Saxophone"],["طقم الطبول","Drum kit"],["آلة العود","Oud"],["آلة الناي","Ney (instrument)"],["كاميرا تصوير","Camera"],["آلة كاتبة","Typewriter"],["الفونوغراف","Phonograph"],["العدسة المكبرة","Magnifying glass"],["الساعة الرملية","Hourglass"],["مكعب روبيك","Rubik's Cube"],["أوراق اللعب","Playing card"],["قطع الدومينو","Dominoes"],["لعبة اليويو","Yo-yo"],["لوح التزلج","Skateboard"],["دراجة هوائية","Bicycle"],["منطاد هواء ساخن","Hot air balloon"],["منارة بحرية","Lighthouse"],["قاطرة بخارية","Steam locomotive"],["طائرة كونكورد","Concorde"],["مروحية","Helicopter"],["طبق بيتزا","Pizza"],["طبق سوشي","Sushi"],["كرواسان","Croissant"],["برغر","Hamburger"],["ساعة بيغ بن","Big Ben"],["حذاء كرة القدم","Football boot"],["خوذة دراجة نارية","Motorcycle helmet"],["كرة بولينغ","Bowling ball"],["حذاء تزلج","Ice skate"],["قناع غوص","Diving mask"],["فانوس","Lantern"],["دلة قهوة عربية","Arabic coffee pot"],["مبخرة","Incense burner"],["بوصلة مغناطيسية","Compass"],["منظار ميداني","Binoculars"],["طاحونة هواء","Windmill"]],"أفلام":[["دارث فيدر","Darth Vader"],["يودا","Yoda"],["لوك سكاي ووكر","Luke Skywalker"],["هاري بوتر","Harry Potter (character)"],["هيرمايوني غرينجر","Hermione Granger"],["دوبي","Dobby (Harry Potter)"],["جاك سبارو","Jack Sparrow"],["إنديانا جونز","Indiana Jones"],["جيمس بوند","James Bond"],["إي تي","E.T. the Extra-Terrestrial"],["شريك","Shrek (character)"],["الحمار من شريك","Donkey (Shrek)"],["بو من كونغ فو باندا","Po (Kung Fu Panda)"],["وودي","Woody (Toy Story)"],["باز يطير","Buzz Lightyear"],["إلسا","Elsa (Frozen)"],["لايتنينغ ماكوين","Lightning McQueen"],["وول-إي","WALL-E"],["آر تو دي تو","R2-D2"],["أوبتيموس برايم","Optimus Prime"],["بامبلبي","Bumblebee (Transformers)"],["الجوكر","Joker (character)"],["المرأة المعجزة","Wonder Woman"],["آيرون مان","Iron Man"],["ثور","Thor (Marvel Comics)"],["الفهد الأسود","Black Panther (character)"],["ثانوس","Thanos"],["ديدبول","Deadpool"],["وولفرين","Wolverine (character)"],["هالك","Hulk"],["كابتن أمريكا","Captain America"],["غاندالف","Gandalf"],["فرودو باغنز","Frodo Baggins"],["غولوم","Gollum"],["كاتنيس إيفردين","Katniss Everdeen"],["نيو من ذا ماتريكس","Neo (The Matrix)"],["ترينيتي","Trinity (The Matrix)"],["روكي بالبوا","Rocky Balboa"],["فورست غامب","Forrest Gump (character)"],["مارتي ماكفلاي","Marty McFly"],["بيتلجوس","Beetlejuice (film character)"],["وينزداي آدامز","Wednesday Addams"],["غرو","Gru (Despicable Me)"],["المينيون","Minions (Despicable Me)"],["القط ذو الحذاء","Puss in Boots"],["هيكاب وتوثلس","Hiccup and Toothless"],["مولان","Mulan (Disney character)"],["موانا","Moana (Disney character)"],["غودزيلا","Godzilla"],["كينغ كونغ","King Kong"]],"ألعاب":[["بيكاتشو","Pikachu"],["Charizard","Charizard"],["كلاود سترايف","Cloud Strife"],["سيفيروث","Sephiroth (Final Fantasy)"],["جيل فالنتاين","Jill Valentine"],["آدا وونغ","Ada Wong"],["جويل ميلر","Joel (The Last of Us)"],["أتريوس","Atreus (God of War)"],["كورتانا","Cortana (Halo)"],["كيربي","Kirby (character)"],["دونكي كونغ","Donkey Kong"],["يوشي","Yoshi"],["باوزر جونيور","Bowser Jr."],["ساموس آران","Samus Aran"],["الأميرة زيلدا","Princess Zelda"],["غانوندورف","Ganondorf"],["تشون-لي","Chun-Li"],["ساب-زيرو","Sub-Zero (Mortal Kombat)"],["ليو كانغ","Liu Kang"],["جين كازاما","Jin Kazama"],["راتشيت","Ratchet (Ratchet & Clank)"],["كراش بانديكوت","Crash Bandicoot (character)"],["سبايرو","Spyro"],["رايمان","Rayman"],["ألتاير","Altaïr Ibn-La'Ahad"],["سيري","Ciri"],["دووم سلاير","Doom Slayer"],["ساكبوي","Sackboy"],["فولت بوي","Vault Boy"],["دي فا","D.Va"],["تريسر","Tracer (Overwatch)"],["ريبر","Reaper (Overwatch)"],["وينستون","Winston (Overwatch)"],["العميل 47","Agent 47"],["غوردون فريمان","Gordon Freeman"],["شيل","Chell (Portal)"],["غلادوس","GLaDOS"],["الملك البربري","Barbarian King (Clash of Clans)"],["ميجا مان","Mega Man"],["دانتي","Dante (Devil May Cry)"],["نيكو بيليك","Niko Bellic"],["فرانكلين كلينتون","Franklin Clinton"],["تريفور فيليبس","Trevor Philips"],["جونسي","Jonesy (Fortnite)"],["أومني-مان","Omni-Man (Mortal Kombat 1)"],["آشلي غراهام","Ashley Graham"],["كابتن برايس","Captain Price"],["غوست","Simon 'Ghost' Riley"],["ماركوس فينيكس","Marcus Fenix"],["إيفور","Eivor (Assassin's Creed)"]],"أنمي":[["شوتو تودوروكي","Shoto Todoroki"],["كاتسوكي باكوغو","Katsuki Bakugo"],["أول مايت","All Might"],["تومورا شيغاراكي","Tomura Shigaraki"],["نيزوكو كامادو","Nezuko Kamado"],["غيو توميوكا","Giyu Tomioka"],["ياماتو","Yamato (One Piece)"],["كاناو تسويوري","Kanao Tsuyuri"],["دوما","Doma (Demon Slayer)"],["غيوتارو","Gyutaro"],["غون فريكس","Gon Freecss"],["كيلوا زولديك","Killua Zoldyck"],["كورابيكا","Kurapika"],["هيسوكا","Hisoka"],["ميرويم","Meruem"],["إل لو لايت","L (Death Note)"],["ميسا أماني","Misa Amane"],["روكيا كوتشيكي","Rukia Kuchiki"],["رينجي أباراي","Renji Abarai"],["أوريهيمي إينو","Orihime Inoue"],["ناتسو دراغنيل","Natsu Dragneel"],["لوسي هارتفيليا","Lucy Heartfilia"],["إيرزا سكارليت","Erza Scarlet"],["غراي فولباستر","Gray Fullbuster"],["سايلور مون","Sailor Moon"],["تكسيدو ماسك","Tuxedo Mask"],["إينوياشا","Inuyasha"],["كاغومي هيغوراشي","Kagome Higurashi"],["هيمورا كينشين","Himura Kenshin"],["سبايك شبيغل","Spike Spiegel"],["فاي فالنتاين","Faye Valentine"],["أسترو بوي","Astro Boy"],["توتورو","Totoro"],["هاول","Howl (Howl's Moving Castle)"],["تشيهيرو أوغينو","Chihiro Ogino"],["نو فيس","No-Face"],["كيكي","Kiki (Kiki's Delivery Service)"],["يوسوكي أوراميشي","Yusuke Urameshi"],["هيي","Hiei (YuYu Hakusho)"],["رين أوكومورا","Rin Okumura"],["إدوارد إلريك","Edward Elric"],["ألفونس إلريك","Alphonse Elric"],["كين كانيكي","Ken Kaneki"],["توجي فوشيغورو","Toji Fushiguro"],["ماكي زينين","Maki Zenin"],["إينوماكي توغي","Toge Inumaki"],["بورتغاس دي إيس","Portgas D. Ace"],["أوسوب","Usopp"],["فرانكي","Franky (One Piece)"],["بروك","Brook (One Piece)"]],"سيارات":[["تويوتا كورولا","Toyota Corolla"],["نيسان سكايلاين GT-R","Nissan Skyline GT-R"],["هوندا NSX","Honda NSX"],["هوندا S2000","Honda S2000"],["مازدا MX-5","Mazda MX-5"],["ميتسوبيشي لانسر إيفولوشن","Mitsubishi Lancer Evolution"],["ميتسوبيشي باجيرو","Mitsubishi Pajero"],["دودج تشالنجر","Dodge Challenger"],["دودج فايبر","Dodge Viper"],["فورد GT","Ford GT"],["فورد F-150","Ford F-Series"],["فورد GT40","Ford GT40"],["شيفروليه كامارو","Chevrolet Camaro"],["شيفروليه إمبالا","Chevrolet Impala"],["مرسيدس 300 SL","Mercedes-Benz 300 SL"],["مرسيدس G-Class","Mercedes-Benz G-Class"],["مرسيدس S-Class","Mercedes-Benz S-Class"],["BMW M5","BMW M5"],["BMW M4","BMW M4"],["BMW i8","BMW i8"],["أودي كواترو","Audi Quattro"],["أودي RS6","Audi RS 6"],["بورشه 911 GT3","Porsche 911 GT3"],["بورشه كايين","Porsche Cayenne"],["فولكس فاغن بيتل","Volkswagen Beetle"],["فولكس فاغن غولف GTI","Volkswagen Golf GTI"],["لامبورغيني ميورا","Lamborghini Miura"],["لامبورغيني هوراكان","Lamborghini Huracán"],["فيراري تيستاروسا","Ferrari Testarossa"],["فيراري 488","Ferrari 488"],["ماكلارين F1","McLaren F1"],["بوغاتي فيرون","Bugatti Veyron"],["أستون مارتن DB5","Aston Martin DB5"],["بنتلي كونتيننتال GT","Bentley Continental GT"],["رولز رويس غوست","Rolls-Royce Ghost"],["فولفو 240","Volvo 240"],["كوينيجسيج يسكو","Koenigsegg Jesko"],["باغاني زوندا","Pagani Zonda"],["تسلا سايبرتراك","Tesla Cybertruck"],["تسلا موديل 3","Tesla Model 3"],["ريفيان R1T","Rivian R1T"],["داتسون 240Z","Datsun 240Z"],["تويوتا AE86","Toyota AE86"],["لكزس LC 500","Lexus LC"],["ألفا روميو 4C","Alfa Romeo 4C"],["بيجو 205 GTI","Peugeot 205"],["رينو 5 توربو","Renault 5 Turbo"],["سيتروين DS","Citroën DS"],["كاديلاك إسكاليد","Cadillac Escalade"],["جيب جراند شيروكي","Jeep Grand Cherokee"]],"أعلام":[["علم أفغانستان","Flag of Afghanistan"],["علم ألبانيا","Flag of Albania"],["علم الجزائر","Flag of Algeria"],["علم الأرجنتين","Flag of Argentina"],["علم أرمينيا","Flag of Armenia"],["علم أستراليا","Flag of Australia"],["علم أذربيجان","Flag of Azerbaijan"],["علم البحرين","Flag of Bahrain"],["علم بيلاروس","Flag of Belarus"],["علم بوليفيا","Flag of Bolivia"],["علم البوسنة والهرسك","Flag of Bosnia and Herzegovina"],["علم بوتسوانا","Flag of Botswana"],["علم بروناي","Flag of Brunei"],["علم كمبوديا","Flag of Cambodia"],["علم الكاميرون","Flag of Cameroon"],["علم تشيلي","Flag of Chile"],["علم الصين","Flag of China"],["علم كولومبيا","Flag of Colombia"],["علم كرواتيا","Flag of Croatia"],["علم كوبا","Flag of Cuba"],["علم التشيك","Flag of the Czech Republic"],["علم مصر","Flag of Egypt"],["علم إثيوبيا","Flag of Ethiopia"],["علم جورجيا","Flag of Georgia"],["علم غانا","Flag of Ghana"],["علم المجر","Flag of Hungary"],["علم الهند","Flag of India"],["علم إندونيسيا","Flag of Indonesia"],["علم إيران","Flag of Iran"],["علم العراق","Flag of Iraq"],["علم ماليزيا","Flag of Malaysia"],["علم منغوليا","Flag of Mongolia"],["علم النرويج","Flag of Norway"],["علم باكستان","Flag of Pakistan"],["علم الفلبين","Flag of the Philippines"],["علم البرتغال","Flag of Portugal"],["علم قطر","Flag of Qatar"],["علم رومانيا","Flag of Romania"],["علم روسيا","Flag of Russia"],["علم صربيا","Flag of Serbia"],["علم إسبانيا","Flag of Spain"],["علم سريلانكا","Flag of Sri Lanka"],["علم الإمارات العربية المتحدة","Flag of the United Arab Emirates"],["علم المملكة المتحدة","Flag of the United Kingdom"],["علم الولايات المتحدة","Flag of the United States"],["علم فيتنام","Flag of Vietnam"],["علم زيمبابوي","Flag of Zimbabwe"],["علم تونس","Flag of Tunisia"],["علم المغرب","Flag of Morocco"],["علم لبنان","Flag of Lebanon"]]};
+Object.entries(CATEGORY_IMAGE_ADDITIONS).forEach(([category, items]) => {
+  items.forEach(([answer, title], index) => {
+    EXTERNAL_IMAGE_TITLES[category][answer] = title;
+    VQ[category][index % 3].push(["", answer]);
+  });
+});
+
+
+// فقرات جديدة إضافية: 50 سؤالاً في كل فقرة، مع أسئلة تمهيدية إضافية.
+const ADDED_CATEGORY_DATA = {"مسلسلات":{"kind":"image","prompt":"ما اسم المسلسل أو العمل التلفزيوني الظاهر؟","base":[["ما اسم المسلسل الذي تدور أحداثه حول والتر وايت؟","Breaking Bad"],["في أي مسلسل تظهر عائلة ستارك؟","Game of Thrones"],["ما اسم مسلسل الأصدقاء الستة في نيويورك؟","Friends"],["ما اسم المسلسل الذي تدور أحداثه في بلدة هوكينز؟","Stranger Things"],["ما اسم مسلسل السجن الشهير الذي بطله مايكل سكوفيلد؟","Prison Break"],["ما اسم المسلسل السعودي الكوميدي الشهير الذي بدأ عرضه عام 1993؟","طاش ما طاش"]],"extra":[["ما اسم المسلسل الذي يتابع محققاً بريطانياً في لندن؟","Sherlock"],["ما اسم المسلسل الذي يتناول لعبة البقاء الكورية؟","Squid Game"],["ما اسم المسلسل السعودي الكوميدي الذي يضم عامر؟","شباب البومب"]],"items":[["Breaking Bad","Breaking Bad"],["Game of Thrones","Game of Thrones"],["Friends","Friends"],["Stranger Things","Stranger Things"],["Prison Break","Prison Break"],["The Walking Dead","The Walking Dead"],["Sherlock","Sherlock (TV series)"],["The Office","The Office (American TV series)"],["The Big Bang Theory","The Big Bang Theory"],["How I Met Your Mother","How I Met Your Mother"],["The Crown","The Crown (TV series)"],["The Mandalorian","The Mandalorian"],["The Last of Us","The Last of Us (TV series)"],["Wednesday","Wednesday (TV series)"],["Dark","Dark (TV series)"],["Peaky Blinders","Peaky Blinders"],["Better Call Saul","Better Call Saul"],["Dexter","Dexter (TV series)"],["Lost","Lost (TV series)"],["House","House (TV series)"],["Supernatural","Supernatural (American TV series)"],["Vikings","Vikings (TV series)"],["Chernobyl","Chernobyl (miniseries)"],["Money Heist","Money Heist"],["The Boys","The Boys (TV series)"],["The Witcher","The Witcher (TV series)"],["Wednesday Addams","Wednesday Addams"],["The Simpsons","The Simpsons"],["South Park","South Park"],["SpongeBob SquarePants","SpongeBob SquarePants"],["طاش ما طاش","Tash ma Tash"],["شباب البومب","Shabab Al Bomb"],["العاصوف","Al Asouf"],["باب الحارة","Bab al-Hara"],["مرايا","Maraya (TV series)"],["ضيعة ضايعة","Dayaa Dayaa"],["رأفت الهجان","Rafat Al-Haggan"],["ليالي الحلمية","Layali El Helmeya"],["لن أعيش في جلباب أبي","Lan Aeesh Fi Gelbab Abi"],["الهيبة","Al Hayba"],["رشاش","Rashash (TV series)"],["دفعة القاهرة","Dafaat Cairo"],["مدرسة الروابي للبنات","AlRawabi School for Girls"],["أم هارون","Umm Haroun"],["الاختيار","Al Ekhteyar TV series"],["The Sopranos","The Sopranos"],["The Wire","The Wire"],["Seinfeld","Seinfeld"],["The X-Files","The X-Files"],["The Queen's Gambit","The Queen's Gambit (miniseries)"]]},"اعرف من الصورة":{"kind":"image","prompt":"ما اسم الشيء أو المكان أو الكائن الظاهر في الصورة؟","base":[["ما الحيوان المعروف بأنه أكبر حيوان بري؟","الفيل الأفريقي"],["ما اسم الأداة التي نستخدمها لمعرفة الاتجاهات؟","البوصلة"],["ما اسم أعلى جبل في العالم؟","جبل إيفرست"],["ما اسم الآلة الموسيقية ذات المفاتيح البيضاء والسوداء؟","البيانو"],["ما اسم المعدن الثمين الأصفر؟","الذهب"],["ما اسم الطائر الذي لا يطير ويعيش في المناطق القطبية؟","البطريق"]],"extra":[["ما اسم الزهرة التي تتبع حركة الشمس؟","دوار الشمس"],["ما اسم الجهاز الذي يكبر الأجسام الدقيقة؟","المجهر"],["ما اسم القمر الطبيعي لكوكب الأرض؟","القمر"]],"items":[["الفيل الأفريقي","African bush elephant"],["البوصلة","Compass"],["جبل إيفرست","Mount Everest"],["البيانو","Piano"],["الذهب","Gold"],["البطريق","Penguin"],["دوار الشمس","Helianthus annuus"],["المجهر","Microscope"],["القمر","Moon"],["الساعة الرملية","Hourglass"],["المنظار","Binoculars"],["الكاميرا","Camera"],["المفتاح","Key"],["القفل","Padlock"],["المروحة","Electric fan"],["المصباح","Light bulb"],["الغيتار","Guitar"],["الكمان","Violin"],["الطبلة","Drum"],["قنديل البحر","Jellyfish"],["الأخطبوط","Octopus"],["الفهد","Cheetah"],["الزرافة","Giraffe"],["الباندا","Giant panda"],["الكنغر","Kangaroo"],["الطاووس","Peacock"],["النسر","Eagle"],["البومة","Owl"],["الدلفين","Dolphin"],["الحوت الأزرق","Blue whale"],["السلحفاة البحرية","Sea turtle"],["الفراشة","Butterfly"],["النحلة","Honey bee"],["النملة","Ant"],["التمساح","Crocodile"],["الخفاش","Bat"],["الذئب","Wolf"],["الثعلب","Red fox"],["الدب القطبي","Polar bear"],["الشلال","Waterfall"],["البركان","Volcano"],["قوس قزح","Rainbow"],["الشفق القطبي","Aurora"],["ساعة بيغ بن","Big Ben"],["الكولوسيوم","Colosseum"],["تاج محل","Taj Mahal"],["تمثال الحرية","Statue of Liberty"],["برج إيفل","Eiffel Tower"],["الأهرامات","Giza pyramid complex"],["سور الصين العظيم","Great Wall of China"]]},"شخصيات":{"kind":"image","prompt":"من هذه الشخصية في الصورة؟","base":[["من هو البطل الذي يرتدي درعاً أحمر وذهبياً؟","آيرون مان"],["من هو بطل مدينة غوثام؟","باتمان"],["ما اسم الدمية راعي البقر في Toy Story؟","وودي"],["ما اسم الإسفنجة الصفراء التي تعيش في قاع البحر؟","سبونج بوب"],["ما اسم الساحر الذي درس في هوغوورتس؟","هاري بوتر"],["من هي أميرة الجليد في Frozen؟","إلسا"]],"extra":[["ما اسم الغول الأخضر الشهير؟","شريك"],["من هو بطل سلسلة أفلام Pirates of the Caribbean؟","جاك سبارو"],["ما اسم البطل الذي يطلق شبكات من يديه؟","سبايدرمان"]],"items":[["ميكي ماوس","Mickey Mouse"],["ميني ماوس","Minnie Mouse"],["دونالد داك","Donald Duck"],["باغز باني","Bugs Bunny"],["توم","Tom Cat"],["جيري","Jerry Mouse"],["سبونج بوب","SpongeBob SquarePants"],["باتريك","Patrick Star"],["شريك","Shrek"],["فيونا","Princess Fiona"],["وودي","Woody (Toy Story)"],["باز يطير","Buzz Lightyear"],["ريكس","Rex (Toy Story)"],["إلسا","Elsa (Frozen)"],["آنا","Anna (Frozen)"],["أولاف","Olaf (Frozen)"],["موانا","Moana (Disney character)"],["مولان","Mulan (Disney character)"],["سيمبا","Simba"],["موفاسا","Mufasa"],["سكار","Scar (The Lion King)"],["علاء الدين","Aladdin (Disney character)"],["الجني","Genie (Disney)"],["ياسمين","Princess Jasmine"],["سندريلا","Cinderella"],["بياض الثلج","Snow White (Disney character)"],["أريل","Ariel (The Little Mermaid)"],["بيل","Belle (Beauty and the Beast)"],["بينوكيو","Pinocchio (Disney character)"],["ويني ذا بو","Winnie-the-Pooh"],["تيغر","Tigger"],["غارفيلد","Garfield"],["سكوبي دو","Scooby-Doo"],["دورا","Dora the Explorer"],["باباي","Popeye"],["الرجل الحديدي","Iron Man"],["كابتن أمريكا","Captain America"],["ثور","Thor (Marvel Comics)"],["هالك","Hulk"],["بلاك ويدو","Black Widow (Marvel Comics)"],["باتمان","Batman"],["سوبرمان","Superman"],["الجوكر","Joker (character)"],["وندر وومن","Wonder Woman"],["فلاش","Flash (DC Comics character)"],["أكوامان","Aquaman"],["ديدبول","Deadpool"],["وولفرين","Wolverine (character)"],["دارث فيدر","Darth Vader"],["يودا","Yoda"]]},"رياضيات":{"kind":"text","prompt":"","base":[["كم يساوي 5 × 9؟","45"],["ما الجذر التربيعي للعدد 100؟","10"],["كم يساوي 10% من 300؟","30"],["ما ناتج 64 ÷ 8؟","8"],["كم ضلعاً للمربع؟","4"],["ما ناتج 23 + 19؟","42"]],"extra":[["ما ناتج 6 × 7؟","42"],["ما نصف 90؟","45"],["كم درجة في الزاوية القائمة؟","90 درجة"]],"items":[["كم حاصل 12 × 12؟","144"],["ما الجذر التربيعي للعدد 144؟","12"],["كم يساوي 25% من 80؟","20"],["ما مجموع زوايا المثلث؟","180 درجة"],["كم ضلعاً للمضلع السداسي؟","6"],["ما ناتج 9 × 8؟","72"],["ما ناتج 81 ÷ 9؟","9"],["ما مربع العدد 7؟","49"],["ما مكعب العدد 3؟","27"],["ما ناتج 2 أس 5؟","32"],["ما العدد الأولي الزوجي الوحيد؟","2"],["ما محيط مربع طول ضلعه 5 سم؟","20 سم"],["ما مساحة مستطيل طوله 8 وعرضه 3؟","24 وحدة مربعة"],["كم درجة في الزاوية القائمة؟","90 درجة"],["كم درجة في الدائرة الكاملة؟","360 درجة"],["ما ناتج 3/4 + 1/4؟","1"],["ما نصف العدد 250؟","125"],["ما ضعف العدد 36؟","72"],["ما ناتج 15% من 200؟","30"],["ما العدد الذي إذا ضربناه في 6 كان الناتج 54؟","9"],["ما قيمة 1000 متر بالكيلومتر؟","1 كيلومتر"],["كم مليمتراً في السنتيمتر الواحد؟","10"],["كم سنتيمتراً في المتر؟","100"],["ما ناتج 125 + 375؟","500"],["ما ناتج 1000 − 468؟","532"],["ما ناتج 14 × 6؟","84"],["ما ناتج 144 ÷ 12؟","12"],["ما العدد التالي في المتتالية 2، 4، 6، 8؟","10"],["ما العدد التالي في المتتالية 3، 6، 12، 24؟","48"],["ما متوسط الأعداد 4 و6 و8؟","6"],["إذا كان سعر قلم 5 ريالات، فكم سعر 4 أقلام؟","20 ريالاً"],["كم يساوي 0.5 على هيئة كسر اعتيادي؟","1/2"],["ما الكسر المكافئ لـ 2/4 في أبسط صورة؟","1/2"],["ما العدد العشري المكافئ لـ 1/4؟","0.25"],["كم يساوي 3 أس 3؟","27"],["ما الجذر التربيعي للعدد 81؟","9"],["ما أصغر عدد مكوّن من ثلاثة أرقام؟","100"],["ما أكبر عدد مكوّن من رقمين؟","99"],["إذا كان اليوم الاثنين، فما اليوم بعد 10 أيام؟","الخميس"],["كم دقيقة في ساعتين ونصف؟","150 دقيقة"],["ما قياس الزاوية المستقيمة؟","180 درجة"],["ما اسم المثلث الذي أضلاعه الثلاثة متساوية؟","متساوي الأضلاع"],["ما اسم الشكل الرباعي الذي أضلاعه متساوية وزواياه قائمة؟","المربع"],["ما قيمة π التقريبية إلى منزلتين عشريتين؟","3.14"],["إذا كان محيط دائرة يساوي 2πr، فما الرمز r؟","نصف القطر"],["كم يساوي 40% من 50؟","20"],["ما ناتج 7 × 11؟","77"],["ما ناتج 225 ÷ 15؟","15"],["ما العدد الذي يقبل القسمة على 2 و3 معاً من الخيارات: 13، 18، 25؟","18"],["إذا كان معك 50 ريالاً وأنفقت 18، فكم يتبقى؟","32 ريالاً"]]},"أسئلة دينية":{"kind":"text","prompt":"","base":[["كم عدد أركان الإسلام؟","خمسة"],["ما أول شهر في السنة الهجرية؟","محرم"],["ما اسم قبلة المسلمين؟","الكعبة المشرفة"],["كم عدد سور القرآن؟","114"],["من النبي الذي بنى السفينة؟","نوح عليه السلام"],["ما اسم ليلة نزول القرآن؟","ليلة القدر"]],"extra":[["ما اسم المسجد الذي يتجه إليه المسلمون في الصلاة؟","المسجد الحرام"],["من أول الخلفاء الراشدين؟","أبو بكر الصديق"],["ما اسم الشهر الذي يؤدي فيه المسلمون الحج؟","ذو الحجة"]],"items":[["كم عدد سور القرآن الكريم؟","114 سورة"],["ما أطول سورة في القرآن الكريم؟","سورة البقرة"],["ما أقصر سورة في القرآن الكريم؟","سورة الكوثر"],["ما السورة التي لا تبدأ بالبسملة؟","سورة التوبة"],["ما السورة التي وردت فيها البسملة مرتين؟","سورة النمل"],["كم عدد أجزاء القرآن الكريم؟","30 جزءاً"],["في أي شهر نزل القرآن الكريم؟","شهر رمضان"],["ما أول ما نزل من القرآن؟","اقرأ باسم ربك الذي خلق"],["ما القبلة الأولى للمسلمين؟","المسجد الأقصى"],["كم عدد أركان الإسلام؟","خمسة"],["كم عدد أركان الإيمان؟","ستة"],["ما الركن الأول من أركان الإسلام؟","الشهادتان"],["كم صلاة مفروضة في اليوم والليلة؟","خمس صلوات"],["كم ركعة فرض صلاة الفجر؟","ركعتان"],["ما اسم النداء الذي يُعلن به دخول وقت الصلاة؟","الأذان"],["ما الشهر الذي يصومه المسلمون؟","رمضان"],["ما اسم العيد الذي يأتي بعد شهر رمضان؟","عيد الفطر"],["في أي شهر هجري يكون عيد الأضحى؟","ذو الحجة"],["ما اسم الليلة التي هي خير من ألف شهر؟","ليلة القدر"],["ما اسم الصلاة التي تؤدى عند كسوف الشمس؟","صلاة الكسوف"],["من أول الخلفاء الراشدين؟","أبو بكر الصديق"],["من الصحابي الملقب بالفاروق؟","عمر بن الخطاب"],["من الصحابي الملقب بذي النورين؟","عثمان بن عفان"],["من أول مؤذن في الإسلام؟","بلال بن رباح"],["من الصحابي الملقب بسيف الله المسلول؟","خالد بن الوليد"],["من النبي الملقب بخليل الله؟","إبراهيم عليه السلام"],["من النبي الذي ابتلعه الحوت؟","يونس عليه السلام"],["من النبي الذي كلّمه الله؟","موسى عليه السلام"],["من النبي الذي بنى السفينة؟","نوح عليه السلام"],["من النبي الذي آتاه الله ملكاً وعلّمه منطق الطير؟","سليمان عليه السلام"],["من النبي الذي وُلد من غير أب؟","عيسى عليه السلام"],["من النبي الذي رزقه الله بيحيى؟","زكريا عليه السلام"],["ما اسم والد النبي محمد ﷺ؟","عبدالله بن عبدالمطلب"],["ما اسم والدة النبي محمد ﷺ؟","آمنة بنت وهب"],["في أي مدينة وُلد النبي محمد ﷺ؟","مكة المكرمة"],["ما اسم الغار الذي نزل فيه الوحي أول مرة؟","غار حراء"],["ما اسم الغار الذي مكث فيه النبي ﷺ وأبو بكر أثناء الهجرة؟","غار ثور"],["ما اسم أول مسجد بُني في الإسلام؟","مسجد قباء"],["ما اسم الرحلة من مكة إلى المسجد الأقصى؟","الإسراء"],["ما اسم صعود النبي ﷺ إلى السماوات؟","المعراج"],["ما اسم أول معركة كبرى بين المسلمين وقريش؟","غزوة بدر"],["ما اسم الصلح الذي عقده النبي ﷺ مع قريش؟","صلح الحديبية"],["ما السورة التي تعدل ثلث القرآن في فضلها؟","سورة الإخلاص"],["ما اسم الكتاب الذي أُنزل على موسى عليه السلام؟","التوراة"],["ما اسم الكتاب الذي أُنزل على داود عليه السلام؟","الزبور"],["ما اسم الكتاب الذي أُنزل على عيسى عليه السلام؟","الإنجيل"],["ما اسم الملك الذي نزل بالوحي على الأنبياء؟","جبريل عليه السلام"],["ما اسم والد إسماعيل عليه السلام؟","إبراهيم عليه السلام"],["ما اسم أم إسماعيل عليه السلام؟","هاجر"],["ما اسم البئر المشهورة بجوار الكعبة؟","زمزم"]]},"أغاني":{"kind":"media-song","prompt":"","base":[["ما اسم المطربة المصرية صاحبة أغنية «أنت عمري»؟","أم كلثوم"],["من الفنان الذي غنى «نور العين»؟","عمرو دياب"],["من غنى أغنية «الأماكن»؟","محمد عبده"],["من غنت «نسم علينا الهوى»؟","فيروز"],["من غنى «Billie Jean»؟","مايكل جاكسون"],["من غنت «My Heart Will Go On»؟","سيلين ديون"]],"extra":[["من غنى «Bohemian Rhapsody»؟","فرقة Queen"],["من غنت «Rolling in the Deep»؟","أديل"],["من غنى «Shape of You»؟","إد شيران"]],"items":[["أنت عمري - أم كلثوم","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","1wBvuZVE7FI",22,32],["سيرة الحب - أم كلثوم","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","5jVnLbdqR6U",33,43],["قارئة الفنجان - عبد الحليم حافظ","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","nDVv3ecabt8",44,54],["جانا الهوى - عبد الحليم حافظ","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","-RHgvrG69iU",55,65],["زي الهوى - عبد الحليم حافظ","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","GEMSUmTZbYA",66,76],["تملي معاك - عمرو دياب","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","EgmXTmj62ic",22,32],["نور العين - عمرو دياب","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","KLJA-srM_yM",33,43],["أماكن السهر - عمرو دياب","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","dytRwbnEloI",44,54],["بشرة خير - حسين الجسمي","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","QUBvVTNRp4Q",55,65],["ثلاث دقات - أبو ويسرا","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","ejvpVhvKesM",66,76],["داري يا قلبي - حمزة نمرة","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","23ruEfLScnM",22,32],["فاضي شوية - حمزة نمرة","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","guCwdHngTmM",33,43],["الأماكن - محمد عبده","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","w_cYTlhInxM",44,54],["يا طيب القلب - عبدالمجيد عبدالله","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","IKLTTbQTW8w",55,65],["تتنفسك دنياي - عبدالمجيد عبدالله","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","4AG2kwxTjmg",66,76],["على بالي - شيرين","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","8qQ3v0o-xPY",22,32],["مشاعر - شيرين","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","vEfW9sm70tg",33,43],["آه يا ليل - شيرين","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","lCaX2-MK_D8",44,54],["بتمون - إليسا","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","UUBf8bSGq54",55,65],["عايشالك - إليسا","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","2EhC-tMcXUo",66,76],["نسم علينا الهوى - فيروز","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","PY1Ue0ykOrA",22,32],["كان عنا طاحون - فيروز","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","-0BI9-CdrMk",33,43],["زهرة المدائن - فيروز","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","zFAoFRTAc5w",44,54],["حلوة يا بلدي - داليدا","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","N4b1K9GBLQ4",55,65],["يا مسافر وحدك - محمد عبدالوهاب","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","4yaOV3107oM",66,76],["Bohemian Rhapsody - Queen","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","fJ9rUzIMcZQ",22,32],["Billie Jean - Michael Jackson","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","Zi_XLOBDo_Y",33,43],["Shape of You - Ed Sheeran","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","JGwWNGJdvx8",44,54],["Rolling in the Deep - Adele","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","rYEDA3JcQqw",55,65],["Someone Like You - Adele","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","hLQl3WQQoQ0",66,76],["Blinding Lights - The Weeknd","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","4NRXx6U8ABQ",22,32],["Let It Go - Frozen","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","L0MK7qz13bU",33,43],["My Heart Will Go On - Celine Dion","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","3gK_2XdjOdY",44,54],["Eye of the Tiger - Survivor","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","btPJPFnesV4",55,65],["Imagine - John Lennon","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","YkgkThdzX-8",66,76],["Yesterday - The Beatles","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","jo505ZyaCbA",22,32],["Take On Me - a-ha","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","djV11Xbc914",33,43],["Dancing Queen - ABBA","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","xFrGuyw1V8s",44,54],["Never Gonna Give You Up - Rick Astley","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","dQw4w9WgXcQ",55,65],["Happy - Pharrell Williams","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","ZbZSe6N_BXs",66,76],["Despacito - Luis Fonsi","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","kJQP7kiw5Fk",22,32],["Uptown Funk - Bruno Mars","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","OPf0YbXqDm0",33,43],["We Will Rock You - Queen","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","-tJYN-eG1zk",44,54],["I Will Always Love You - Whitney Houston","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","3JWTaaS7LdU",55,65],["All Star - Smash Mouth","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","L_jWHffIx5E",66,76],["Counting Stars - OneRepublic","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","hT_nvWreIhg",22,32],["Viva La Vida - Coldplay","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","dvgZkm1xWPE",33,43],["Perfect - Ed Sheeran","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","2Vv-BfVoq4g",44,54],["Hello - Adele","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","YQHsXMglC9A",55,65],["Chandelier - Sia","أكملوا المقطع شفهياً بعد توقف الصوت؛ ثم شغّلوا بقية الأغنية للتحقق.","2vjPBrBU-TM",66,76]]},"مطاعم":{"kind":"image","prompt":"ما اسم المطعم أو الوجبة الظاهرة في الصورة؟","base":[["ما سلسلة المطاعم السعودية المعروفة بوجبة الدجاج المقلي؟","البيك"],["ما اسم سلسلة مطاعم البرغر ذات الأقواس الذهبية؟","ماكدونالدز"],["ما اسم سلسلة المقاهي ذات شعار حورية البحر؟","ستاربكس"],["ما اسم سلسلة مطاعم الدجاج التي شعارها العقيد؟","كنتاكي"],["ما اسم المطعم الذي يشتهر بساندويتشات الغواصة؟","صب واي"],["ما اسم سلسلة البيتزا التي شعارها دومينو؟","دومينوز بيتزا"]],"extra":[["ما اسم سلسلة مطاعم البرغر المعروفة باسم Whopper؟","برغر كينغ"],["ما اسم سلسلة المقاهي الكندية المعروفة بالدونات والقهوة؟","تيم هورتنز"],["ما اسم سلسلة المطاعم السعودية التي تشتهر بالبروست؟","الطازج"]],"items":[["البيك","Albaik"],["ماكدونالدز","McDonald's"],["ستاربكس","Starbucks"],["كنتاكي","KFC"],["صب واي","Subway (restaurant)"],["دومينوز بيتزا","Domino's Pizza"],["بيتزا هت","Pizza Hut"],["برغر كينغ","Burger King"],["هرفي","Herfy"],["كودو","Kudu (restaurant)"],["الطازج","Al Tazaj"],["شاورمر","Shawarma"],["دانكن","Dunkin' Donuts"],["كريسبي كريم","Krispy Kreme"],["باسكن روبنز","Baskin-Robbins"],["هارديز","Hardee's"],["بابا جونز","Papa Johns"],["شيك شاك","Shake Shack"],["فايف غايز","Five Guys"],["تيم هورتنز","Tim Hortons"],["تشيليز","Chili's"],["أبل بيز","Applebee's"],["تكساس رودهاوس","Texas Roadhouse"],["ذا تشيزكيك فاكتوري","The Cheesecake Factory"],["ناندوز","Nando's"],["بابا جونز بيتزا","Papa John's Pizza"],["وينديز","Wendy's"],["تاكو بيل","Taco Bell"],["بابايز","Popeyes"],["دجاج كنتاكي المقلي","Fried chicken"],["البيتزا","Pizza"],["السوشي","Sushi"],["الشاورما","Shawarma"],["الكبسة","Kabsa"],["المندي","Mandi (food)"],["الفلافل","Falafel"],["الحمص","Hummus"],["الفطائر","Pancake"],["الوافل","Waffle"],["الدونات","Doughnut"],["الآيس كريم","Ice cream"],["الكرواسون","Croissant"],["البرغر","Hamburger"],["الهوت دوغ","Hot dog"],["الباستا","Pasta"],["الرامن","Ramen"],["الباييلا","Paella"],["البوريتو","Burrito"],["التيراميسو","Tiramisu"],["الكنافة","Kunafa"]]},"رياضة":{"kind":"image","prompt":"من اللاعب أو ما اسم الرياضة أو الكأس الظاهر في الصورة؟","base":[["من اللاعب البرتغالي المعروف بلقب CR7؟","كريستيانو رونالدو"],["من اللاعب الأرجنتيني الفائز بكأس العالم 2022؟","ليونيل ميسي"],["ما اسم البطولة العالمية الأهم للمنتخبات في كرة القدم؟","كأس العالم"],["كم لاعباً يشارك من كل فريق داخل ملعب كرة القدم؟","11 لاعباً"],["ما اسم الرياضة التي يستخدم فيها المضرب والكرة الصفراء؟","التنس"],["ما اسم اللاعب المصري المعروف بلقب الملك المصري؟","محمد صلاح"]],"extra":[["من العداء الجامايكي صاحب أرقام قياسية في السرعة؟","يوسين بولت"],["ما اسم رياضة السلة الأمريكية الشهيرة؟","كرة السلة"],["ما اسم البطولة الأوروبية للأندية في كرة القدم؟","دوري أبطال أوروبا"]],"items":[["كريستيانو رونالدو","Cristiano Ronaldo"],["ليونيل ميسي","Lionel Messi"],["محمد صلاح","Mohamed Salah"],["كيليان مبابي","Kylian Mbappé"],["نيمار","Neymar"],["إيرلينغ هالاند","Erling Haaland"],["كريم بنزيما","Karim Benzema"],["لوكا مودريتش","Luka Modrić"],["زين الدين زيدان","Zinedine Zidane"],["دييغو مارادونا","Diego Maradona"],["بيليه","Pelé"],["يوهان كرويف","Johan Cruyff"],["مايكل جوردان","Michael Jordan"],["ليبرون جيمس","LeBron James"],["كوبي براينت","Kobe Bryant"],["ستيفن كاري","Stephen Curry"],["رافاييل نادال","Rafael Nadal"],["روجر فيدرر","Roger Federer"],["نوفاك دجوكوفيتش","Novak Djokovic"],["سيرينا ويليامز","Serena Williams"],["يوسين بولت","Usain Bolt"],["محمد علي","Muhammad Ali"],["مايك تايسون","Mike Tyson"],["تايغر وودز","Tiger Woods"],["مايكل فيلبس","Michael Phelps"],["لويس هاميلتون","Lewis Hamilton"],["ماكس فيرستابن","Max Verstappen"],["شومخر","Michael Schumacher"],["سالم الدوسري","Salem Al-Dawsari"],["ياسر القحطاني","Yasser Al-Qahtani"],["ماجد عبدالله","Majed Abdullah"],["سامي الجابر","Sami Al-Jaber"],["كأس العالم لكرة القدم","FIFA World Cup Trophy"],["كأس دوري أبطال أوروبا","UEFA Champions League trophy"],["كرة القدم","Association football"],["كرة السلة","Basketball"],["كرة التنس","Tennis ball"],["كرة الطائرة","Volleyball"],["كرة الريشة","Badminton"],["مضرب التنس","Tennis racket"],["قفاز الملاكمة","Boxing glove"],["حلبة الملاكمة","Boxing ring"],["مضمار ألعاب القوى","Athletics track"],["خوذة الفورمولا 1","Formula One helmet"],["دراجة سباق","Road bicycle"],["لوح تزلج","Skateboard"],["ملعب ويمبلدون","Wimbledon"],["ملعب كامب نو","Camp Nou"],["ملعب سانتياغو برنابيو","Santiago Bernabéu Stadium"],["الألعاب الأولمبية","Olympic Games"]]},"ميمز":{"kind":"media-meme","prompt":"","base":[["ما اسم المؤثر الصوتي الشهير الذي يضيف نغمة صدمة عميقة؟","Vine boom"],["ما اسم الميم الذي يعرض شخصاً يرفع حاجبيه بدهشة مع عبارة Emotional Damage؟","Emotional Damage"],["ما اسم الميم الذي يبدأ بصوت ثم تظهر شاشة Wasted؟","GTA Wasted"],["ما اسم الميم الذي يخدعك لتفتح فيديو Rick Astley؟","Rickroll"],["ما اسم الصوت الذي يعلن اجتماع اللاعبين في Among Us؟","Emergency meeting"],["ما اسم الميم الذي تظهر فيه قطة تعزف على لوحة مفاتيح؟","Keyboard Cat"]],"extra":[["ما اسم الميم الذي يوقف المشهد ثم يعرض عبارة To be continued؟","To be continued"],["ما العبارة التي اشتهر بها ميم Steven He؟","Emotional Damage!"],["ما اسم الميم الذي يستخدم صوت سقوط أنبوب معدني؟","Metal pipe falling"]],"items":[["Oh no! Our table! It's broken!","Oh no! Our table! It's broken!","https://www.myinstants.com/instant/oh-no-our-table-its-broken-23661/embed/"],["Emotional Damage Steven He","Emotional Damage!","https://www.myinstants.com/instant/emotional-damage-43302/embed/"],["Vine boom sound effect","Vine boom","https://www.myinstants.com/instant/vine-boom-sound-70972/embed/"],["Bruh sound effect meme","Bruh","https://www.myinstants.com/instant/bruh/embed/"],["To be continued JoJo meme","To be continued","https://www.myinstants.com/instant/to-be-continued-jojo/embed/"],["GTA San Andreas mission failed meme","Mission failed — we'll get 'em next time","https://www.myinstants.com/instant/mission-failed/embed/"],["What da dog doin meme sound","What da dog doin'?","https://www.myinstants.com/instant/what-da-dog-doin-35890/embed/"],["Among Us emergency meeting sound","Emergency meeting!","https://www.myinstants.com/instant/among-us-emergency-meeting-5844/embed/"],["Among Us sus meme sound","Sus","https://www.myinstants.com/instant/among-us-sus-39321/embed/"],["Coffin dance meme music","Coffin dance","https://www.myinstants.com/instant/coffin-dance-5236/embed/"],["Windows XP error sound meme","Windows error sound","https://www.myinstants.com/instant/windows-xp-error/embed/"],["GTA wasted sound meme","Wasted","https://www.myinstants.com/instant/gta-v-wasted/embed/"],["Rick Astley Never Gonna Give You Up rickroll","Rickroll","https://www.myinstants.com/instant/rickroll/embed/"],["Nyan Cat meme sound","Nyan Cat","https://www.myinstants.com/instant/nyan-cat/embed/"],["Dramatic chipmunk meme sound","Dramatic chipmunk","https://www.myinstants.com/instant/dramatic-chipmunk/embed/"],["Keyboard Cat meme","Keyboard Cat","https://www.myinstants.com/instant/keyboard-cat/embed/"],["It's Wednesday my dudes meme sound","It's Wednesday, my dudes!","https://www.myinstants.com/instant/it-is-wednesday-my-dudes-73654/embed/"],["I like ya cut G meme sound","I like ya cut, G!","https://www.myinstants.com/instant/i-like-ya-cut-g-54844/embed/"],["Are ya winning son meme","Are ya winning, son?","https://www.myinstants.com/instant/are-ya-winning-son-64791/embed/"],["Why are you running meme","Why are you running?!","https://www.myinstants.com/instant/why-are-you-running-15312/embed/"],["It's over 9000 Dragon Ball meme","It's over 9000!","https://www.myinstants.com/instant/its-over-9000/embed/"],["Mission accomplished meme sound","Mission accomplished","https://www.myinstants.com/instant/mission-accomplished/embed/"],["record scratch freeze frame meme audio","Record scratch / freeze frame","https://www.myinstants.com/instant/record-scratch/embed/"],["sad violin meme sound","Sad violin","https://www.myinstants.com/instant/sad-violin-the-meme-one/embed/"],["airhorn meme sound effect","Airhorn","https://www.myinstants.com/instant/airhorn/embed/"],["Mario death sound meme","Mario death sound","https://www.myinstants.com/instant/mario-death-sound-49017/embed/"],["Windows shutdown sound meme","Windows shutdown","https://www.myinstants.com/instant/windows-shutdown-62414/embed/"],["Vine boom with metal pipe falling meme","Metal pipe falling","https://www.myinstants.com/instant/metal-pipe-falling-95880/embed/"],["metal pipe falling sound effect meme","Metal pipe","https://www.myinstants.com/instant/metal-pipe-falling-sound-effect-7737/embed/"],["vine thud sound effect meme","Vine thud","https://www.myinstants.com/instant/vine-thud-9929/embed/"],["bruh sound effect arabic meme","Bruh","https://www.myinstants.com/instant/bruh/embed/"],["Arab funny laugh meme audio","ضحكة الميم","https://www.myinstants.com/instant/dhk-75227/embed/"],["يا ساتر ميم صوت عربي","يا ساتر","https://www.myinstants.com/instant/what-is-happening/embed/"],["ميم لا يا شيخ صوت","لا يا شيخ","https://www.myinstants.com/instant/bruh/embed/"],["ميم وش ذا الصوت عربي","وش ذا؟","https://www.myinstants.com/instant/what-is-happening/embed/"],["ميم يا حبيبي يا رسول الله صوت","يا حبيبي","https://www.myinstants.com/instant/dhk-75227/embed/"],["ميم الله يسعدك صوت مضحك سعودي","الله يسعدك","https://www.myinstants.com/instant/dhk-75227/embed/"],["ميم وش قاعد يصير صوت","وش قاعد يصير؟","https://www.myinstants.com/instant/what-is-happening/embed/"],["ميم هاه هاه هاه ضحك عربي","ضحكة متكررة","https://www.myinstants.com/instant/cat-laugh-93468/embed/"],["ميم صدمة صوت عربي","مؤثر الصدمة","https://www.myinstants.com/instant/vine-boom-sound-70972/embed/"],["Minecraft oof sound meme","Oof","https://www.myinstants.com/instant/minecraft-oof-22534/embed/"],["Roblox oof sound effect meme","Oof","https://www.myinstants.com/instant/roblox-oof/embed/"],["vine wow meme sound","Wow","https://www.myinstants.com/instant/record-scratch/embed/"],["anime Nani meme sound","Nani?!","https://www.myinstants.com/instant/nani/embed/"],["anime ara ara meme sound","Ara ara","https://www.myinstants.com/instant/anime-ara-ara-mommy-41438/embed/"],["bruh moment meme video","Bruh moment","https://www.myinstants.com/instant/bruh/embed/"],["sad hamster meme sound","Sad hamster","https://www.myinstants.com/instant/sad-hamster-55213/embed/"],["cat laughing meme sound","ضحكة القط","https://www.myinstants.com/instant/cat-laugh-93468/embed/"],["Pedro raccoon meme music","Pedro Pedro","https://www.myinstants.com/instant/pedro-pedro-pedro-44416/embed/"],["Skibidi toilet meme sound","Skibidi","https://www.myinstants.com/instant/skibidi-toilet-69886/embed/"]]}};
+const ADDED_IMAGE_PROMPTS = {};
+const textTopicPrompt = (emoji, question) => `<div class="added-topic"><span>${emoji}</span><div>${question}</div></div>`;
+const mediaSongPrompt = (title, videoId, startAt, pauseAt, detail) => `<div class="media-card media-song-card" data-media-kind="song" data-video-id="${videoId}" data-start-at="${startAt}" data-pause-at="${pauseAt}">
+ <p>${detail}</p>
+ <div class="media-player-wrap"><div class="media-youtube-player"></div></div>
+ <div class="media-controls">
+  <button class="media-start-button" disabled>▶ تشغيل مقطع الأغنية</button>
+  <button class="media-replay-button" disabled>↻ إعادة المقطع</button>
+  <button class="media-continue-button" hidden>▶ تشغيل بقية الأغنية</button>
+ </div>
+ <div class="media-status" aria-live="polite">جارٍ تجهيز الأغنية تلقائياً داخل السؤال...</div>
+ <small>يبدأ المقطع من جزء محدد ويتوقف تلقائياً عند نقطة التكملة. بعد كشف الإجابة يظهر زر تشغيل بقية الأغنية. لا حاجة لإدخال أي رابط.</small>
+</div>`;
+
+const mediaMemePrompt = (embedUrl, detail) => `<div class="media-card media-meme-card" data-media-kind="meme">
+ <p>${detail}</p>
+ <div class="media-sound-frame-wrap">
+  <iframe class="media-sound-embed" src="${embedUrl}" title="مقطع صوتي للميم" loading="eager" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ </div>
+ <div class="media-status" aria-live="polite">المقطع جاهز. اضغط زر التشغيل داخل المشغّل لسماع الميم.</div>
+ <small>المقطع الصوتي مدمج هنا داخل صفحة السؤال؛ لا يفتح تبويباً جديداً.</small>
+</div>`;
+
+let youtubeApiPromise = null;
+let activeMedia = null;
+function ensureYouTubeApi(){
+ if(window.YT && window.YT.Player) return Promise.resolve();
+ if(youtubeApiPromise) return youtubeApiPromise;
+ youtubeApiPromise = new Promise((resolve,reject)=>{
+  const timeout = setTimeout(()=>reject(new Error("انتهت مهلة تحميل مشغل YouTube")),18000);
+  const previous = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function(){
+   if(typeof previous === "function") { try { previous(); } catch(_){} }
+   clearTimeout(timeout); resolve();
+  };
+  if(!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')){
+   const script=document.createElement("script");
+   script.src="https://www.youtube.com/iframe_api";
+   script.async=true;
+   script.onerror=()=>{clearTimeout(timeout);reject(new Error("تعذّر تحميل مشغل YouTube"));};
+   document.head.appendChild(script);
+  }
+ });
+ return youtubeApiPromise;
+}
+function stopActiveMedia(){
+ if(activeMedia && typeof activeMedia.cleanup === "function") activeMedia.cleanup();
+ activeMedia=null;
+}
+function setupMediaQuestion(){
+ stopActiveMedia();
+ const card=$.querySelector(".media-card");
+ if(!card)return;
+ const kind=card.dataset.mediaKind;
+ const status=card.querySelector(".media-status");
+ const setStatus=(message)=>{if(status)status.textContent=message;};
+ if(kind==="meme"){
+  const frame=card.querySelector(".media-sound-embed");
+  if(frame) frame.addEventListener("error",()=>setStatus("تعذّر تحميل هذا الصوت من المصدر الخارجي. تحقق من اتصال الإنترنت."),{once:true});
+  return;
+ }
+ if(kind!=="song")return;
+ const videoId=card.dataset.videoId;
+ const startAt=Math.max(0,Number(card.dataset.startAt)||0);
+ const pauseAt=Math.max(startAt+1,Number(card.dataset.pauseAt)||startAt+10);
+ const playerHost=card.querySelector(".media-youtube-player");
+ const startButton=card.querySelector(".media-start-button");
+ const replayButton=card.querySelector(".media-replay-button");
+ const continueButton=card.querySelector(".media-continue-button");
+ let player=null,ready=false,answerRevealed=false,played=false,enforceCutoff=true;
+ let cutoffReached=false,resumeAt=pauseAt,monitorId=null,disposed=false;
+ const stopMonitor=()=>{if(monitorId!==null){clearInterval(monitorId);monitorId=null;}};
+ const markCutoff=()=>{
+  if(cutoffReached || !player)return;
+  cutoffReached=true;
+  resumeAt=pauseAt;
+  enforceCutoff=false;
+  stopMonitor();
+  try{player.pauseVideo();}catch(_){}
+  continueButton.hidden=!answerRevealed;
+  setStatus("توقف المقطع تلقائياً عند نقطة التكملة. أكملوا الأغنية شفهياً، ثم اكشفوا الإجابة لتشغيل الباقي.");
+ };
+ const monitorPlayback=()=>{
+  if(monitorId!==null || !player || disposed)return;
+  monitorId=setInterval(()=>{
+   if(disposed || !player || !enforceCutoff)return;
+   try{
+    if(player.getPlayerState()!==1)return;
+    const current=Number(player.getCurrentTime());
+    // هامش صغير قبل نقطة النهاية لتفادي تجاوزها بين دورات الفحص.
+    if(Number.isFinite(current) && current>=pauseAt-0.35) markCutoff();
+   }catch(_){}
+  },80);
+ };
+ const startSnippet=()=>{
+  if(!player||!ready||disposed)return;
+  stopMonitor();
+  answerRevealed=false;
+  cutoffReached=false;
+  enforceCutoff=true;
+  resumeAt=pauseAt;
+  played=true;
+  continueButton.hidden=true;
+  replayButton.disabled=false;
+  startButton.textContent="▶ تشغيل المقطع من جديد";
+  try{
+   // endSeconds هو حد الإيقاف الأصلي في مشغّل YouTube، والمراقبة أعلاه شبكة أمان إضافية.
+   player.loadVideoById({videoId:videoId,startSeconds:startAt,endSeconds:pauseAt});
+   monitorPlayback();
+   setStatus("بدأ المقطع من الثانية "+startAt+"؛ سيتوقف تلقائياً عند الثانية "+pauseAt+".");
+  }catch(_){setStatus("تعذّر بدء المقطع. قد يكون الفيديو غير متاح للتضمين.");}
+ };
+ startButton.disabled=true;
+ replayButton.disabled=true;
+ continueButton.hidden=true;
+ ensureYouTubeApi().then(()=>{
+  if(!card.isConnected || disposed)return;
+  playerHost.id="majlis-yt-player-"+Date.now()+"-"+Math.floor(Math.random()*10000);
+  const playerVars={playsinline:1,controls:0,rel:0,iv_load_policy:3,fs:0,disablekb:1};
+  // لا نرسل origin بقيمة null عند فتح الملف محلياً.
+  if(window.location.origin && window.location.origin!=="null") playerVars.origin=window.location.origin;
+  player=new YT.Player(playerHost.id,{
+   width:"100%",height:"100%",videoId,
+   playerVars,
+   events:{
+    onReady:(event)=>{
+     if(!card.isConnected || disposed)return;
+     ready=true;
+     try{
+      const frame=event.target.getIframe();
+      if(frame) frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+      event.target.cueVideoById({videoId:videoId,startSeconds:startAt,endSeconds:pauseAt});
+     }catch(_){}
+     startButton.disabled=false;
+     setStatus("المقطع جاهز. اضغط تشغيل؛ سيتوقف عند نقطة التكملة المحددة.");
+    },
+    onStateChange:(event)=>{
+     if(disposed)return;
+     if(event.data===1 && enforceCutoff) monitorPlayback();
+     // التقط نهاية النطاق الأصلية حتى لو أوقف YouTube الفيديو قبل دورة المؤقت التالية.
+     if((event.data===2 || event.data===0) && enforceCutoff && played){
+      try{
+       const current=Number(event.target.getCurrentTime());
+       if(Number.isFinite(current) && current>=pauseAt-1.1) markCutoff();
+       else if(event.data===0){
+        stopMonitor();
+        setStatus("انتهى الفيديو قبل نقطة التكملة أو وصل لنهايته.");
+       }
+      }catch(_){}
+     }
+    },
+    onError:(event)=>{
+     const messages={
+      2:"معرّف الفيديو غير صالح.",
+      5:"تعذّر تشغيل صيغة الفيديو.",
+      100:"الفيديو غير موجود أو أُزيل.",
+      101:"صاحب الفيديو لا يسمح بتضمينه داخل المواقع.",
+      150:"صاحب الفيديو لا يسمح بتضمينه داخل المواقع.",
+      153:"YouTube رفض تشغيل الفيديو لأن الملف المفتوح محلياً لا يرسل عنوان مصدر HTTP (Referer). هذا قيد من YouTube والمتصفح، وليس من مؤقت الإيقاف."
+     };
+     stopMonitor();
+     setStatus(messages[event.data]||"تعذّر تحميل هذا الفيديو. قد لا يسمح مالكه بالتضمين.");
+     startButton.disabled=true;
+     replayButton.disabled=true;
+     continueButton.hidden=true;
+    }
+   }
+  });
+ }).catch(()=>setStatus("تعذّر تحميل مشغّل YouTube. تحقق من اتصال الإنترنت."));
+ startButton.onclick=startSnippet;
+ replayButton.onclick=startSnippet;
+ continueButton.onclick=()=>{
+  if(!player||!ready||!answerRevealed||disposed)return;
+  try{
+   stopMonitor();
+   enforceCutoff=false;
+   const from=cutoffReached?pauseAt:Math.max(0,resumeAt);
+   // seekTo يلغي endSeconds كما توضح وثائق YouTube، وهذا مطلوب لتشغيل بقية الأغنية.
+   player.seekTo(from+0.08,true);
+   player.playVideo();
+   continueButton.hidden=true;
+   setStatus("تعمل بقية الأغنية الآن داخل السؤال.");
+  }catch(_){setStatus("تعذّر متابعة الأغنية داخل المشغّل.");}
+ };
+ activeMedia={
+  cleanup(){
+   disposed=true;
+   stopMonitor();
+   try{if(player && typeof player.destroy==="function")player.destroy();}catch(_){}
+  },
+  pauseForAnswer(){
+   answerRevealed=true;
+   if(!player||!ready||!played){setStatus("اكشفوا الإجابة بعد تشغيل المقطع أولاً.");return;}
+   try{
+    const current=Number(player.getCurrentTime());
+    if(!cutoffReached && Number.isFinite(current) && current>=pauseAt-0.35) markCutoff();
+    else if(!cutoffReached && player.getPlayerState()===1){
+     resumeAt=current;
+     player.pauseVideo();
+     stopMonitor();
+    }
+    continueButton.hidden=false;
+    setStatus(cutoffReached
+     ?"تم كشف الإجابة. اضغط «تشغيل بقية الأغنية» للمتابعة من نقطة التوقف."
+     :"تم كشف الإجابة. اضغط «تشغيل بقية الأغنية» للمتابعة من موضع الإيقاف.");
+   }catch(_){}
+  }
+ };
+}
+
+Object.entries(ADDED_CATEGORY_DATA).forEach(([category, bank]) => {
+  DATA[category] = bank.base;
+  EX[category] = bank.extra.map(([question, answer]) => question + "|" + answer);
+  VQ[category] = [[], [], []];
+  if (bank.kind === "image") {
+    EXTERNAL_IMAGE_TITLES[category] = {};
+    ADDED_IMAGE_PROMPTS[category] = bank.prompt;
+    bank.items.forEach(([answer, title], index) => {
+      EXTERNAL_IMAGE_TITLES[category][answer] = title;
+      VQ[category][index % 3].push(["", answer]);
+    });
+  } else if (bank.kind === "text") {
+    const emoji = category === "رياضيات" ? "🧮" : "🕌";
+    bank.items.forEach(([question, answer], index) => {
+      VQ[category][index % 3].push([textTopicPrompt(emoji, question), answer]);
+    });
+  } else if (bank.kind === "media-song") {
+    bank.items.forEach(([title, answer, videoId, startAt, pauseAt], index) => {
+      VQ[category][index % 3].push([mediaSongPrompt(title, videoId, startAt, pauseAt, "استمعوا إلى الجزء القصير، ثم أكملوا الأغنية شفهياً عند توقف الصوت."), answer]);
+    });
+  } else if (bank.kind === "media-meme") {
+    bank.items.forEach(([title, answer, embedUrl], index) => {
+      VQ[category][index % 3].push([mediaMemePrompt(embedUrl, "شغّلوا الصوت المجهّز داخل الصفحة، ثم أكملوا العبارة أو الميم قبل كشف الإجابة."), answer]);
+    });
+  }
+});
+
+const EXTERNAL_IMAGE_PROMPTS={
+ "جغرافيا":"ما اسم المعلم الظاهر في الصورة؟","السعودية":"ما اسم هذا المعلم أو الموقع السعودي؟","علوم":"ما اسم هذا الشيء أو المفهوم العلمي؟","منوعات":"ما اسم الشيء الظاهر في الصورة؟","أفلام":"من الشخصية أو ما العمل الظاهر في الصورة؟","ألعاب":"من هذه الشخصية أو ما اسم اللعبة؟","أنمي":"من هذه الشخصية؟","سيارات":"ما اسم الشركة أو طراز السيارة الظاهر في الصورة؟","أعلام":"علم أي دولة هذا؟"
+};
+Object.assign(EXTERNAL_IMAGE_PROMPTS, ADDED_IMAGE_PROMPTS);
+const externalPicture=(title,prompt)=>`<div class="q-picture external"><div class="external-image" data-wiki-title="${encodeURIComponent(title)}">جارٍ تحميل الصورة من مصدر خارجي...</div></div><div class="picture-prompt">${prompt}</div>`;
+Object.entries(VQ).forEach(([category,levels])=>levels.forEach(level=>level.forEach(question=>{
+ if(!EXTERNAL_IMAGE_PROMPTS[category]) return;
+ const title=(EXTERNAL_IMAGE_TITLES[category]||{})[question[1]]||question[1];
+ question[0]=externalPicture(title,EXTERNAL_IMAGE_PROMPTS[category]||"ما اسم الصورة؟");
+})));
+const wikiImageCache=new Map();
+async function getExternalThumbnail(title){
+ if(!wikiImageCache.has(title)){
+  wikiImageCache.set(title,(async()=>{
+   // نبحث أولاً في ويكيميديا كومنز للحصول على ملف صورة مباشر، ثم نجرب صورة المقالة.
+   try{
+    const commonsApi="https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=3&gsrsearch="+encodeURIComponent('"'+title+'"')+"&prop=imageinfo&iiprop=url&iiurlwidth=640&origin=*";
+    const commonsData=await fetch(commonsApi).then(r=>{if(!r.ok)throw new Error("commons request failed");return r.json()});
+    const files=Object.values(commonsData.query?.pages||{}).filter(page=>page.imageinfo?.[0]);
+    if(files.length){
+     const file=files[0],info=file.imageinfo[0];
+     return {src:info.thumburl||info.url,href:"https://commons.wikimedia.org/wiki/"+encodeURIComponent(file.title.replace(/ /g,"_"))};
+    }
+   }catch(e){}
+   try{
+    const wikiApi="https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=thumbnail&pithumbsize=640&redirects=1&origin=*&titles="+encodeURIComponent(title);
+    const wikiData=await fetch(wikiApi).then(r=>{if(!r.ok)throw new Error("wikipedia request failed");return r.json()});
+    const page=Object.values(wikiData.query?.pages||{})[0];
+    if(page?.thumbnail?.source)return {src:page.thumbnail.source,href:"https://en.wikipedia.org/wiki/"+encodeURIComponent(title.replace(/ /g,"_"))};
+   }catch(e){}
+   return null;
+  })());
+ }
+ return wikiImageCache.get(title);
+}
+async function loadExternalImages(){
+ const nodes=[...$.querySelectorAll("[data-wiki-title]")];
+ for(const node of nodes){
+  const title=decodeURIComponent(node.dataset.wikiTitle);
+  const commons="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search="+encodeURIComponent(title);
+  const image=await getExternalThumbnail(title);
+  if(image){
+   const link=document.createElement("a");link.href=image.href;link.target="_blank";link.rel="noopener noreferrer";link.className="external-photo-link";
+   const img=document.createElement("img");img.src=image.src;img.alt="صورة خارجية لموضوع السؤال";img.loading="eager";img.referrerPolicy="no-referrer";
+   img.onerror=()=>{node.innerHTML="<a class=\"external-fallback\" target=\"_blank\" rel=\"noopener noreferrer\" href=\""+commons+"\">تعذّر عرض الصورة — افتح صور الموضوع</a>"};
+   link.appendChild(img);node.replaceChildren(link);
+   const credit=document.createElement("a");credit.className="image-credit";credit.href=image.href;credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent="المصدر: Wikimedia Commons / Wikipedia";node.appendChild(credit);
+  }else{
+   node.innerHTML="<a class=\"external-fallback\" target=\"_blank\" rel=\"noopener noreferrer\" href=\""+commons+"\">افتح الصور الخارجية لهذا السؤال</a>";
+  }
+ }
+}
+function countQuestionBank(){
+ return Object.keys(DATA).reduce((total,category)=>{
+  const basic=DATA[category]?.length||0;
+  const text=(EX[category]||[]).reduce((n,level)=>n+level.split("~").filter(Boolean).length,0);
+  const visual=(VQ[category]||[]).reduce((n,level)=>n+level.length,0);
+  return total+basic+text+visual;
+ },0);
+}
+const BANK_TOTAL=countQuestionBank();
+
+
+const C=["var(--red)","var(--teal)"],$=document.getElementById("app");
+let names=["الفريق الأول","الفريق الثاني"],score,used,turn,dbl,dblOn,timer;
+const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function start(){
+ $.innerHTML=`<h1>تحدّي المجلس</h1><div class="box">
+ <p>لكل فريق سؤال في كل جولة، وصاحب أعلى نقاط يفوز.</p><p class="bank-count">بنك اللعبة يحتوي على ${BANK_TOTAL} سؤالاً متنوعاً، وتتغير الأسئلة بين الجولات.</p><div class="category-counts">${Object.keys(DATA).map(k=>`<span><b>${k}</b> · ${DATA[k].length+(EX[k]||[]).reduce((n,l)=>n+l.split("~").filter(Boolean).length,0)+(VQ[k]||[]).reduce((n,l)=>n+l.length,0)} سؤال</span>`).join("")}</div>
+ ${[0,1].map(i=>`<input id="n${i}" maxlength="18" aria-label="اسم الفريق" value="${esc(names[i])}">`).join("")}
+ <p>اختاروا فئات الجولة</p><div class="row">${Object.keys(DATA).map(k=>`<label><input type="checkbox" style="width:auto" value="${k}" ${(!cats||cats.includes(k))?"checked":""}> ${k}</label>`).join("")}</div><div class="row"><button id="go">ابدأ اللعب</button></div></div>`;
+ go.onclick=()=>{const pick=[...$.querySelectorAll(":checked")].map(c=>c.value);if(!pick.length){go.textContent="اختاروا فئة واحدة على الأقل";return}cats=pick;G={};cats.forEach(k=>G[k]=deal(k));names=[0,1].map(i=>document.getElementById("n"+i).value.trim()||names[i]);score=[0,0];used={};turn=0;dbl=[true,true];help=[0,1].map(()=>({c:2,f:2,s:2}));board()};
+}
+const scores=()=>`<div class="teams">${[0,1].map(i=>`<div class="team ${i==turn?"on":""}" style="--c:${C[i]}">${esc(names[i])}<div class="num">${score[i]}</div></div>`).join("")}</div>`;
+function board(){
+ clearInterval(timer);stopActiveMedia();dblOn=false;
+ if(Object.keys(used).length==cats.length*6)return end();
+ $.innerHTML=scores()+`<h2>دور ${esc(names[turn])}</h2>`+cats.map(k=>`<div class="cat"><h2>${k}</h2><div class="pts">${[0,1].map(t=>`<div class="side" style="--c:${C[t]}">${[0,1,2].map(l=>`<button data-k="${k}" data-i="${l*2+t}" ${t!=turn||used[k+(l*2+t)]?"disabled":""}>${(l+1)*200}</button>`).join("")}</div>`).join("")}</div></div>`).join("");
+ $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>ask(b.dataset.k,+b.dataset.i));
+}
+const GR='كانبرا،أوتاوا،القاهرة،طوكيو،باريس،عمّان،مدريد،بغداد،الرباط،روما،لندن،أنقرة،مسقط،سيول،أثينا،بكين،بوينس آيرس،أوسلو،ويلينغتون،أستانا،ريكيافيك،ليما،نيروبي،هلسنكي،مونتيفيديو\nالمغرب،الفاتيكان،روسيا،إيطاليا،السويد،اليابان،ألمانيا،كوريا الجنوبية،بريطانيا،فرنسا،التشيك،رومانيا،هولندا،فنلندا،النمسا،بلجيكا،الدنمارك،أوكرانيا،بولندا،أيرلندا،بنغلاديش،تايلاند،نيجيريا،إستونيا،بلغاريا\nالمحيط الهادئ،المحيط الأطلسي،المحيط الهندي،المحيط المتجمد الشمالي\nمضيق جبل طارق،مضيق هرمز،مضيق باب المندب،مضيق البوسفور\nأمريكا الجنوبية،أفريقيا،آسيا،أوروبا\nالتايمز،السين،الدانوب،الراين\nبحيرة بايكال،بحيرة فيكتوريا،بحر قزوين،بحيرة تنجانيقا\nجبال الأنديز،جبال الهيمالايا،جبال الروكي،جبال الألب\nغرينلاند،مدغشقر،بورنيو،غينيا الجديدة\nالرياض،مكة المكرمة،المدينة المنورة،جدة،أبها،الطائف،بريدة،جازان،الظهران،العُلا،الجوف،عرعر،سكاكا،نيوم\nأخضر،أزرق،أحمر،أصفر،برتقالي،الأخضر\nالمنطقة الشرقية،منطقة الرياض،منطقة القصيم،منطقة عسير\nبئر الدمام رقم 7 (بئر الخير)،بئر الغوار رقم 1،بئر أبقيق رقم 3،بئر القطيف رقم 2\nالريال السعودي،الدينار الكويتي،الدرهم الإماراتي،الين،الجنيه الإسترليني،الفرنك السويسري\nالنخلة،السدرة،الغاف،الأراك\nالخليج العربي،البحر الأحمر،بحر العرب،البحر المتوسط\nالعربية،الإنجليزية،البرتغالية،الإسبانية\nالصقر،النسر،البومة،العقاب،الطيور،الثعبان،الحصان،الثور،الباندا،النحل\nالقهوة السعودية،الشاي،الكركديه،اللبن\n23 سبتمبر،22 فبراير،11 مارس،2 ديسمبر\nجزر فرسان،جزيرة تاروت،جزيرة دارين،جزيرة تيران\nأرامكو،سابك،معادن،أدنوك\nالعرضة،السامري،المزمار،الخطوة\nحي الطريف،حي البجيري،حي غصيبة،حي سمحان\nجبل أجا (أو سلمى)،جبل طويق،جبل السودة،جبل اللوز\nالملك سعود،الملك فيصل،الملك خالد،الملك فهد\nالحِجر،حي الطريف،جدة التاريخية،الأحساء\nثاني أكسيد الكربون،الأكسجين،النيتروجين،الهيدروجين\nعطارد،المريخ،المشتري،زحل،نبتون،الزهرة\nAu،Ag،Fe،Na،K،Pb،Cu\nH2O،CO2،O2،NaCl\nالقلب،الدماغ،الجلد،الكلية،الكبد،الرئة\nالألماس،الحديد،الكوارتز،الجرانيت\nالشمس،بروكسيما سنتوري،نجم الشعرى،النجم القطبي\nالجذور،الأوراق،الساق،الأزهار\nالتبخر،التكاثف،الانصهار،التجمد\nالجاذبية،المغناطيسية،الاحتكاك،الطرد المركزي\nالأوم،الفولت،الأمبير،الواط،النيوتن\nالميتوكوندريا،النواة،الرايبوسوم،جهاز جولجي\nألكسندر فلمنج،لويس باستور،ماري كوري،إدوارد جينر\nعظمة الركاب،عظمة المطرقة،عظمة السندان،عظمة الأنف\nتيتان،يوروبا،غانيميد،إنسيلادوس\nالربيع،الصيف،الخريف،الشتاء\nرمضان،محرم،شعبان،شوال\nالزئبق،الرصاص،القصدير،النحاس\nالمثمن،المسدس،المسبع،المخمس\nصفر،عشرة،خمسون،مئة\nفان جوخ،مونيه،بيكاسو،رامبرانت\nشكسبير،فيكتور هوغو،تشارلز ديكنز،تولستوي\nالجاحظ،ابن المقفع،المتنبي،ابن خلدون\nسيمبا،سكار،موفاسا،أبو\nوودي،باز يطير،ريكس،سليم\nهوغوورتس،دورمسترانغ،بوباتون،إلفرموني\nجيمس كاميرون،كريستوفر نولان،ستيفن سبيلبرغ،مصطفى العقاد،فرانسيس فورد كوبولا،ألفريد هيتشكوك،ريدلي سكوت\nالفيبرانيوم،الأدمانتيوم،الكريبتونايت،الميثريل\nشريك،أولاف،ريمي،نيمو،دوري،لايتنينغ ماكوين\nبروس واين،كلارك كنت،بيتر باركر،توني ستارك\nالأسد الملك،Frozen،Titanic،البحث عن نيمو،Jurassic Park،Toy Story،Ratatouille،Up،سيد الخواتم،Parasite\nياسمين،أريل،بيل،ميني\nسبايدرمان،باتمان،سوبرمان،آيرون مان\nجوني ديب،روبرت داوني جونيور،توم هانكس،هيث ليدجر،ماكولي كولكين،براد بيت\nإلسا،آنا،موانا،رابونزل\nفولدمورت،دراكو مالفوي،سيفيروس سنيب،غريندلوالد\nغوثام،متروبوليس،واكاندا،أسغارد\nباندورا،أراكيس،تاتوين،كريبتون\nHAL 9000،Skynet،JARVIS،WALL-E\nA New Hope،The Empire Strikes Back،Return of the Jedi،The Phantom Menace\nهانز زيمر،جون ويليامز،هوارد شور،إنيو موريكوني\nماريو،لويجي،لينك،كريتوس،باوزر،باك مان\nبيتش،ديزي،زيلدا،روزالينا\nماينكرافت،Fortnite،تتريس،ببجي،روبلوكس\nروكستار،إيبك قيمز،EA،إنفينيتي وارد،فروم سوفتوير،فروم سوفتوير،CD Projekt Red،يوبيسوفت\nسوني،مايكروسوفت،نينتندو،سيجا\nكرة القدم،الكرة الطائرة،كرة السلة،كرة اليد\nالمعول،الفأس،المجرفة،السيف\nبوكي بول،ماستر كيوب،الكرة السحرية،البوكيديكس\nالمحتال (Impostor)،القاتل،الجاسوس،المتسلل\nلارا كروفت،إيلي،ساموس،جيل فالنتاين\nآرثر مورغان،جون مارستون،داتش،مايكا\nماركوس بيرسون (نوتش)،شيغيرو مياموتو،أليكسي باجيتنوف،هيديو كوجيما\nلوس سانتوس،ليبرتي سيتي،فايس سيتي،سان فييرو\nالثمانينيات،السبعينيات،التسعينيات،الستينيات\nسوليد سنيك،ماستر تشيف،سام فيشر،ديوك نوكم\nلوفي،كونان،ناروتو،غوكو،زورو،تانجيرو،فيجيتا،كاكاشي،سانجي،سايتاما،تشوبر،نيزوكو،إيتاشي،كيلوا،غوهان،لولوش،ليفاي،آش،ريوك،بيكاتشو،لايت ياغامي،غوجو ساتورو،L (إل)،إدوارد إلريك،ميدوريا إيزوكو،إيتشيغو كوروساكي،إيرين ييغر،كوراما\nشينيتشي كودو (سينشي)،هيجي هاتوري،كوغورو موري،كايتو كيد\nتسوغومي أوبا،يوشيهيرو توغاشي،إييتشيرو أودا،أكيرا تورياما،ماساشي كيشيموتو،غوشو أوياما،هاياو ميازاكي،هاجيمي إيساياما،تيتي كوبو\nدورايمون (عبقور)،توتورو،هالو كيتي،غارفيلد\nقرية الورق (كونوها)،قرية الرمل،قرية الضباب،قرية السحاب\nمطاطياً،نارياً،جليدياً،رملياً\nكرات التنين،أحجار الفلاسفة،كنوز ون بيس،بطاقات الجشع\nمحقق،طبيب،معلم،طيار\nجيبلي،توي أنيميشن،مادهاوس،بونز\nتويوتا،أودي،بورشه،فورد،نيسان،هوندا،شيفروليه،هيونداي،إنفينيتي،فولكس فاجن\nهنري فورد،إنزو فيراري،كارل بنز،فرديناند بورشه\nالمقود،المكابح،ناقل الحركة،الدواسة\nالبنزين،الديزل،الغاز،الكيروسين\nنظام منع انغلاق المكابح،نظام التحكم بالثبات،الوسائد الهوائية،نظام مراقبة ضغط الإطارات\nوانكل،بوكسر،V8،توربيني\nشتوتغارت،ميونخ،فولفسبورغ،برلين'.split("\n").map(g=>g.split("،"));
+const mix=a=>a.sort(()=>Math.random()-.5);
+function choices(a){
+ const m=a.match(/^(\d+)(م?)$/);let o;
+ if(m){const n=+m[1],d=n>1500?[-9,-5,-2,3,6,11]:n>50?[-20,-10,-4,6,12,24]:[-2,-1,1,2,3,4];o=mix(d.map(x=>n+x).filter(x=>x>=0)).slice(0,3).map(x=>x+m[2])}
+ else{const g=GR.find(g=>g.includes(a));if(!g)return null;o=mix([...new Set(g)].filter(x=>x!=a)).slice(0,3)}
+ return mix([a,...o]);
+}
+let help;
+const pool=(k,l)=>DATA[k].slice(2*l,2*l+2).concat(EX[k][l].split("~").map(x=>x.split("|")),VQ[k][l]);
+function ask(k,i){
+ stopActiveMedia();
+ const l=Math.floor(i/2),v=(l+1)*200;used[k+i]=1;
+ const run=(n,f)=>{clearInterval(timer);timer=setInterval(()=>f(--n),1000)};
+ const show_=()=>{
+  const [q,a]=G[k][i];seen.add(q);
+  $.innerHTML=scores()+`<div class="box"><div>${k}، ${v} نقطة</div><div class="q">${q}</div><div class="num" id="t" style="font-size:2.5rem">60</div><div id="extra"></div><div id="act"><div class="row"><button id="show">أظهر الإجابة</button>${dbl[turn]?`<button id="d">ضاعف النقاط</button>`:""}</div><p>المساعدات المتبقية لفريقكم</p><div class="row"><button data-h="c">خيارات (<b></b>)</button><button data-h="f">اتصال بصديق (<b></b>)</button><button data-h="s">تغيير السؤال (<b></b>)</button></div></div></div>`;
+  loadExternalImages();
+  setupMediaQuestion();
+  const clock=s=>{t.textContent=s>0?s:"انتهى الوقت";if(s<=0)clearInterval(timer)};
+  run(60,clock);
+  const hs=$.querySelectorAll("[data-h]");
+  const lock=b=>{const n=help[turn][b.dataset.h];b.querySelector("b").textContent=n;if(!n)b.disabled=true};hs.forEach(lock);
+  const d=document.getElementById("d");
+  if(d){if(dblOn){d.disabled=true}d.onclick=()=>{dbl[turn]=false;dblOn=true;d.disabled=true;d.textContent="النقاط مضاعفة"}}
+  hs.forEach(b=>b.onclick=()=>{
+   const h=b.dataset.h;if(!help[turn][h])return;
+   if(h=="s"){
+    const inGame=G[k].map(x=>x[0]);
+    const rest=pool(k,l).filter(x=>!inGame.includes(x[0]));
+    if(!rest.length){b.disabled=true;return}
+    const fresh=rest.filter(x=>!seen.has(x[0]));
+    help[turn].s--;G[k][i]=mix(fresh.length?fresh:rest)[0];show_();return;
+   }
+   if(h=="c"){const o=choices(a);if(!o){b.disabled=true;return}extra.innerHTML=`<div class="row">${o.map(x=>`<button disabled style="opacity:1">${x}</button>`).join("")}</div>`}
+   else{extra.innerHTML='<p>اتصلوا بصديق، عندكم 30 ثانية</p>';run(30,clock);t.textContent=30}
+   help[turn][h]--;lock(b);b.disabled=true;
+  });
+  show.onclick=()=>{
+   clearInterval(timer);
+   if(activeMedia) activeMedia.pauseForAnswer();
+   act.innerHTML=`<p class="q">${a}</p><p>من أجاب صح؟</p><div class="row">${[names[0],names[1],"لا أحد"].map((n,j)=>`<button data-w="${j}">${esc(n)}</button>`).join("")}</div>`;
+   act.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=+b.dataset.w;if(w<2)score[w]+=v*(dblOn&&w==turn?2:1);turn=1-turn;board()});
+  };
+ };
+ show_();
+}
+function end(){
+ const w=score[0]==score[1]?"تعادل!":"الفائز: "+esc(names[score[0]>score[1]?0:1]);
+ $.innerHTML=scores()+`<div class="box"><h1>${w}</h1><button id="again">العب من جديد</button></div>`;
+ again.onclick=start;
+}
+let taps=0,tapTimer;
+document.getElementById("sfr").onclick=()=>{
+ clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,1500);
+ if(++taps<5)return;taps=0;
+ if(!help)return;
+ help[turn]={c:2,f:2,s:2};
+ $.querySelectorAll("[data-h]").forEach(b=>{b.disabled=false;b.querySelector("b").textContent=2});
+};
+start();
+</script>
+</body>
+</html>
