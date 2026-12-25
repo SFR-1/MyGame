@@ -676,6 +676,46 @@ const EXTERNAL_IMAGE_PROMPTS={
  "جغرافيا":"ما اسم المعلم الظاهر في الصورة؟","السعودية":"ما اسم هذا المعلم أو الموقع السعودي؟","علوم":"ما اسم هذا الشيء أو المفهوم العلمي؟","منوعات":"ما اسم الشيء الظاهر في الصورة؟","أفلام":"من الشخصية أو ما العمل الظاهر في الصورة؟","ألعاب":"من هذه الشخصية أو ما اسم اللعبة؟","أنمي":"من هذه الشخصية؟","سيارات":"ما اسم الشركة أو طراز السيارة الظاهر في الصورة؟","أعلام":"علم أي دولة هذا؟"
 };
 Object.assign(EXTERNAL_IMAGE_PROMPTS, ADDED_IMAGE_PROMPTS);
+// استكمال بنك كل فئة إلى 100 سؤال مع الحفاظ على نوع السؤال الأصلي.
+const PAD_IMAGE_BANK = [
+ ["برج بيزا المائل","Leaning Tower of Pisa"],["تمثال الحرية","Statue of Liberty"],["تاج محل","Taj Mahal"],["الكولوسيوم","Colosseum"],["الأهرامات المصرية","Giza pyramid complex"],["برج إيفل","Eiffel Tower"],["ساعة بيغ بن","Big Ben"],["جسر البرج في لندن","Tower Bridge"],["قصر فرساي","Palace of Versailles"],["معبد البارثينون","Parthenon"],["جبل فوجي","Mount Fuji"],["شلالات نياجارا","Niagara Falls"],["الحوت الأزرق","Blue whale"],["الفهد","Cheetah"],["الزرافة","Giraffe"],["الباندا العملاقة","Giant panda"],["الكنغر","Kangaroo"],["الطاووس","Peacock"],["النسر","Eagle"],["البومة","Owl"],["الدلفين","Dolphin"],["السلحفاة البحرية","Sea turtle"],["قنديل البحر","Jellyfish"],["فرس البحر","Seahorse"],["الثعلب الأحمر","Red fox"],["الدب القطبي","Polar bear"],["الذئب الرمادي","Gray wolf"],["وحيد القرن","Rhinoceros"],["فرس النهر","Hippopotamus"],["طائر الطوقان","Toucan"],["زهرة اللوتس","Nelumbo nucifera"],["زهرة الأوركيد","Orchid"],["شجرة الباوباب","Adansonia"],["صبار الصحراء","Cactus"],["الشفق القطبي","Aurora"],["البرق","Lightning"],["البركان","Volcano"],["قوس قزح","Rainbow"],["الكثبان الرملية","Sand dune"],["النهر الجليدي","Glacier"],["مكعب روبيك","Rubik's Cube"],["آلة الكمان","Violin"],["الغيتار الكهربائي","Electric guitar"],["آلة الساكسفون","Saxophone"],["الكاميرا","Camera"],["الساعة الرملية","Hourglass"],["المنظار","Binoculars"],["المجهر","Microscope"],["المروحة الكهربائية","Electric fan"],["المصباح الكهربائي","Light bulb"],["طائرة كونكورد","Concorde"],["منطاد الهواء الساخن","Hot air balloon"],["قاطرة بخارية","Steam locomotive"],["دراجة هوائية","Bicycle"],["لوح التزلج","Skateboard"],["كرة السلة","Basketball"],["كرة التنس","Tennis ball"],["كأس العالم","FIFA World Cup Trophy"],["ميدالية ذهبية","Gold medal"],["لوحة الموناليزا","Mona Lisa"]
+];
+const PAD_TEXT_BANK = [
+ ["ما عاصمة إسبانيا؟","مدريد"],["ما عاصمة ألمانيا؟","برلين"],["ما عاصمة الصين؟","بكين"],["ما عاصمة كوريا الجنوبية؟","سيول"],["ما عاصمة الهند؟","نيودلهي"],["ما عاصمة البرازيل؟","برازيليا"],["ما عاصمة الأرجنتين؟","بوينس آيرس"],["ما عاصمة اليونان؟","أثينا"],["ما عاصمة البرتغال؟","لشبونة"],["ما عاصمة سويسرا؟","برن"],
+ ["ما أكبر قارة في العالم؟","آسيا"],["ما أصغر قارة؟","أستراليا"],["ما أطول نهر في أفريقيا؟","نهر النيل"],["ما أكبر صحراء حارة في العالم؟","الصحراء الكبرى"],["ما أعلى شلال في العالم؟","شلالات آنجل"],["ما البحر الذي يفصل السعودية عن أفريقيا؟","البحر الأحمر"],["ما المحيط الواقع غرب الأمريكتين؟","المحيط الهادئ"],["في أي قارة تقع مصر؟","أفريقيا"],["ما الدولة المعروفة ببلاد الشمس المشرقة؟","اليابان"],["ما عاصمة العراق؟","بغداد"],
+ ["ما الرمز الكيميائي للفضة؟","Ag"],["ما الرمز الكيميائي للأكسجين؟","O"],["ما الغاز الضروري لتنفس الإنسان؟","الأكسجين"],["ما الكوكب المعروف بحلقاته الواضحة؟","زحل"],["كم عدد كواكب المجموعة الشمسية؟","8"],["ما أقرب نجم إلى الأرض؟","الشمس"],["ما وحدة قياس القوة؟","النيوتن"],["ما وحدة قياس شدة التيار؟","الأمبير"],["ما العضو المسؤول عن تنقية الدم؟","الكليتان"],["ما العملية التي تصنع بها النباتات غذاءها؟","البناء الضوئي"],
+ ["كم عدد أيام الأسبوع؟","7"],["كم شهراً في السنة الميلادية؟","12"],["كم دقيقة في اليوم؟","1440"],["ما ناتج 15 × 4؟","60"],["ما ناتج 100 ÷ 4؟","25"],["ما مجموع زوايا المربع؟","360 درجة"],["ما الشكل الذي له خمسة أضلاع؟","خماسي الأضلاع"],["ما العدد الأولي الأصغر؟","2"],["كم يساوي 20% من 150؟","30"],
+ ["من كتب مسرحية روميو وجولييت؟","ويليام شكسبير"],["من رسم لوحة الموناليزا؟","ليوناردو دافنشي"],["من مؤلف رواية البؤساء؟","فيكتور هوغو"],["ما الآلة الموسيقية ذات المفاتيح؟","البيانو"],["ما اللغة الرسمية في الأرجنتين؟","الإسبانية"],["ما العملة الرسمية في بريطانيا؟","الجنيه الإسترليني"],["ما اسم أكبر محيط؟","المحيط الهادئ"],["ما اسم الكوكب الأحمر؟","المريخ"],["كم عدد ألوان قوس قزح؟","7"],["ما الحيوان الملقب بسفينة الصحراء؟","الجمل"]
+];
+function padCategoryTo100(category){
+ const count=()=> (DATA[category]?.length||0)+(EX[category]||[]).reduce((n,s)=>n+s.split("~").filter(Boolean).length,0)+(VQ[category]||[]).reduce((n,a)=>n+a.length,0);
+ let missing=100-count(); if(missing<=0)return;
+ if(EXTERNAL_IMAGE_PROMPTS[category]){
+  EXTERNAL_IMAGE_TITLES[category]=EXTERNAL_IMAGE_TITLES[category]||{};
+  let i=0, guard=0;
+  while(missing>0 && guard<500){
+   const [answer,title]=PAD_IMAGE_BANK[i%PAD_IMAGE_BANK.length]; i++;guard++;
+   if((EXTERNAL_IMAGE_TITLES[category][answer]) || (VQ[category]||[]).some(l=>l.some(q=>q[1]===answer)))continue;
+   EXTERNAL_IMAGE_TITLES[category][answer]=title;
+   VQ[category][(i-1)%3].push(["",answer]); missing--;
+  }
+ }else{
+  let i=0,guard=0;
+  while(missing>0 && guard<1000){
+   const [q,a]=PAD_TEXT_BANK[i%PAD_TEXT_BANK.length];i++;guard++;
+   const question=q+` (سؤال إضافي ${Math.ceil(i/PAD_TEXT_BANK.length)})`;
+   const level=(i-1)%3;
+   if(!DATA[category])DATA[category]=[];
+   // الأسئلة الإضافية تُعرض بالنمط النصي نفسه المستخدم في بنك الفئة.
+   EX[category]=EX[category]||["","",""];
+   const parts=EX[category][level] ? EX[category][level].split("~").filter(Boolean) : [];
+   parts.push(question+"|"+a);
+   EX[category][level]=parts.join("~"); missing--;
+  }
+ }
+}
+Object.keys(DATA).forEach(padCategoryTo100);
+
 const externalPicture=(title,prompt)=>`<div class="q-picture external"><div class="external-image" data-wiki-title="${encodeURIComponent(title)}">جارٍ تحميل الصورة من مصدر خارجي...</div></div><div class="picture-prompt">${prompt}</div>`;
 Object.entries(VQ).forEach(([category,levels])=>levels.forEach(level=>level.forEach(question=>{
  if(!EXTERNAL_IMAGE_PROMPTS[category]) return;
@@ -683,7 +723,11 @@ Object.entries(VQ).forEach(([category,levels])=>levels.forEach(level=>level.forE
  question[0]=externalPicture(title,EXTERNAL_IMAGE_PROMPTS[category]||"ما اسم الصورة؟");
 })));
 const wikiImageCache=new Map();
+const BRAND_ICON_SLUGS={
+ "Apple Inc. logo":"apple","Microsoft logo":"microsoft","Google logo":"google","Amazon logo":"amazon","Meta logo":"meta","Netflix logo":"netflix","YouTube logo":"youtube","Samsung logo":"samsung","Sony logo":"sony","LG logo":"lg","Huawei logo":"huawei","Xiaomi logo":"xiaomi","Oppo logo":"oppo","Vivo logo":"vivo","Nokia logo":"nokia","Intel logo":"intel","Nvidia logo":"nvidia","AMD logo":"amd","IBM logo":"ibm","Oracle logo":"oracle","Adobe logo":"adobe","Dell logo":"dell","HP logo":"hp","Lenovo logo":"lenovo","ASUS logo":"asus","Canon logo":"canon","Nikon logo":"nikon","Visa logo":"visa","Mastercard logo":"mastercard","PayPal logo":"paypal","Adidas logo":"adidas","Nike logo":"nike","Puma logo":"puma","Reebok logo":"reebok","Zara logo":"zara","H&M logo":"hm","Gucci logo":"gucci","Chanel logo":"chanel","Louis Vuitton logo":"louisvuitton","Mercedes-Benz logo":"mercedesbenz","BMW logo":"bmw","Audi logo":"audi","Toyota logo":"toyota","Honda logo":"honda","Ford logo":"ford","Ferrari logo":"ferrari","Lamborghini logo":"lamborghini","Tesla logo":"tesla","Volkswagen logo":"volkswagen","Coca-Cola logo":"cocacola","Pepsi logo":"pepsi","Red Bull logo":"redbull","LEGO logo":"lego","Disney logo":"disney","Airbus logo":"airbus","Boeing logo":"boeing","IKEA logo":"ikea","HSBC logo":"hsbc","DHL logo":"dhl","Uber logo":"uber","Spotify logo":"spotify"
+};
 async function getExternalThumbnail(title){
+ if(BRAND_ICON_SLUGS[title]) return [{src:"https://cdn.simpleicons.org/"+BRAND_ICON_SLUGS[title],source:"Simple Icons"}];
  if(!wikiImageCache.has(title)){
   wikiImageCache.set(title,(async()=>{
    const candidates=[];
