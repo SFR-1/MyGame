@@ -2952,6 +2952,15 @@ function setupMediaQuestion(){
  const bank=ADDED_CATEGORY_DATA["أغاني"],answer=bank.items[0][1];
  bank.items.push([title,answer,id,40,52,level],[title+" — مقطع إضافي",answer,id,90,102,level]);
 });
+// أغانٍ أجنبية مضافة: [العنوان، المعرّف، المستوى]
+[["Waka Waka - Shakira","pRpeEdMmmQ0",0],["See You Again - Wiz Khalifa","DrosIRDN1Ho",0],["Believer - Imagine Dragons","7wtfhZwyrcc",0],["Faded - Alan Walker","deBbFXGZ_cE",1],["Roar - Katy Perry","2t58OktFECI",1],["In the End - Linkin Park","eVTXPUF4Oz4",2]].forEach(([title,id,level])=>{
+ const bank=ADDED_CATEGORY_DATA["أغاني"],answer=bank.items[0][1];
+ bank.items.push([title,answer,id,40,52,level],[title+" — مقطع إضافي",answer,id,90,102,level]);
+});
+// صعوبة الأغاني القديمة: السهلة 200، الصعبة 600، والباقي 400
+const SONG_EASY="أنت عمري|نور العين|تملي معاك|بشرة خير|ثلاث دقات|الأماكن|نسم علينا الهوى|Shape of You|Let It Go|My Heart Will Go On|Never Gonna Give You Up|Happy|Despacito|Uptown Funk|We Will Rock You|Dancing Queen".split("|");
+const SONG_HARD="سيرة الحب|قارئة الفنجان|زي الهوى|أماكن السهر|فاضي شوية|آه يا ليل|بتمون|عايشالك|كان عنا طاحون|زهرة المدائن|يا مسافر وحدك|Imagine|All Star|Yesterday|Chandelier|Eye of the Tiger".split("|");
+const songLevel=t=>{const n=t.split(" - ")[0];return SONG_EASY.includes(n)?0:SONG_HARD.includes(n)?2:1};
 Object.entries(ADDED_CATEGORY_DATA).forEach(([category, bank]) => {
   DATA[category] = bank.base;
   EX[category] = bank.extra.map(([question, answer]) => question + "|" + answer);
@@ -2970,7 +2979,7 @@ Object.entries(ADDED_CATEGORY_DATA).forEach(([category, bank]) => {
     });
   } else if (bank.kind === "media-song") {
     bank.items.forEach(([title, answer, videoId, startAt, pauseAt, level], index) => {
-      VQ[category][level ?? index % 3].push([mediaSongPrompt(title, videoId, startAt, pauseAt, "استمعوا إلى الجزء القصير، ثم أكملوا الأغنية شفهياً عند توقف الصوت."), answer]);
+      VQ[category][level ?? songLevel(title)].push([mediaSongPrompt(title, videoId, startAt, pauseAt, "استمعوا إلى الجزء القصير، ثم أكملوا الأغنية شفهياً عند توقف الصوت."), answer]);
     });
   } else if (bank.kind === "media-meme") {
     bank.items.forEach((item, index) => {
