@@ -3417,13 +3417,19 @@ VQ["أول حرف"]=[`أداة تحدد الاتجاهات|بوصلة
 العلم الذي يدرس الزلازل|سيزمولوجيا
 مادة عطرية ثمينة تستخرج من نوع من الغزلان|مسك
 الغاز الذي يجعل بالون الحفلات يطير|هيليوم`].map(l=>l.split("\n").map(r=>{const [q,a]=r.split("|");return [`${q.replace(/؟$/,"")}؟<div class="picture-prompt">يبدأ الجواب بحرف: <b style="font-size:2rem">${a[0]}</b></div>`,a]}));
+// فئة ملصقات الأفلام: ملصقات بلا نصوص من twistedsifter
+{const XK="ملصقات الأفلام",X=[["01-about-schmidt.jpg", "About Schmidt", 2], ["02-the-addams-family.jpg", "عائلة آدامز (The Addams Family)", 1], ["01-alien.jpg", "إيليين (Alien)", 0], ["02-amadeus.jpg", "Amadeus", 2], ["03-american-sniper.jpg", "American Sniper", 1], ["03-animal-house.jpg", "Animal House", 2], ["05-backdraft.jpg", "Backdraft", 2], ["06-back-to-the-future.jpg", "العودة إلى المستقبل (Back to the Future)", 0], ["07-back-to-the-future-part-ii.jpg", "العودة إلى المستقبل 2 (Back to the Future Part II)", 1], ["08-back-to-the-future-part-iii.jpg", "العودة إلى المستقبل 3 (Back to the Future Part III)", 1], ["07-batman-begins.jpg", "باتمان بيغنز (Batman Begins)", 0], ["09-beetlejuice.jpg", "بيتلجوس (Beetlejuice)", 1], ["10-big-trouble-in-little-china.jpg", "Big Trouble in Little China", 2], ["08-birdman.jpg", "Birdman", 1], ["09-black-swan.jpg", "البجعة السوداء (Black Swan)", 0], ["11-blade-runner.jpg", "بليد رانر (Blade Runner)", 0], ["12-the-bodyguard.jpg", "الحارس الشخصي (The Bodyguard)", 1], ["10-borat.jpg", "بورات (Borat)", 1], ["14-candyman.jpg", "Candyman", 2], ["12-cannonball-run.jpg", "Cannonball Run", 2], ["13-cape-fear.jpg", "Cape Fear", 2], ["14-casino-royale.jpg", "كازينو رويال (Casino Royale)", 0], ["15-child039s-play-2.jpg", "Child's Play", 2], ["16-christmas-vacation.jpg", "عطلة الكريسماس (Christmas Vacation)", 1], ["18-cloverfield.jpg", "Cloverfield", 2], ["19-conan-the-barbarian.jpg", "كونان البربري (Conan the Barbarian)", 2], ["15-dark-city.jpg", "Dark City", 2], ["20-the-dark-knight.jpg", "فارس الظلام (The Dark Knight)", 0], ["21-dawn-of-the-dead-2004.jpg", "Dawn of the Dead", 2], ["22-deep-impact.jpg", "ديب إمباكت (Deep Impact)", 2], ["17-dirty-harry.jpg", "Dirty Harry", 2], ["18-dirty-rotten-scoundrels.jpg", "Dirty Rotten Scoundrels", 2], ["24-django-unchained.jpg", "دجانغو غير المقيد (Django Unchained)", 0], ["19-dogma.jpg", "Dogma", 2], ["25-dredd.jpg", "Dredd", 2], ["26-edward-scissorhands.jpg", "إدوارد ذو الأيدي المقصية (Edward Scissorhands)", 0], ["22-enter-the-dragon.jpg", "ادخل التنين (Enter the Dragon)", 1], ["24-the-exoricist.jpg", "طارد الأرواح الشريرة (The Exorcist)", 1], ["25-fear-and-loathing-in-las-vegas.jpg", "Fear and Loathing in Las Vegas", 2], ["27-the-firm.jpg", "The Firm", 2], ["26-the-fog.jpg", "The Fog", 2], ["28-forrest-gump.jpg", "فورست غامب (Forrest Gump)", 0], ["29-free-willy.jpg", "أنقذوا ويلي (Free Willy)", 2], ["27-the-frightners.jpg", "The Frighteners", 2], ["31-the-girl-with-the-dragon-tattoo.jpg", "الفتاة ذات وشم التنين (The Girl With the Dragon Tattoo)", 1], ["29-the-goonies.jpg", "الغونيز (The Goonies)", 0], ["30-the-grand-budapest-hotel.jpg", "فندق بودابست الكبير (The Grand Budapest Hotel)", 1], ["33-the-grinch.jpg", "الغرينش (The Grinch)", 0], ["34-harry-potter-and-the-sorcerer039sphilospher039s-stone.jpg", "هاري بوتر وحجر الفيلسوف (Harry Potter and the Sorcerer's Stone)", 0], ["33-hook.jpg", "هوك (Hook)", 2], ["35-inception.jpg", "البداية (Inception)", 0], ["36-independence-day.jpg", "يوم الاستقلال (Independence Day)", 0], ["34-raiders-of-the-lost-ark.jpg", "إنديانا جونز وسارقو التابوت المفقود (Raiders of the Lost Ark)", 0], ["35-indiana-jones-and-the-temple-of-doom.jpg", "إنديانا جونز ومعبد الموت (Indiana Jones and the Temple of Doom)", 1], ["37-inglourious-basterds.jpg", "أوغاد مجهولون (Inglourious Basterds)", 1], ["39-interstellar.jpg", "إنترستيلار (Interstellar)", 0], ["41-jaws.jpg", "الفك المفترس (Jaws)", 0], ["37-looper.jpg", "Looper", 2], ["39-the-lord-of-the-rings-the-fellowship-of-the-ring.jpg", "سيد الخواتم: رفقة الخاتم (The Lord of the Rings: The Fellowship of the Ring)", 0], ["40-the-lord-of-the-rings-the-return-of-the-king.jpg", "سيد الخواتم: عودة الملك (The Lord of the Rings: The Return of the King)", 1], ["38-lost-in-translation.jpg", "Lost in Translation", 2], ["44-last-action-hero.jpg", "Last Action Hero", 2], ["46-leon.jpg", "ليون (Leon)", 1], ["48-mad-max-beyond-thunderdome.jpg", "Mad Max Beyond Thunderdome", 1], ["41-mad-max-fury-road.jpg", "ماد ماكس: طريق الغضب (Mad Max: Fury Road)", 0], ["42-the-martian.jpg", "المريخي (The Martian)", 0], ["49-masters-of-the-universe.jpg", "Masters of the Universe", 2], ["43-the-matrix.jpg", "ماتريكس (The Matrix)", 0], ["44-men-in-black.jpg", "رجال بملابس سوداء (Men in Black)", 0], ["45-moon.jpg", "Moon", 2], ["50-moonraker.jpg", "Moonraker", 2], ["51-the-muppet-movie.jpg", "The Muppet Movie", 2], ["46-the-naked-gun.jpg", "The Naked Gun", 2], ["47-the-naked-gun-2-12.jpg", "The Naked Gun 2½", 2], ["48-the-naked-gun-33-13.jpg", "The Naked Gun 33⅓", 2], ["52-the-neverending-story.jpg", "القصة التي لا تنتهي (The NeverEnding Story)", 2], ["53-nightcrawler.jpg", "Nightcrawler", 2], ["59-poltergeist.jpg", "Poltergeist", 2], ["60-pulp-fiction.jpg", "بالب فيكشن (Pulp Fiction)", 0], ["61-raging-bull.jpg", "الثور الهائج (Raging Bull)", 1], ["64-robocop.jpg", "روبوكوب (RoboCop)", 1], ["51-rocky-balboa.jpg", "روكي بالبوا (Rocky Balboa)", 0], ["58-on-her-majesty039s-secret-service.jpg", "On Her Majesty's Secret Service", 2], ["63-return-of-the-living-dead-part-ii.jpg", "Return of the Living Dead", 2], ["53-saving-private-ryan.jpg", "إنقاذ الجندي رايان (Saving Private Ryan)", 0], ["65-the-spy-who-loved-me.jpg", "The Spy Who Loved Me", 2], ["54-stand-by-me.jpg", "قف إلى جانبي (Stand By Me)", 1], ["66-star-trek-the-wrath-of-khan.jpg", "Star Trek: The Wrath of Khan", 2], ["70-star-wars-episode-iv-a-new-hope.jpg", "حرب النجوم: أمل جديد (Star Wars Episode IV: A New Hope)", 0], ["71-star-wars-episode-v-the-empire-strikes-back.jpg", "حرب النجوم: الإمبراطورية تضرب من جديد (Star Wars Episode V: The Empire Strikes Back)", 1], ["72-star-wars-episode-vi-return-of-the-jedi.jpg", "حرب النجوم: عودة الجيداي (Star Wars Episode VI: Return of the Jedi)", 1], ["58-teenage-mutant-ninja-turtles.jpg", "سلاحف النينجا (Teenage Mutant Ninja Turtles)", 1], ["73-the-ten-commandments.jpg", "الوصايا العشر (The Ten Commandments)", 1], ["56-the-terminator.jpg", "المبيد (The Terminator)", 0], ["57-terminator-2-judgment-day.jpg", "المبيد 2: يوم الحساب (Terminator 2: Judgment Day)", 1], ["74-the-thing.jpg", "The Thing", 2], ["76-tremors.jpg", "Tremors", 2], ["59-world-war-z.jpg", "الحرب العالمية Z (World War Z)", 1], ["60-the-wrestler.jpg", "المصارع (The Wrestler)", 1], ["77-vacation.jpg", "National Lampoon's Vacation", 2], ["78-european-vacation.jpg", "National Lampoon's European Vacation", 2]];
+ const pic=f=>`<div class="q-picture"><img src="https://twistedsifter.com/wp-content/uploads/2015/10/${f}" alt="ملصق فيلم" referrerpolicy="no-referrer" style="max-width:100%;max-height:60vh;border-radius:8px" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'external-fallback',textContent:'تعذّر تحميل الصورة'}))"></div><div class="picture-prompt">ما اسم هذا الفيلم؟</div>`;
+ DATA[XK]=[];EX[XK]=["","",""];VQ[XK]=[[],[],[]];
+ X.forEach(([f,a,l])=>VQ[XK][l].push([pic(f),a]));
+}
 const BANK_TOTAL=countQuestionBank();
 
 
 const C=["var(--red)","var(--teal)"],$=document.getElementById("app");
 let names=["الفريق الأول","الفريق الثاني"],score,used,turn,timer;
 const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
-const CARD_BG={"جغرافيا":["🌍","#14532d","#0e7490"],"السعودية":["🌴","#064e3b","#15803d"],"علوم":["🔬","#1e3a8a","#0f766e"],"منوعات":["🎲","#6b21a8","#be185d"],"أفلام":["🎬","#7f1d1d","#451a03"],"ألعاب":["🎮","#312e81","#7e22ce"],"أنمي":["⚔️","#9d174d","#4c1d95"],"سيارات":["🏎️","#991b1b","#374151"],"أعلام":["🚩","#1e40af","#9f1239"],"مسلسلات":["📺","#3730a3","#0f172a"],"اعرف من الصورة":["🖼️","#155e75","#3b0764"],"شخصيات":["🦸","#b45309","#7f1d1d"],"رياضيات":["🧮","#0c4a6e","#4338ca"],"أسئلة دينية":["🕌","#065f46","#134e4a"],"أغاني":["🎵","#86198f","#1e1b4b"],"مطاعم":["🍔","#c2410c","#78350f"],"رياضة":["⚽","#166534","#1e3a8a"],"شعارات شركات عالمية":["🏢","#334155","#0f766e"],"التمثيل":["🎭","#a21caf","#b45309"],"أول حرف":["🔤","#0369a1","#6d28d9"]};
+const CARD_BG={"جغرافيا":["🌍","#14532d","#0e7490"],"السعودية":["🌴","#064e3b","#15803d"],"علوم":["🔬","#1e3a8a","#0f766e"],"منوعات":["🎲","#6b21a8","#be185d"],"أفلام":["🎬","#7f1d1d","#451a03"],"ألعاب":["🎮","#312e81","#7e22ce"],"أنمي":["⚔️","#9d174d","#4c1d95"],"سيارات":["🏎️","#991b1b","#374151"],"أعلام":["🚩","#1e40af","#9f1239"],"مسلسلات":["📺","#3730a3","#0f172a"],"اعرف من الصورة":["🖼️","#155e75","#3b0764"],"شخصيات":["🦸","#b45309","#7f1d1d"],"رياضيات":["🧮","#0c4a6e","#4338ca"],"أسئلة دينية":["🕌","#065f46","#134e4a"],"أغاني":["🎵","#86198f","#1e1b4b"],"مطاعم":["🍔","#c2410c","#78350f"],"رياضة":["⚽","#166534","#1e3a8a"],"شعارات شركات عالمية":["🏢","#334155","#0f766e"],"التمثيل":["🎭","#a21caf","#b45309"],"أول حرف":["🔤","#0369a1","#6d28d9"],"ملصقات الأفلام":["🍿","#9f1239","#1e3a8a"]};
 const cardBg=k=>{const [e,a,b]=CARD_BG[k]||["❓","#374151","#111827"];const icon=`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='56'><text x='32' y='42' font-size='38' text-anchor='middle' opacity='.55'>${e}</text></svg>`;return `background:url(data:image/svg+xml,${encodeURIComponent(icon).replace(/'/g,"%27")}) left 6px center/56px no-repeat,linear-gradient(135deg,${a},${b})`};
 const HELPS={c:"خيارات",f:"اتصال بصديق",s:"تغيير السؤال",t:"جاوب جوابين",x:"الفخ"};
 let picks=[[],[]];
@@ -3436,6 +3442,8 @@ const reportText=()=>loadReports().map((r,i)=>`${i+1}) ${r.cat} (${r.v})\nالس
 function addReportBox(cat,v,q,a){
  const d=document.createElement("div"),h=document.createElement("div");h.innerHTML=q;
  const video=(q.match(/data-video-id="([^"]+)"/)||[])[1],pic=(q.match(/data-a="([^"]+)"/)||[])[1];
+ h.querySelectorAll("[data-wiki-title]").forEach(n=>n.textContent="[صورة: "+decodeURIComponent(n.dataset.wikiTitle)+"]");
+ h.querySelectorAll("img").forEach(n=>n.replaceWith("[صورة: "+n.getAttribute("src").split("/").pop()+"]"));
  const text=h.textContent.replace(/\s+/g," ").trim().slice(0,200)+(video?` [youtu.be/${video}]`:"")+(pic?` [${decodeURIComponent(pic)}]`:"");
  d.className="report";d.innerHTML=`<textarea rows="2" placeholder="فيه مشكلة بالسؤال؟ اكتبها هنا"></textarea><button type="button">ارفع البلاغ</button><p></p>`;
  const [box,btn,msg]=d.children;
@@ -3549,6 +3557,11 @@ function sameKind(a,k){
 }
 function choices(a,k){
  if(k==="أغاني"||k==="أول حرف")return null;
+ if(k==="ملصقات الأفلام"){
+  const first=x=>x.replace(/^.*\(/,"").replace(/[^A-Za-z ]/g," ").trim().split(" ")[0];
+  const rest=mix([...new Set(VQ[k].flat().map(x=>x[1]))].filter(x=>x!==a&&first(x)!==first(a)));
+  return mix([a,...rest.slice(0,3)]);
+ }
  const m=a.match(/^(\D*?)(\d+(?:\.\d+)?)(\D*)$/),g=GR.find(g=>g.includes(a))||MORE.find(g=>g.includes(a));
  let o;
  if(m&&!g&&(k!=="سيارات"||/^\d+$/.test(a))){const n=+m[2],p=(m[2].split(".")[1]||"").length,
@@ -3665,4 +3678,30 @@ start();
   document.body.appendChild(box);
   box.requestFullscreen?.().catch(()=>{});
   let player,done=false;
-  const close=()=>{if(done)return;done=true;open=false;player?.destroy?.();box.remove();if(document.fullscree
+  const close=()=>{if(done)return;done=true;open=false;player?.destroy?.();box.remove();if(document.fullscreenElement)document.exitFullscreen();document.removeEventListener("keydown",esc)};
+  const esc=e=>{if(e.key==="Escape")close()};
+  document.addEventListener("keydown",esc);
+  box.querySelector("button").onclick=close;
+  loadYT().then(()=>{if(done)return;player=new YT.Player(box.firstChild,{width:"100%",height:"100%",videoId:"B8CYi1i2Rhc",
+   playerVars:{autoplay:1,rel:0,playsinline:1},
+   events:{onReady:e=>{const v=e.target;v.playVideo();
+    // إذا منع المتصفح التشغيل بالصوت: يبدأ صامتاً مع زر لتشغيل الصوت
+    setTimeout(()=>{if(done||v.getPlayerState()===1||v.getPlayerState()===3)return;
+     v.mute();v.playVideo();
+     const b=document.createElement("button");b.type="button";b.textContent="🔊 تشغيل الصوت";
+     b.style.cssText="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:1";
+     b.onclick=()=>{v.unMute();v.playVideo();b.remove()};box.appendChild(b);
+    },1500)},onStateChange:e=>{if(e.data===1)mark();if(e.data===0)close()}}})});
+ }
+ if(!used())loadYT();
+ document.addEventListener("keydown",e=>{
+  if(open||e.repeat||used())return;
+  const typing=e.target.matches?.('textarea,input:not([type="checkbox"])');
+  if(e.code!=="KeyS"||typing||!document.getElementById("go")){count=0;return}
+  count=Date.now()-last<2000?count+1:1;last=Date.now();
+  if(count===10){count=0;play()}
+ });
+})();
+</script>
+</body>
+</html>
