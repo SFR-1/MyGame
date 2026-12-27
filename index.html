@@ -84,6 +84,8 @@ input{width:100%;margin:6px 0}
 .helps [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .qr-act{width:min(260px,100%);margin:12px auto;background:#fff;border-radius:12px}
 .qr-act svg{display:block;width:100%;height:auto}
+.report{margin-top:16px;text-align:center}
+.report textarea{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;font:inherit;background:var(--bg);color:inherit}
 </style>
 </head>
 <body>
@@ -3232,6 +3234,33 @@ const cardBg=k=>{const [e,a,b]=CARD_BG[k]||["❓","#374151","#111827"];const ico
 const HELPS={c:"خيارات",f:"اتصال بصديق",s:"تغيير السؤال",t:"جاوب جوابين",x:"الفخ"};
 let picks=[[],[]];
 const newHelp=()=>picks.map(p=>Object.fromEntries(p.map(h=>[h,2])));
+// بلاغات اللاعبين: تُحفظ في متصفح هذا الجهاز
+const RKEY="quiz-reports";let memReports=[];
+const loadReports=()=>{try{return JSON.parse(localStorage.getItem(RKEY))||[]}catch(e){return memReports}};
+const saveReports=r=>{memReports=r;try{localStorage.setItem(RKEY,JSON.stringify(r));return true}catch(e){return false}};
+const reportText=()=>loadReports().map((r,i)=>`${i+1}) ${r.cat} (${r.v})\nالسؤال: ${r.q}\nالإجابة: ${r.a}\nالمشكلة: ${r.note}`).join("\n\n");
+function addReportBox(cat,v,q,a){
+ const d=document.createElement("div"),h=document.createElement("div");h.innerHTML=q;
+ const video=(q.match(/data-video-id="([^"]+)"/)||[])[1],pic=(q.match(/data-a="([^"]+)"/)||[])[1];
+ const text=h.textContent.replace(/\s+/g," ").trim().slice(0,200)+(video?` [youtu.be/${video}]`:"")+(pic?` [${decodeURIComponent(pic)}]`:"");
+ d.className="report";d.innerHTML=`<textarea rows="2" placeholder="فيه مشكلة بالسؤال؟ اكتبها هنا"></textarea><button type="button">ارفع البلاغ</button><p></p>`;
+ const [box,btn,msg]=d.children;
+ btn.onclick=()=>{const note=box.value.trim();if(!note){msg.textContent="اكتبوا المشكلة أولاً";return}
+  const ok=saveReports([...loadReports(),{cat,v,q:text,a,note}]);box.value="";
+  msg.textContent=ok?"تم حفظ البلاغ ✅":"حُفظ مؤقتاً فقط، انسخوه من شاشة البداية قبل إغلاق الصفحة"};
+ box.onkeydown=e=>e.stopPropagation();
+ $.appendChild(d);
+}
+function addReportList(){
+ const list=loadReports();if(!list.length)return;
+ const d=document.createElement("details");d.className="report";
+ d.innerHTML=`<summary>البلاغات (${list.length})</summary><textarea rows="10" readonly></textarea><div class="row"><button type="button">نسخ</button><button type="button">إرسال بالواتساب</button><button type="button">مسح الكل</button></div>`;
+ const box=d.querySelector("textarea"),[copy,send,clear]=d.querySelectorAll("button");box.value=reportText();
+ copy.onclick=()=>{box.select();document.execCommand("copy");copy.textContent="تم النسخ"};
+ send.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(reportText()),"_blank");
+ clear.onclick=()=>{if(clear.dataset.sure){saveReports([]);d.remove()}else{clear.dataset.sure=1;clear.textContent="اضغط مرة ثانية للتأكيد"}};
+ $.appendChild(d);
+}
 function start(){
  picks=[[],[]];
  $.innerHTML=`<h1>تحدّي المجلس</h1><div class="box framed">
@@ -3244,6 +3273,7 @@ function start(){
   if(i>=0)p.splice(i,1);else if(p.length<3)p.push(h);else return;
   b.setAttribute("aria-pressed",i<0);box.querySelector("b").textContent=p.length;
  });
+ addReportList();
  go.onclick=()=>{const pick=[...$.querySelectorAll(".category-counts :checked")].map(c=>c.value);if(!pick.length){go.textContent="اختاروا فئة واحدة على الأقل";return}if(picks.some(p=>p.length!==3)){go.textContent="كل فريق يختار 3 مساعدات";return}cats=pick;G={};cats.forEach(k=>G[k]=deal(k));names=[0,1].map(i=>document.getElementById("n"+i).value.trim()||names[i]);score=[0,0];used={};turn=0;help=newHelp();board()};
 }
 const scores=()=>`<div class="teams">${[0,1].map(i=>`<div class="team ${i==turn?"on":""}" style="--c:${C[i]}">${esc(names[i])}<div class="num">${score[i]}</div></div>`).join("")}</div><div class="row"><button type="button" id="edit-scores">✏️ تعديل نقاط الفريقين</button></div>`;
@@ -3355,6 +3385,7 @@ function ask(k,i){
   const clock=s=>{t.textContent=s>0?s:"انتهى الوقت";if(s<=0)clearInterval(timer)};
   run(60,clock);
   setupActing(clock,run);
+  addReportBox(k,v,q,a);
    const hs=$.querySelectorAll("[data-h]");
   const lock=b=>{const n=help[turn][b.dataset.h];b.querySelector("b").textContent=n;if(!n)b.disabled=true};hs.forEach(lock);
   const d=document.getElementById("d");
@@ -3416,6 +3447,42 @@ document.getElementById("sfr").onclick=()=>{
  $.querySelectorAll("[data-h]").forEach(b=>{b.disabled=false;b.querySelector("b").textContent=2});
 };
 start();
+</script>
+<script>
+(()=>{
+ let count=0,last=0,open=false,seen=false;
+ const KEY="egg-seen";
+ const used=()=>{try{return seen||!!localStorage.getItem(KEY)}catch(e){return seen}};
+ const mark=()=>{seen=true;try{localStorage.setItem(KEY,"1")}catch(e){}};
+ const loadYT=()=>new Promise(res=>{
+  if(window.YT&&YT.Player)return res();
+  if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t)}
+  const w=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(w);res()}},100);
+ });
+ function play(){
+  open=true;
+  const box=document.createElement("div");
+  box.style.cssText="position:fixed;inset:0;z-index:9999;background:#000";
+  box.innerHTML='<div></div><button type="button" style="position:absolute;top:12px;left:12px;z-index:1">✕</button>';
+  document.body.appendChild(box);
+  box.requestFullscreen?.().catch(()=>{});
+  let player,done=false;
+  const close=()=>{if(done)return;done=true;open=false;player?.destroy?.();box.remove();if(document.fullscreenElement)document.exitFullscreen();document.removeEventListener("keydown",esc)};
+  const esc=e=>{if(e.key==="Escape")close()};
+  document.addEventListener("keydown",esc);
+  box.querySelector("button").onclick=close;
+  loadYT().then(()=>{if(done)return;player=new YT.Player(box.firstChild,{width:"100%",height:"100%",videoId:"B8CYi1i2Rhc",
+   playerVars:{autoplay:1,rel:0,playsinline:1},
+   events:{onReady:e=>e.target.playVideo(),onStateChange:e=>{if(e.data===1)mark();if(e.data===0)close()}}})});
+ }
+ document.addEventListener("keydown",e=>{
+  if(open||e.repeat||used())return;
+  const typing=e.target.matches?.('textarea,input:not([type="checkbox"])');
+  if(e.code!=="KeyS"||typing||!document.getElementById("go")){count=0;return}
+  count=Date.now()-last<2000?count+1:1;last=Date.now();
+  if(count===10){count=0;play()}
+ });
+})();
 </script>
 </body>
 </html>
