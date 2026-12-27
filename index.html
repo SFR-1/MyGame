@@ -3473,8 +3473,16 @@ start();
   box.querySelector("button").onclick=close;
   loadYT().then(()=>{if(done)return;player=new YT.Player(box.firstChild,{width:"100%",height:"100%",videoId:"B8CYi1i2Rhc",
    playerVars:{autoplay:1,rel:0,playsinline:1},
-   events:{onReady:e=>e.target.playVideo(),onStateChange:e=>{if(e.data===1)mark();if(e.data===0)close()}}})});
+   events:{onReady:e=>{const v=e.target;v.playVideo();
+    // إذا منع المتصفح التشغيل بالصوت: يبدأ صامتاً مع زر لتشغيل الصوت
+    setTimeout(()=>{if(done||v.getPlayerState()===1||v.getPlayerState()===3)return;
+     v.mute();v.playVideo();
+     const b=document.createElement("button");b.type="button";b.textContent="🔊 تشغيل الصوت";
+     b.style.cssText="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:1";
+     b.onclick=()=>{v.unMute();v.playVideo();b.remove()};box.appendChild(b);
+    },1500)},onStateChange:e=>{if(e.data===1)mark();if(e.data===0)close()}}})});
  }
+ if(!used())loadYT();
  document.addEventListener("keydown",e=>{
   if(open||e.repeat||used())return;
   const typing=e.target.matches?.('textarea,input:not([type="checkbox"])');
