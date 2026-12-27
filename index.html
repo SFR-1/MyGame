@@ -3063,6 +3063,16 @@ function padCategoryTo100(category){
 // أُلغي الحشو التلقائي: كان يضيف أسئلة عامة لا تخص الفئة.
 
 const externalPicture=(title,prompt,category="")=>`<div class="q-picture external"><div class="external-image" data-wiki-title="${encodeURIComponent(title)}" data-image-category="${encodeURIComponent(category)}">جارٍ تحميل الصورة من مصدر خارجي...</div></div><div class="picture-prompt">${prompt}</div>`;
+// منع تكرار سؤال الصورة نفسه بين مستويات الفئتين، مع الإبقاء على أول ظهور له.
+for (const category of ["أنمي", "ألعاب"]) {
+ const seenImageAnswers = new Set();
+ VQ[category] = (VQ[category] || []).map(level => level.filter(question => {
+  const key = String(question[1] ?? "").normalize("NFKC").trim().toLocaleLowerCase();
+  if (!key || seenImageAnswers.has(key)) return false;
+  seenImageAnswers.add(key);
+  return true;
+ }));
+}
 Object.entries(VQ).forEach(([category,levels])=>levels.forEach(level=>level.forEach(question=>{
  if(!EXTERNAL_IMAGE_PROMPTS[category]) return;
  const title=(EXTERNAL_IMAGE_TITLES[category]||{})[question[1]]||question[1];
@@ -3185,23 +3195,26 @@ async function loadExternalImages(){
   if(candidates.length){
    const img=document.createElement("img");img.alt=LOGO_PATHS[title]?"شعار شركة":"صورة السؤال: "+title;img.loading="eager";img.referrerPolicy="no-referrer";
    let index=0;
+   const credit=document.createElement("span");credit.className="image-credit";
    const showNext=()=>{
     if(index>=candidates.length){
      if(BRAND_ICON_SLUGS[title] || LOGO_PATHS[title] || RESTAURANT_DOMAINS[title] || /(?:logo|restaurant)/i.test(title)){
       node.innerHTML="<span class=\"external-fallback\">تعذّر تحميل الشعار من مصدره حالياً. أعد المحاولة عند توفر الاتصال.</span>";
       return;
      }
-     node.innerHTML="<span class=\"external-fallback\">لا تتوفر صورة موثوقة لهذه الشخصية حالياً</span>";
+     node.innerHTML="<span class=\"external-fallback\">لا تتوفر صورة موثوقة مطابقة لهذه الشخصية حالياً</span>";
      return;
     }
     const candidate=candidates[index++];
     img.onerror=showNext;
+    img.onload=()=>{
+     credit.textContent=candidate.source==="Wikipedia"?"المصدر: ويكيبيديا":candidate.source==="Wikimedia Commons"?"المصدر: ويكيميديا كومنز":candidate.source;
+    };
     img.src=candidate.src;
     img.dataset.source=candidate.source;
    };
-   node.replaceChildren(img);
+   node.replaceChildren(img,credit);
    showNext();
-   const credit=document.createElement("span");credit.className="image-credit";credit.textContent=LOGO_PATHS[title]?"الشعار من مكتبة شعارات مضمّنة":(RESTAURANT_DOMAINS[title]?"أيقونة الموقع الرسمي":(EXACT_CHARACTER_IMAGE_CATEGORIES.has(category)?"صورة صفحة الشخصية المطابقة في ويكيبيديا":"الصورة من مصادر ويكيبيديا / ويكيميديا"));node.appendChild(credit);
   }else{
    node.innerHTML="<span class=\"external-fallback\">لا تتوفر صورة موثوقة مطابقة حالياً</span>";
   }
