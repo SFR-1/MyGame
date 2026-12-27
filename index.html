@@ -2873,13 +2873,16 @@ function setupMediaQuestion(){
  ensureYouTubeApi().then(()=>{
   if(!card.isConnected || disposed)return;
   playerHost.id="majlis-yt-player-"+Date.now()+"-"+Math.floor(Math.random()*10000);
-  const playerVars={playsinline:1,controls:0,rel:0,iv_load_policy:3,fs:0,disablekb:1};
+  const playerVars={playsinline:1,controls:0,rel:0,iv_load_policy:3,fs:0,disablekb:1,cc_load_policy:0};
+   // إيقاف ترجمة يوتيوب حتى لو كانت مفعّلة في حساب المشاهد
+   const noCaptions=t=>{try{t.unloadModule("captions");t.unloadModule("cc");t.setOption("captions","track",{})}catch(e){}};
   // لا نرسل origin بقيمة null عند فتح الملف محلياً.
   if(window.location.origin && window.location.origin!=="null") playerVars.origin=window.location.origin;
   player=new YT.Player(playerHost.id,{
    width:"100%",height:"100%",videoId,
    playerVars,
    events:{
+     onApiChange:e=>noCaptions(e.target),
     onReady:(event)=>{
      if(!card.isConnected || disposed)return;
      ready=true;
@@ -2891,7 +2894,7 @@ function setupMediaQuestion(){
      startButton.disabled=false;
      setStatus("المقطع جاهز. اضغط تشغيل؛ سيتوقف عند نقطة التكملة المحددة.");
     },
-    onStateChange:(event)=>{
+    onStateChange:(event)=>{noCaptions(event.target);
      if(disposed)return;
      if(event.data===1 && enforceCutoff) monitorPlayback();
      // التقط نهاية النطاق الأصلية حتى لو أوقف YouTube الفيديو قبل دورة المؤقت التالية.
