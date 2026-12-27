@@ -86,6 +86,7 @@ input{width:100%;margin:6px 0}
 .qr-act svg{display:block;width:100%;height:auto}
 .report{margin-top:16px;text-align:center}
 .report textarea{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;font:inherit;background:var(--bg);color:inherit}
+.timepick [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 </style>
 </head>
 <body>
@@ -3217,14 +3218,14 @@ function countQuestionBank(){
 // فئة التمثيل: يمسح الممثل الرمز فيرى صور الشيء ثم يمثله بالإشارة
 const ACT=["قطة،أسد،فيل،أرنب،طائرة،سيارة،هاتف،مظلة،كرة القدم،نظارة،سمكة،دراجة هوائية،كلب،حصان،تفاحة،موزة،كرسي،سرير،ساعة يد،مفتاح،كتاب،قلم،شمس،قمر،شجرة،وردة،حذاء،قبعة،مقص،ملعقة،بيضة،كاميرا،دجاجة،بقرة،ضفدع،فراشة،خروف،ماعز،ذئب،ثعلب،فأر،نملة،عقرب،ثعبان،دولفين،قرش،حوت،نسر،حمامة،ببغاء،بومة،دب،غزال،وحيد القرن،فرس النهر،سرطان البحر،برتقال،بطيخ،جزر،بصل،ليمون،خبز،قهوة،شاي،برجر،بيتزا،وسادة،مرآة،مشط،صابون","قرد،بطريق،كنغر،طبيب،طباخ،صياد سمك،مروحة،مكنسة كهربائية،فرشاة أسنان،قطار،غيتار،مصور،جمل،تمساح،ديك،نحلة،معلم،شرطي،حلاق،طبيب أسنان،رسام،مزارع،سائق حافلة،لاعب تنس،ملاكم،سباح،مكواة،ميكروويف،مصعد،دراجة نارية،قارب شراعي،طبل،كمان،خيمة،سلم،آيس كريم،نجار،سباك،ميكانيكي،خياط،بائع،قاضي،محامي،مهندس،ممرض،بحار،راعي غنم،ساعي بريد،مذيع،لاعب كرة سلة،رافع أثقال،متزلج،رامي سهام،فارس،لاعب بولينج،لاعب جولف،مكنسة يدوية،ثلاجة،تلفاز،حاسوب،سماعة رأس،مكبر صوت،مطرقة،منشار،مفك براغي،حقيبة سفر،عربة تسوق،دلة قهوة،مبخرة","زرافة،أخطبوط،رائد فضاء،رجل إطفاء،ساعة رملية،منطاد،غسالة ملابس،تمثال الحرية،بركان،روبوت،قوس قزح،مغناطيس،طاووس،حرباء،خفاش،قنفذ،ديناصور،ساحر،بهلوان،قائد أوركسترا،حكم مباراة،غواص،متسلق جبال،لاعب جمباز،مغسلة سيارات،آلة الخياطة،خلاط كهربائي،فشار،بوصلة،طاحونة هواء،إشارة مرور،أرجوحة،قطار الملاهي،برج إيفل،زلزال،إعصار،بطريق يتزلج،عنكبوت،حلزون،كسلان،غوريلا،طائر الفلامنجو،مومياء،شبح،قرصان،نينجا،رجل آلي يتعطل،مروض أسود،منوم مغناطيسي،مصمم أزياء،مرشد سياحي،عالم آثار،قافز بالمظلة،راكب أمواج،لاعب شطرنج،عازف ناي،آلة تصوير مستندات،مكيف،غسالة صحون،منبه،مغناطيس كبير،مصيدة فئران،صاروخ،غواصة،بالون ينفجر،شمعة تذوب،سور الصين،الأهرامات،كسوف الشمس"];
 DATA["التمثيل"]=[];EX["التمثيل"]=["","",""];
-VQ["التمثيل"]=ACT.map(l=>l.split("،").map(a=>[`<div class="qr-act" data-a="${encodeURIComponent(a)}"></div><div class="picture-prompt">ممثل واحد يمسح الرمز بجواله، ثم يشرح لفريقه بالإشارة دون كلام</div><button id="acting">ابدأ التمثيل (60 ثانية)</button>`,a]));
+VQ["التمثيل"]=ACT.map(l=>l.split("،").map(a=>[`<div class="qr-act" data-a="${encodeURIComponent(a)}"></div><div class="picture-prompt">ممثل واحد يمسح الرمز بجواله، ثم يشرح لفريقه بالإشارة دون كلام</div><button id="acting">ابدأ التمثيل</button>`,a]));
 function setupActing(clock,run){
  const box=$.querySelector(".qr-act");if(!box)return;
  const qr=qrcode(0,"M");
  qr.addData("https://www.google.com/search?udm=2&q="+box.dataset.a);qr.make();
  box.innerHTML=qr.createSvgTag({cellSize:6,margin:24,scalable:true});
  clearInterval(timer);
- acting.onclick=()=>{box.style.display="none";acting.disabled=true;t.textContent=60;run(60,clock)};
+ acting.onclick=()=>{box.style.display="none";acting.disabled=true;t.textContent=qTime;run(qTime,clock)};
 }
 // فئة أول حرف: التلميح هو الحرف الأول من الجواب
 DATA["أول حرف"]=[];EX["أول حرف"]=["","",""];
@@ -3454,18 +3455,22 @@ function addReportList(){
  clear.onclick=()=>{if(clear.dataset.sure){saveReports([]);d.remove()}else{clear.dataset.sure=1;clear.textContent="اضغط مرة ثانية للتأكيد"}};
  $.appendChild(d);
 }
+let qTime=60;
 function start(){
+ qTime=60;
  picks=[[],[]];
  $.innerHTML=`<h1>تحدّي المجلس</h1><div class="box framed">
  <p>لكل فريق سؤال في كل جولة، وصاحب أعلى نقاط يفوز.</p><p class="bank-count">بنك اللعبة يحتوي على ${BANK_TOTAL} سؤالاً متنوعاً، وتتغير الأسئلة بين الجولات.</p><p>اختاروا فئات الجولة</p><div class="category-counts">${Object.keys(DATA).map(k=>`<label style="${cardBg(k)}"><input type="checkbox" value="${k}"><span><b>${k}</b> · ${DATA[k].length+(EX[k]||[]).reduce((n,l)=>n+l.split("~").filter(Boolean).length,0)+(VQ[k]||[]).reduce((n,l)=>n+l.length,0)} سؤال</span></label>`).join("")}</div>
  ${[0,1].map(i=>`<input id="n${i}" maxlength="18" aria-label="اسم الفريق" value="${esc(names[i])}">`).join("")}
  ${[0,1].map(i=>`<div class="helps" data-team="${i}" style="--c:${C[i]}"><p>مساعدات ${i?"الفريق الثاني":"الفريق الأول"}: اختاروا 3 (<b>0</b>/3)</p><div class="row">${Object.entries(HELPS).map(([h,n])=>`<button type="button" aria-pressed="false" data-pick="${h}">${n}</button>`).join("")}</div></div>`).join("")}
+ <div class="timepick"><p>وقت كل سؤال</p><div class="row">${[[60,"دقيقة"],[120,"دقيقتان"],[180,"3 دقائق"]].map(([v,n])=>`<button type="button" data-time="${v}" aria-pressed="${v===60}">${n}</button>`).join("")}</div></div>
  <div class="row"><button id="go">ابدأ اللعب</button></div></div>`;
  $.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
   const box=b.closest("[data-team]"),p=picks[+box.dataset.team],h=b.dataset.pick,i=p.indexOf(h);
   if(i>=0)p.splice(i,1);else if(p.length<3)p.push(h);else return;
   b.setAttribute("aria-pressed",i<0);box.querySelector("b").textContent=p.length;
  });
+ $.querySelectorAll("[data-time]").forEach(b=>b.onclick=()=>{qTime=+b.dataset.time;$.querySelectorAll("[data-time]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  addReportList();
  go.onclick=()=>{const pick=[...$.querySelectorAll(".category-counts :checked")].map(c=>c.value);if(!pick.length){go.textContent="اختاروا فئة واحدة على الأقل";return}if(picks.some(p=>p.length!==3)){go.textContent="كل فريق يختار 3 مساعدات";return}cats=pick;G={};cats.forEach(k=>G[k]=deal(k));names=[0,1].map(i=>document.getElementById("n"+i).value.trim()||names[i]);score=[0,0];used={};turn=0;help=newHelp();board()};
 }
@@ -3572,11 +3577,11 @@ function ask(k,i){
  const run=(n,f)=>{clearInterval(timer);timer=setInterval(()=>f(--n),1000)};
  const show_=()=>{
   const [q,a]=G[k][i];seen.add(q);let trap=false,twice=false;
-  $.innerHTML=scores()+`<div class="box"><div>${k}، ${v} نقطة</div><div class="q">${q}</div><div class="num" id="t" style="font-size:2.5rem">60</div><div id="extra"></div><div id="act"><div class="row"><button id="show">أظهر الإجابة</button></div><p>المساعدات المتبقية لفريقكم</p><div class="row">${Object.keys(help[turn]).map(h=>`<button data-h="${h}">${HELPS[h]} (<b></b>)</button>`).join("")}</div></div></div>`;
+  $.innerHTML=scores()+`<div class="box"><div>${k}، ${v} نقطة</div><div class="q">${q}</div><div class="num" id="t" style="font-size:2.5rem">${qTime}</div><div id="extra"></div><div id="act"><div class="row"><button id="show">أظهر الإجابة</button></div><p>المساعدات المتبقية لفريقكم</p><div class="row">${Object.keys(help[turn]).map(h=>`<button data-h="${h}">${HELPS[h]} (<b></b>)</button>`).join("")}</div></div></div>`;
   loadExternalImages();
   setupMediaQuestion();
   const clock=s=>{t.textContent=s>0?s:"انتهى الوقت";if(s<=0)clearInterval(timer)};
-  run(60,clock);
+  run(qTime,clock);
   setupActing(clock,run);
   addReportBox(k,v,q,a);
    const hs=$.querySelectorAll("[data-h]");
@@ -3588,7 +3593,7 @@ function ask(k,i){
      if(twice)return;
      trap=true;help[turn].x--;lock(b);hs.forEach(x=>x.disabled=true);
      extra.innerHTML=`<p class="q">🪤 الفخ! السؤال انتقل إلى ${esc(names[1-turn])}<br>الإجابة الخاطئة أو عدم الإجابة تخصم ${v} نقطة</p>`;
-     t.textContent=60;run(60,clock);return;
+     t.textContent=qTime;run(qTime,clock);return;
     }
     if(h=="t"){
      twice=true;help[turn].t--;lock(b);b.disabled=true;
