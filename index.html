@@ -82,6 +82,8 @@ input{width:100%;margin:6px 0}
 .media-song-card .song-audio-button{min-width:min(250px,100%);min-height:50px;font-size:1.02rem;box-shadow:0 3px 8px #0000001a}
 .media-song-card .song-audio-button[data-phase="answer"],.media-song-card .song-audio-button[data-phase="paused"]{background:#9a4d13}
 .media-song-card .song-audio-button[data-phase="continuing"]{background:#475569}
+.media-song-card .song-replay-after-answer[hidden]{display:none!important}
+.media-song-card .song-replay-after-answer{min-height:50px}
 .media-song-card .song-audio-button:disabled{opacity:.7;box-shadow:none}
 .media-card .media-continue-button{background:#9a4d13}
 .media-card .media-status{font-size:.94rem;font-weight:800;margin-top:8px;color:#23554d}
@@ -2841,6 +2843,7 @@ const mediaSongPrompt = (title, videoId, startAt, pauseAt, detail) => `<div clas
  <div class="media-player-wrap" aria-hidden="true"><div class="media-youtube-player"></div></div>
  <div class="media-controls">
   <button class="media-start-button song-audio-button" type="button" disabled>جارٍ التجهيز...</button>
+  <button class="media-replay-button song-replay-after-answer" type="button" hidden disabled>↻ إعادة الأغنية</button>
  </div>
  <div class="media-status" aria-live="polite">جارٍ تجهيز الصوت...</div>
 </div>`;
@@ -2916,6 +2919,7 @@ function setupMediaQuestion(){
  const pauseAt=Math.max(startAt+1,Number(card.dataset.pauseAt)||startAt+10);
  const playerHost=card.querySelector(".media-youtube-player");
  const button=card.querySelector(".song-audio-button");
+ const replay=card.querySelector(".song-replay-after-answer");
  let player=null,ready=false,answerRevealed=false,played=false,disposed=false;
  let phase="loading",cutoffReached=false,resumeAt=pauseAt,monitorId=null;
  const states={
@@ -2928,6 +2932,7 @@ function setupMediaQuestion(){
   continuing:["⏸ إيقاف الصوت مؤقتاً",false],
   paused:["▶ متابعة بقية الأغنية",false],
   ended:["↻ إعادة تشغيل بقية الأغنية",false],
+  replaying:["▶ تشغيل بقية الأغنية",false],
   error:["الصوت غير متاح",true]
  };
  const render=(next,message)=>{
@@ -2935,6 +2940,7 @@ function setupMediaQuestion(){
   phase=next;
   const [label,disabled]=states[next];
   button.textContent=label;button.disabled=disabled;button.dataset.phase=next;
+  replay.hidden=!answerRevealed; replay.disabled=!ready||next==="error";
   if(message!==undefined)setStatus(message);
  };
  const stopMonitor=()=>{if(monitorId!==null){clearInterval(monitorId);monitorId=null;}};
@@ -2962,16 +2968,22 @@ function setupMediaQuestion(){
   }catch(_){fail("تعذّر تشغيل هذا المقطع.");}
  };
  const startRemainder=()=>{
-  if(!player||!ready||!answerRevealed||disposed||!(phase==="answer"||phase==="ended"))return;
+  if(!player||!ready||!answerRevealed||disposed||!(phase==="answer"||phase==="ended"||phase==="replaying"))return;
   stopMonitor();
   render("continuing","استمعوا إلى بقية الأغنية للتحقق من الإجابة.");
   try{player.loadVideoById({videoId,startSeconds:resumeAt+0.08});}
   catch(_){fail("تعذّرت متابعة الأغنية.");}
  };
+ replay.onclick=()=>{
+  if(!ready||!player||!answerRevealed||disposed)return;
+  stopMonitor();
+  render("replaying","تتم إعادة الأغنية من بداية المقطع. يمكنك تشغيل البقية في أي وقت.");
+  try{player.loadVideoById({videoId,startSeconds:startAt});}catch(_){fail("تعذّرت إعادة الأغنية.");}
+ };
  button.onclick=()=>{
   if(disposed||!ready)return;
   if(phase==="ready"||phase==="cut"){startSnippet();return;}
-  if(phase==="answer"||phase==="ended"){startRemainder();return;}
+  if(phase==="answer"||phase==="ended"||phase==="replaying"){startRemainder();return;}
   if(phase==="snippetPaused"){
    render("snippet","تمت متابعة المقطع دون إعادته من البداية.");
    try{player.playVideo();monitorPlayback();}catch(_){fail("تعذّرت متابعة المقطع.");}
@@ -3019,7 +3031,9 @@ function setupMediaQuestion(){
        if(event.data===0){stopMonitor();cutoffReached=true;resumeAt=Number.isFinite(current)?current:pauseAt;render("cut","انتهى التسجيل قبل نقطة التوقف.");}
        else if(current>startAt+.25){stopMonitor();render("snippetPaused","توقف التشغيل مؤقتاً. يمكن متابعته من موضعه.");}
       }
-     }else if(answerRevealed&&(phase==="continuing"||phase==="paused")){
+     }else if(answerRevealed&&phase==="replaying"&&event.data===0){
+      render("answer","انتهت الأغنية. يمكنك إعادتها أو تشغيل البقية.");
+    }else if(answerRevealed&&(phase==="continuing"||phase==="paused")){
       if(event.data===0){render("ended","انتهت الأغنية.");}
       else if(event.data===2&&phase==="continuing"){render("paused","توقف الصوت مؤقتاً.");}
       else if(event.data===1&&phase==="paused"){render("continuing","استمعوا إلى بقية الأغنية للتحقق.");}
@@ -3049,7 +3063,7 @@ function setupMediaQuestion(){
     }else{resumeAt=pauseAt;}
     if(player&&ready&&player.getPlayerState()===1)player.pauseVideo();
    }catch(_){}
-   if(ready)render("answer","تم كشف الإجابة. اضغطوا الزر نفسه لتشغيل الباقي.");
+   if(ready)render("answer","تم كشف الإجابة. يمكنكم إعادة الأغنية أو تشغيل البقية.");
    else render("loading","تم كشف الإجابة. جارٍ تجهيز الصوت...");
   }
  };
