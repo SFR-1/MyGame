@@ -2923,11 +2923,11 @@ function setupMediaQuestion(){
   ready:["▶ تشغيل المقطع",false],
   snippet:["♪ جارٍ تشغيل المقطع...",true],
   snippetPaused:["▶ متابعة المقطع",false],
-  cut:["✓ انتهى المقطع",true],
+  cut:["↻ إعادة تشغيل المقطع",false],
   answer:["▶ تشغيل بقية الأغنية",false],
   continuing:["⏸ إيقاف الصوت مؤقتاً",false],
   paused:["▶ متابعة بقية الأغنية",false],
-  ended:["✓ انتهت الأغنية",true],
+  ended:["↻ إعادة تشغيل بقية الأغنية",false],
   error:["الصوت غير متاح",true]
  };
  const render=(next,message)=>{
@@ -2941,7 +2941,7 @@ function setupMediaQuestion(){
  const markCutoff=()=>{
   if(cutoffReached||disposed||answerRevealed)return;
   cutoffReached=true;resumeAt=pauseAt;stopMonitor();
-  render("cut","أكملوا الأغنية شفهياً، ثم أظهروا الإجابة للتحقق.");
+  render("cut","يمكنكم إعادة المقطع أو إظهار الإجابة للتحقق.");
   try{player.pauseVideo();}catch(_){}
  };
  const monitorPlayback=()=>{
@@ -2953,8 +2953,8 @@ function setupMediaQuestion(){
  };
  const fail=message=>{stopMonitor();render("error",message);};
  const startSnippet=()=>{
-  if(!player||!ready||disposed||phase!=="ready"||played||answerRevealed)return;
-  played=true;cutoffReached=false;resumeAt=pauseAt;
+  if(!player||!ready||disposed||!(phase==="ready"||phase==="cut")||answerRevealed)return;
+  stopMonitor();played=true;cutoffReached=false;resumeAt=pauseAt;
   render("snippet","استمعوا، سيتوقف الصوت تلقائياً عند نقطة التكملة.");
   try{
    player.loadVideoById({videoId,startSeconds:startAt,endSeconds:pauseAt});
@@ -2962,16 +2962,16 @@ function setupMediaQuestion(){
   }catch(_){fail("تعذّر تشغيل هذا المقطع.");}
  };
  const startRemainder=()=>{
-  if(!player||!ready||!answerRevealed||disposed||phase!=="answer")return;
+  if(!player||!ready||!answerRevealed||disposed||!(phase==="answer"||phase==="ended"))return;
   stopMonitor();
   render("continuing","استمعوا إلى بقية الأغنية للتحقق من الإجابة.");
-  try{player.seekTo(resumeAt+0.08,true);player.playVideo();}
+  try{player.loadVideoById({videoId,startSeconds:resumeAt+0.08});}
   catch(_){fail("تعذّرت متابعة الأغنية.");}
  };
  button.onclick=()=>{
   if(disposed||!ready)return;
-  if(phase==="ready"){startSnippet();return;}
-  if(phase==="answer"){startRemainder();return;}
+  if(phase==="ready"||phase==="cut"){startSnippet();return;}
+  if(phase==="answer"||phase==="ended"){startRemainder();return;}
   if(phase==="snippetPaused"){
    render("snippet","تمت متابعة المقطع دون إعادته من البداية.");
    try{player.playVideo();monitorPlayback();}catch(_){fail("تعذّرت متابعة المقطع.");}
