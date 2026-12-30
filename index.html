@@ -370,6 +370,69 @@ body.mode-active main{padding-top:12px}
 .connect-final{margin:20px auto;padding:14px;max-width:750px}
 @media(max-width:760px){.letter-connect-grid{gap:2px;padding-inline:1px}.letter-connect-row{gap:3px;padding:3px;border-inline-width:3px;border-radius:7px}.letter-connect-row.edge-top,.letter-connect-row.edge-bottom{border-block-width:4px}.letter-connect-row .letter-tile{font-size:clamp(1rem,5.4vw,1.8rem);aspect-ratio:.96;border-radius:7px}.letter-team-color{font-size:1.65rem;min-width:26px}.connect-final{padding:8px}}
 
+/* Warm light Majlis palette; team red/green colors remain distinct. */
+:root,:root[data-theme=dark],:root:not([data-theme=light]){color-scheme:light;--bg:#f5eadb;--card:#fffaf2;--panel:#fffaf3;--surface:#f3e5d5;--ink:#3b2a20;--muted:#765e49;--line:#decbb5;--red:#a7473f;--teal:#287b68;--gold:#a26935;--gold-ink:#fffaf2;--shadow:0 12px 32px #805b3520}
+body{background:radial-gradient(ellipse at 95% 0%,#e6c6a466 0,transparent 45%),radial-gradient(ellipse at 4% 93%,#efd5b966 0,transparent 48%),var(--bg)}
+html{scrollbar-color:#c5a98d var(--bg)}
+.sadu{background:repeating-linear-gradient(135deg,#ad7848 0 14px,#d9b995 14px 20px,#8d5a38 20px 33px,#f1dfc5 33px 39px)}
+button:not(:disabled):hover{background:#e9d4bb;border-color:#b9946e}
+input:not([type=checkbox]),.letter-panel input,.letter-panel select,.report textarea{background:#fffdf9;color:var(--ink);border-color:#d7bea2}
+.brand-mark{background:linear-gradient(145deg,#efcfaa,#d6aa79);color:#684323;border-color:#be9367;box-shadow:0 5px 14px #805b3526}
+.bank-count,.setting-team,.helps button,.category-counts label{background:#fbf2e6;border-color:#dfcbb3;color:var(--ink)}
+.category-counts label:hover{background:#f1dfc8;border-color:#c39870}
+.category-counts label:has(:checked){background:#ead3b5;border-color:#b07b46;box-shadow:inset 0 0 0 1px #b07b4633}
+.category-icon{background:linear-gradient(145deg,#ead1b2,#f3e4ce);border:1px solid #debea0;box-shadow:none}
+.check-indicator{border-color:#b39679}
+.helps [aria-pressed=true],.timepick [aria-pressed=true]{background:color-mix(in srgb,var(--c,var(--teal)) 13%,#fff9f0);border-color:var(--c,var(--teal));color:var(--ink)}
+#go,#show,#again,.letter-primary{background:#a86c37!important;color:#fffaf1!important;border-color:#a86c37!important}
+#go:not(:disabled):hover,#show:not(:disabled):hover,#again:not(:disabled):hover{background:#905528!important;border-color:#905528!important}
+.team{background:linear-gradient(110deg,#fffaf3,#f6e9d8);border-color:#ded0bf}
+.cat{background:#fffaf3;box-shadow:0 5px 18px #805b3514}
+.side button{background:color-mix(in srgb,var(--c) 9%,#fffaf3);border-color:color-mix(in srgb,var(--c) 42%,#e1cdb7);color:var(--c)}
+.side button:not(:disabled):hover{color:white}.side button.is-used{background:#eae0d4;border-color:#d8c9b8;color:#9b8a7c}
+.question-points{background:#f2e0c8;border-color:#d7b98d;color:#875729}
+#t{background:#f8ecd9;border-color:#d5b98e;color:#845221}
+#t.is-expired{color:var(--red);border-color:#ca9b93}
+.q-picture,.q-picture.scene-frame{background:#f5e9db;border-color:#ddc8ae}
+.added-topic,#extra:not(:empty),#extra .row button,#act [data-h],.media-card,.report{background:#f8ecdd;border-color:#dac3a9;color:var(--ink)}
+#act>p.q,.letter-result{background:#e7f2e9;color:#205943;border-color:#a9cbb0}
+#act [data-w="1"],#act [data-r="1"]{background:#e3f2ea;color:#236b54;border-color:#79b39b}
+#act [data-w="0"],#act [data-r="-1"]{background:#f8e6e3;color:#924239;border-color:#d6a5a0}
+#act [data-w="2"]{background:#f4e8d8;color:var(--ink);border-color:#d6bda4}
+.media-card .media-start-button{background:#377b67;color:white}.media-card .media-replay-button{background:#ead7c1;color:#543b29}.media-card button{border-color:#c6aa8d}
+.mode-card,.mode-card.letter-mode{background:linear-gradient(145deg,#fffaf3,#f2dfc8);border-color:#d6bda0;box-shadow:var(--shadow)}
+.mode-card.letter-mode{background:linear-gradient(145deg,#fffaf3,#e6eee0)}
+.mode-card .mode-symbol{background:#e8cfad;color:#81542d;border-color:#d0ac80}.mode-card .mode-bottom{border-top-color:#d9c3aa}
+#mode-bar button,#edit-scores,#switch-turn{background:#f6ead9;color:#60452f;border-color:#d5bda1}
+.letter-panel,.letter-question,.letter-board-panel{background:#fffaf3;border-color:#dcc6ad}
+.letter-team{background:#fbf1e4;border-color:#dbc9b4}
+.letter-board-panel{background:linear-gradient(135deg,#fffaf3,#f5e6d2)}
+.letter-tile{background:linear-gradient(145deg,#f8ecdc,#e9ceb0);color:#684526;border-color:#c7a57e;box-shadow:0 3px 7px #805b3519}
+.letter-tile.owned-0{background:#b54e46;color:#fff;border-color:#953b34}.letter-tile.owned-1{background:#31816b;color:#fff;border-color:#216b56}
+.letter-tile.closed{background:#e6d9ca;color:#8c7e70;border-color:#d2bdab}
+.letter-connect-row{border-inline-color:#b54e46}.letter-connect-row.edge-top,.letter-connect-row.edge-bottom{border-block-color:#31816b}
+.vertical-label{color:#287b68}.horizontal-label{color:#a7473f}
+.letter-team-color{color:var(--lc)}
+.letter-tag .letter-big{background:#e9d1b1;color:#704a25;border-color:#c4a47d}
+.letter-clock{background:#f7ebda;border-color:#d4b78f}.letter-clock strong{color:#845221}
+.letter-options button{background:#f5e6d4;border-color:#d3b89b;color:var(--ink)}
+.letter-options button.wrong-option,.letter-pass{background:#f7e1de!important;color:#943c36!important;border-color:#d4a19a!important}
+.letter-options button.correct-option,.letter-good{background:#e0f0e6!important;color:#225e48!important;border-color:#a6cbae!important}
+.letter-result strong{color:#205943}.letter-connect-row .letter-tile.winning-tile{outline:3px solid #fff4d4;box-shadow:0 0 0 3px #ad7b3b}
+.session-toolbar,.main-timer-controls,.score-tools{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.session-toolbar{margin:0 0 16px}.session-toolbar button,.main-timer-controls button{background:#f2e0c9;border-color:#d0b18d;color:#67472e;font-size:.92rem}
+.session-state,#main-timer-status{font-size:.85rem;color:var(--muted);font-weight:800}
+.main-timer-controls{justify-content:center;margin:-5px auto 18px}
+#main-timer-status{min-width:100px}
+.side button.is-pending:not(.is-used){border:2px solid #b77c3b;background:#f6dfb9;color:#82531f;position:relative}
+.side button.is-pending:not(.is-used)::after{content:'معلّق';display:block;font-size:.64rem;line-height:1.05;color:#82531f}
+.question-panel.acting-running .question-top{display:flex;flex-direction:column;align-items:center;border:0;margin:0;padding:5px 0 0;gap:16px}
+.question-panel.acting-running #t{display:grid;place-items:center;width:100%;max-width:780px;min-height:clamp(158px,29vh,310px);font-size:clamp(5rem,17vw,13rem)!important;line-height:1;font-weight:800;background:transparent;border:0;color:#855021;padding:10px 0;margin:0;text-align:center}
+.question-panel.acting-running #t.is-expired{font-size:clamp(2.6rem,8vw,5.6rem)!important;color:var(--red)}
+.question-panel.acting-running .main-timer-controls{margin-top:12px}
+#main-question-content[hidden]{display:none!important}
+@media(max-width:760px){.score-tools{gap:5px}.score-tools button{font-size:.75rem;padding:7px 8px}.main-timer-controls{gap:6px}.main-timer-controls button,.session-toolbar button{font-size:.82rem;padding:8px}.question-panel.acting-running #t{font-size:clamp(5rem,23vw,9rem)!important;min-height:170px}}
+
 </style>
 </head>
 <body>
@@ -3992,10 +4055,11 @@ const BANK_TOTAL=countQuestionBank();
 
 const C=["var(--red)","var(--teal)"],$=document.getElementById("app");
 let names=["الفريق الأول","الفريق الثاني"],score,used,turn,timer;
+const mainQuestionStates=new Map();
 const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const CARD_BG={"جغرافيا":["🌍","#14532d","#0e7490"],"السعودية":["🌴","#064e3b","#15803d"],"علوم":["🔬","#1e3a8a","#0f766e"],"منوعات":["🎲","#6b21a8","#be185d"],"أفلام":["🎬","#7f1d1d","#451a03"],"ألعاب":["🎮","#312e81","#7e22ce"],"أنمي":["⚔️","#9d174d","#4c1d95"],"سيارات":["🏎️","#991b1b","#374151"],"أعلام":["🚩","#1e40af","#9f1239"],"مسلسلات":["📺","#3730a3","#0f172a"],"اعرف من الصورة":["🖼️","#155e75","#3b0764"],"عالم Marvel":["🦸","#b91c1c","#7f1d1d"],"رياضيات":["🧮","#0c4a6e","#4338ca"],"أسئلة دينية":["🕌","#065f46","#134e4a"],"أغاني":["🎵","#86198f","#1e1b4b"],"مطاعم":["🍔","#c2410c","#78350f"],"رياضة":["⚽","#166534","#1e3a8a"],"شعارات شركات عالمية":["🏢","#334155","#0f766e"],"التمثيل":["🎭","#a21caf","#b45309"],"أول حرف":["🔤","#0369a1","#6d28d9"],"ملصقات الأفلام":["🍿","#9f1239","#1e3a8a"]};
 const cardBg=k=>{const [e,a,b]=CARD_BG[k]||["❓","#374151","#111827"];const icon=`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='56'><text x='32' y='42' font-size='38' text-anchor='middle' opacity='.55'>${e}</text></svg>`;return `background:url(data:image/svg+xml,${encodeURIComponent(icon).replace(/'/g,"%27")}) left 6px center/56px no-repeat,linear-gradient(135deg,${a},${b})`};
-const HELPS={c:"خيارات",f:"اتصال بصديق",s:"تغيير السؤال",t:"جاوب جوابين",x:"الفخ"};
+const HELPS={c:"خيارات",f:"اتصال بصديق",s:"تغيير السؤال",t:"جاوب جوابين",x:"الفخ",h:"الحفرة"};
 let picks=[[],[]];
 const newHelp=()=>picks.map(p=>Object.fromEntries(p.map(h=>[h,2])));
 // بلاغات اللاعبين: تُحفظ في متصفح هذا الجهاز
@@ -4051,9 +4115,9 @@ function start(){
  $.querySelectorAll("[data-time]").forEach(b=>b.onclick=()=>{qTime=+b.dataset.time;$.querySelectorAll("[data-time]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  addReportList();
  
- go.onclick=()=>{const pick=[...$.querySelectorAll(".category-counts :checked")].map(c=>c.value);if(!pick.length){go.textContent="اختاروا فئة واحدة على الأقل";return}if(picks.some(p=>p.length!==3)){go.textContent="كل فريق يختار 3 مساعدات";return}cats=pick;G={};cats.forEach(k=>G[k]=deal(k));names=[0,1].map(i=>document.getElementById("n"+i).value.trim()||names[i]);score=[0,0];used={};turn=0;help=newHelp();board()};
+ go.onclick=()=>{const pick=[...$.querySelectorAll(".category-counts :checked")].map(c=>c.value);if(!pick.length){go.textContent="اختاروا فئة واحدة على الأقل";return}if(picks.some(p=>p.length!==3)){go.textContent="كل فريق يختار 3 مساعدات";return}cats=pick;G={};cats.forEach(k=>G[k]=deal(k));names=[0,1].map(i=>document.getElementById("n"+i).value.trim()||names[i]);score=[0,0];used={};mainQuestionStates.clear();turn=0;help=newHelp();board()};
 }
-const scores=()=>`<div class="score-header"><div class="score-brand"><span class="brand-mark" aria-hidden="true">م</span>تحدّي المجلس</div><button type="button" id="edit-scores">تعديل النقاط</button></div><div class="teams">${[0,1].map(i=>`<div class="team ${i==turn?"on":""}" style="--c:${C[i]}"><div class="team-info"><div class="team-label"><span class="team-dot"></span>${esc(names[i])}</div><small class="score-caption">${i==turn?"دور الفريق الآن":"النقاط الحالية"}</small></div><div class="num">${score[i]}</div></div>`).join("")}</div>`;
+const scores=()=>`<div class="score-header"><div class="score-brand"><span class="brand-mark" aria-hidden="true">م</span>تحدّي المجلس</div><div class="score-tools">${$.dataset.screen==="board"?'<button type="button" id="switch-turn">⇄ تبديل الدور</button>':""}<button type="button" id="edit-scores">تعديل النقاط</button></div></div><div class="teams">${[0,1].map(i=>`<div class="team ${i==turn?"on":""}" style="--c:${C[i]}"><div class="team-info"><div class="team-label"><span class="team-dot"></span>${esc(names[i])}</div><small class="score-caption">${i==turn?"دور الفريق الآن":"النقاط الحالية"}</small></div><div class="num">${score[i]}</div></div>`).join("")}</div>`;
 document.addEventListener("click",e=>{
  if(!e.target.closest("#edit-scores"))return;
  if(!Array.isArray(score)||score.length!==2)return;
@@ -4069,7 +4133,8 @@ function board(){
  clearInterval(timer);stopActiveMedia();
  if(Object.keys(used).length==cats.length*6)return end();
  $.dataset.screen="board";
- $.innerHTML=scores()+`<div class="board-head"><h2>دور ${esc(names[turn])}</h2><span class="board-progress"><strong>${cats.length*6-Object.keys(used).length}</strong> سؤال متبقٍ من ${cats.length*6}</span></div><div class="board-grid">`+cats.map(k=>`<section class="cat"><div class="cat-head">${categoryIcon(k)}<h2>${k}</h2></div><div class="pts">${[0,1].map(t=>`<div class="side" style="--c:${C[t]}"><span class="side-label" title="${esc(names[t])}">${esc(names[t])}</span>${[0,1,2].map(l=>`<button class="${used[k+(l*2+t)]?"is-used":""}" data-k="${k}" data-i="${l*2+t}" ${t!=turn||used[k+(l*2+t)]?"disabled":""}>${(l+1)*200}</button>`).join("")}</div>`).join("")}</div></section>`).join("")+`</div>`;
+ $.innerHTML=scores()+`<div class="board-head"><h2>دور ${esc(names[turn])}</h2><span class="board-progress"><strong>${cats.length*6-Object.keys(used).length}</strong> سؤال متبقٍ من ${cats.length*6}</span></div><div class="board-grid">`+cats.map(k=>`<section class="cat"><div class="cat-head">${categoryIcon(k)}<h2>${k}</h2></div><div class="pts">${[0,1].map(t=>`<div class="side" style="--c:${C[t]}"><span class="side-label" title="${esc(names[t])}">${esc(names[t])}</span>${[0,1,2].map(l=>`<button class="${used[k+(l*2+t)]?"is-used":mainQuestionStates.has(k+(l*2+t))?"is-pending":""}" data-k="${k}" data-i="${l*2+t}" ${t!=turn||used[k+(l*2+t)]?"disabled":""}>${(l+1)*200}</button>`).join("")}</div>`).join("")}</div></section>`).join("")+`</div>`;
+ document.getElementById("switch-turn").onclick=()=>{turn=1-turn;board()};
  $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>ask(b.dataset.k,+b.dataset.i));
 }
 const GR='كانبرا،أوتاوا،القاهرة،طوكيو،باريس،عمّان،مدريد،بغداد،الرباط،روما،لندن،أنقرة،مسقط،سيول،أثينا،بكين،بوينس آيرس،أوسلو،ويلينغتون،أستانا،ريكيافيك،ليما،نيروبي،هلسنكي،مونتيفيديو\nالمغرب،الفاتيكان،روسيا،إيطاليا،السويد،اليابان،ألمانيا،كوريا الجنوبية،بريطانيا،فرنسا،التشيك،رومانيا،هولندا،فنلندا،النمسا،بلجيكا،الدنمارك،أوكرانيا،بولندا،أيرلندا،بنغلاديش،تايلاند،نيجيريا،إستونيا،بلغاريا\nالمحيط الهادئ،المحيط الأطلسي،المحيط الهندي،المحيط المتجمد الشمالي\nمضيق جبل طارق،مضيق هرمز،مضيق باب المندب،مضيق البوسفور\nأمريكا الجنوبية،أفريقيا،آسيا،أوروبا\nالتايمز،السين،الدانوب،الراين\nبحيرة بايكال،بحيرة فيكتوريا،بحر قزوين،بحيرة تنجانيقا\nجبال الأنديز،جبال الهيمالايا،جبال الروكي،جبال الألب\nغرينلاند،مدغشقر،بورنيو،غينيا الجديدة\nالرياض،مكة المكرمة،المدينة المنورة،جدة،أبها،الطائف،بريدة،جازان،الظهران،العُلا،الجوف،عرعر،سكاكا،نيوم\nأخضر،أزرق،أحمر،أصفر،برتقالي،الأخضر\nالمنطقة الشرقية،منطقة الرياض،منطقة القصيم،منطقة عسير\nبئر الدمام رقم 7 (بئر الخير)،بئر الغوار رقم 1،بئر أبقيق رقم 3،بئر القطيف رقم 2\nالريال السعودي،الدينار الكويتي،الدرهم الإماراتي،الين،الجنيه الإسترليني،الفرنك السويسري\nالنخلة،السدرة،الغاف،الأراك\nالخليج العربي،البحر الأحمر،بحر العرب،البحر المتوسط\nالعربية،الإنجليزية،البرتغالية،الإسبانية\nالصقر،النسر،البومة،العقاب،الطيور،الثعبان،الحصان،الثور،الباندا،النحل\nالقهوة السعودية،الشاي،الكركديه،اللبن\n23 سبتمبر،22 فبراير،11 مارس،2 ديسمبر\nجزر فرسان،جزيرة تاروت،جزيرة دارين،جزيرة تيران\nأرامكو،سابك،معادن،أدنوك\nالعرضة،السامري،المزمار،الخطوة\nحي الطريف،حي البجيري،حي غصيبة،حي سمحان\nجبل أجا (أو سلمى)،جبل طويق،جبل السودة،جبل اللوز\nالملك سعود،الملك فيصل،الملك خالد،الملك فهد\nالحِجر،حي الطريف،جدة التاريخية،الأحساء\nثاني أكسيد الكربون،الأكسجين،النيتروجين،الهيدروجين\nعطارد،المريخ،المشتري،زحل،نبتون،الزهرة\nAu،Ag،Fe،Na،K،Pb،Cu\nH2O،CO2،O2،NaCl\nالقلب،الدماغ،الجلد،الكلية،الكبد،الرئة\nالألماس،الحديد،الكوارتز،الجرانيت\nالشمس،بروكسيما سنتوري،نجم الشعرى،النجم القطبي\nالجذور،الأوراق،الساق،الأزهار\nالتبخر،التكاثف،الانصهار،التجمد\nالجاذبية،المغناطيسية،الاحتكاك،الطرد المركزي\nالأوم،الفولت،الأمبير،الواط،النيوتن\nالميتوكوندريا،النواة،الرايبوسوم،جهاز جولجي\nألكسندر فلمنج،لويس باستور،ماري كوري،إدوارد جينر\nعظمة الركاب،عظمة المطرقة،عظمة السندان،عظمة الأنف\nتيتان،يوروبا،غانيميد،إنسيلادوس\nالربيع،الصيف،الخريف،الشتاء\nرمضان،محرم،شعبان،شوال\nالزئبق،الرصاص،القصدير،النحاس\nالمثمن،المسدس،المسبع،المخمس\nصفر،عشرة،خمسون،مئة\nفان جوخ،مونيه،بيكاسو،رامبرانت\nشكسبير،فيكتور هوغو،تشارلز ديكنز،تولستوي\nالجاحظ،ابن المقفع،المتنبي،ابن خلدون\nسيمبا،سكار،موفاسا،أبو\nوودي،باز يطير،ريكس،سليم\nهوغوورتس،دورمسترانغ،بوباتون،إلفرموني\nجيمس كاميرون،كريستوفر نولان،ستيفن سبيلبرغ،مصطفى العقاد،فرانسيس فورد كوبولا،ألفريد هيتشكوك،ريدلي سكوت\nالفيبرانيوم،الأدمانتيوم،الكريبتونايت،الميثريل\nشريك،أولاف،ريمي،نيمو،دوري،لايتنينغ ماكوين\nبروس واين،كلارك كنت،بيتر باركر،توني ستارك\nالأسد الملك،Frozen،Titanic،البحث عن نيمو،Jurassic Park،Toy Story،Ratatouille،Up،سيد الخواتم،Parasite\nياسمين،أريل،بيل،ميني\nسبايدرمان،باتمان،سوبرمان،آيرون مان\nجوني ديب،روبرت داوني جونيور،توم هانكس،هيث ليدجر،ماكولي كولكين،براد بيت\nإلسا،آنا،موانا،رابونزل\nفولدمورت،دراكو مالفوي،سيفيروس سنيب،غريندلوالد\nغوثام،متروبوليس،واكاندا،أسغارد\nباندورا،أراكيس،تاتوين،كريبتون\nHAL 9000،Skynet،JARVIS،WALL-E\nA New Hope،The Empire Strikes Back،Return of the Jedi،The Phantom Menace\nهانز زيمر،جون ويليامز،هوارد شور،إنيو موريكوني\nماريو،لويجي،لينك،كريتوس،باوزر،باك مان\nبيتش،ديزي،زيلدا،روزالينا\nماينكرافت،Fortnite،تتريس،ببجي،روبلوكس\nروكستار،إيبك قيمز،EA،إنفينيتي وارد،فروم سوفتوير،فروم سوفتوير،CD Projekt Red،يوبيسوفت\nسوني،مايكروسوفت،نينتندو،سيجا\nكرة القدم،الكرة الطائرة،كرة السلة،كرة اليد\nالمعول،الفأس،المجرفة،السيف\nبوكي بول،ماستر كيوب،الكرة السحرية،البوكيديكس\nالمحتال (Impostor)،القاتل،الجاسوس،المتسلل\nلارا كروفت،إيلي،ساموس،جيل فالنتاين\nآرثر مورغان،جون مارستون،داتش،مايكا\nماركوس بيرسون (نوتش)،شيغيرو مياموتو،أليكسي باجيتنوف،هيديو كوجيما\nلوس سانتوس،ليبرتي سيتي،فايس سيتي،سان فييرو\nالثمانينيات،السبعينيات،التسعينيات،الستينيات\nسوليد سنيك،ماستر تشيف،سام فيشر،ديوك نوكم\nلوفي،كونان،ناروتو،غوكو،زورو،تانجيرو،فيجيتا،كاكاشي،سانجي،سايتاما،تشوبر،نيزوكو،إيتاشي،كيلوا،غوهان،لولوش،ليفاي،آش،ريوك،بيكاتشو،لايت ياغامي،غوجو ساتورو،L (إل)،إدوارد إلريك،ميدوريا إيزوكو،إيتشيغو كوروساكي،إيرين ييغر،كوراما\nشينيتشي كودو (سينشي)،هيجي هاتوري،كوغورو موري،كايتو كيد\nتسوغومي أوبا،يوشيهيرو توغاشي،إييتشيرو أودا،أكيرا تورياما،ماساشي كيشيموتو،غوشو أوياما،هاياو ميازاكي،هاجيمي إيساياما،تيتي كوبو\nدورايمون (عبقور)،توتورو،هالو كيتي،غارفيلد\nقرية الورق (كونوها)،قرية الرمل،قرية الضباب،قرية السحاب\nمطاطياً،نارياً،جليدياً،رملياً\nكرات التنين،أحجار الفلاسفة،كنوز ون بيس،بطاقات الجشع\nمحقق،طبيب،معلم،طيار\nجيبلي،توي أنيميشن،مادهاوس،بونز\nتويوتا،أودي،بورشه،فورد،نيسان،هوندا،شيفروليه،هيونداي،إنفينيتي،فولكس فاجن\nهنري فورد،إنزو فيراري،كارل بنز،فرديناند بورشه\nالمقود،المكابح،ناقل الحركة،الدواسة\nالبنزين،الديزل،الغاز،الكيروسين\nنظام منع انغلاق المكابح،نظام التحكم بالثبات،الوسائد الهوائية،نظام مراقبة ضغط الإطارات\nوانكل،بوكسر،V8،توربيني\nشتوتغارت،ميونخ،فولفسبورغ،برلين'.split("\n").map(g=>g.split("،"));
@@ -4457,68 +4522,103 @@ const pool=(k,l)=>{
  return data.concat(extra,visual);
 };
 function ask(k,i){
- stopActiveMedia();
- const l=Math.floor(i/2),v=(l+1)*200;used[k+i]=1;
- const run=(n,f)=>{clearInterval(timer);timer=setInterval(()=>f(--n),1000)};
- const show_=()=>{
-  const [q,a]=G[k][i];seen.add(q);let trap=false,twice=false;
-  $.dataset.screen="question";
-  $.innerHTML=scores()+`<div class="box question-panel"><div class="question-top"><div class="question-meta">${categoryIcon(k)}<span>${k}</span><span class="question-points">${v} نقطة</span></div><div class="num" id="t" aria-label="الوقت المتبقي">${qTime}</div></div><div class="q">${q}</div><div id="extra"></div><div id="act"><div class="row"><button id="show">أظهر الإجابة</button></div><p>المساعدات المتبقية لفريقكم</p><div class="row">${Object.keys(help[turn]).map(h=>`<button data-h="${h}">${HELPS[h]} (<b></b>)</button>`).join("")}</div></div></div>`;
-  loadExternalImages();
-  loadSceneImage();
-  setupMediaQuestion();
-  const clock=s=>{t.textContent=s>0?s:"انتهى الوقت";t.classList.toggle("is-expired",s<=0);if(s<=0)clearInterval(timer)};
-  run(qTime,clock);
-  setupActing(clock,run);
-  addReportBox(k,v,q,a);
-   const hs=$.querySelectorAll("[data-h]");
-  const lock=b=>{const n=help[turn][b.dataset.h];b.querySelector("b").textContent=n;if(!n)b.disabled=true};hs.forEach(lock);
-  const d=document.getElementById("d");
-  hs.forEach(b=>b.onclick=()=>{
-   const h=b.dataset.h;if(trap||!help[turn][h])return;
-    if(h=="x"){
-     if(twice)return;
-     trap=true;help[turn].x--;lock(b);hs.forEach(x=>x.disabled=true);
-     extra.innerHTML=`<p class="q">🪤 الفخ! السؤال انتقل إلى ${esc(names[1-turn])}<br>الإجابة الخاطئة أو عدم الإجابة تخصم ${v} نقطة</p>`;
-     t.textContent=qTime;run(qTime,clock);return;
-    }
-    if(h=="t"){
-     twice=true;help[turn].t--;lock(b);b.disabled=true;
-     extra.insertAdjacentHTML("beforeend",`<p>✌️ ${esc(names[turn])}: لكم جوابان على هذا السؤال</p>`);
-     hs.forEach(x=>{if(x.dataset.h=="x"||x.dataset.h=="s")x.disabled=true});return;
-    }
-   if(h=="s"){
-    const current=G[k][i]&&G[k][i][0];
-    const inGame=G[k].map((x,j)=>j===i?null:x[0]).filter(Boolean);
-    const songs=k==="أغاني"?G[k].map(songKey):[];
-     const rest=pool(k,l).filter(x=>x && x[0]!==current && !inGame.includes(x[0]) && !(songs.length&&songs.includes(songKey(x))));
-    const fresh=rest.filter(x=>!seen.has(x[0]));
-    const candidates=fresh.length?fresh:rest;
-    if(!candidates.length){b.disabled=true;b.querySelector("b").textContent=help[turn].s;return;}
-    help[turn].s--;
-    G[k][i]=mix(candidates)[0];
-    show_();return;
-   }
-   if(h=="c"){const o=choices(a,k,q,l);const label=k==="أغاني"&&choiceSong(q)?'<p>تلميح: ما اسم الأغنية؟ (يبقى المطلوب إكمال المقطع)</p>':"";extra.innerHTML+=label+`<div class="row">${o.map(x=>`<button disabled style="opacity:1">${esc(x)}</button>`).join("")}</div>`}
-   else{extra.innerHTML+='<p>اتصلوا بصديق، عندكم 30 ثانية</p>';run(30,clock);t.textContent=30}
-   help[turn][h]--;lock(b);b.disabled=true;
-  });
-  show.onclick=()=>{
-   clearInterval(timer);
-   if(activeMedia) activeMedia.pauseForAnswer();
-   if(trap){
-     const r=1-turn;
-     act.innerHTML=`<p class="q">${a}</p><p>هل أجاب ${esc(names[r])} صح؟</p><div class="row"><button data-r="1">نعم (+${v})</button><button data-r="-1">لا (−${v})</button></div>`;
-     addSceneSource(q,act);
-     act.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{score[r]+=v*+b.dataset.r;turn=r;board()});
-     return;
-    }
-    act.innerHTML=`<p class="q">${a}</p><p>من أجاب صح؟</p><div class="row">${[names[0],names[1],"لا أحد"].map((n,j)=>`<button data-w="${j}">${esc(n)}</button>`).join("")}</div>`;
-   addSceneSource(q,act);
-   act.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=+b.dataset.w;if(w<2)score[w]+=v;turn=1-turn;board()});
-  };
- };
- show_();
+ if(used[k+i]||i%2!==turn||!G[k]?.[i])return;
+ clearInterval(timer);stopActiveMedia();
+ const key=k+i,l=Math.floor(i/2),v=(l+1)*200,team=i%2;
+ const [q,a]=G[k][i];seen.add(q);
+ const actingQuestion=q.includes('qr-act');
+ const fresh=!mainQuestionStates.has(key);
+ const state=mainQuestionStates.get(key)||{q,a,remaining:qTime,duration:qTime,running:false,deadline:0,actingStarted:!actingQuestion,hole:false,trap:false,twice:false,extra:'',revealed:false,spent:[]};
+ mainQuestionStates.set(key,state);
+ const el=id=>document.getElementById(id);
+ $.dataset.screen="question";
+ $.innerHTML=scores()+`<div class="box question-panel" id="main-q-panel"><div class="session-toolbar"><button type="button" id="back-to-questions">← العودة إلى لوحة الأسئلة</button><span class="session-state">${fresh?'': 'سؤال محفوظ'}</span></div><div class="question-top"><div class="question-meta">${categoryIcon(k)}<span>${k}</span><span class="question-points">${v} نقطة</span></div><div class="num" id="t" aria-label="الوقت المتبقي">${state.remaining}</div></div><div class="main-timer-controls"><button id="main-timer-toggle" type="button">إيقاف مؤقت</button><button id="main-timer-reset" type="button">↻ إعادة الوقت</button><span id="main-timer-status" role="status"></span></div><div class="q" id="main-question-content">${state.q}</div><div id="extra">${state.extra}</div><div id="act"><div class="row"><button id="show">أظهر الإجابة</button></div><p>المساعدات المتبقية لفريقكم</p><div class="row">${Object.keys(help[team]).map(h=>`<button data-h="${h}">${HELPS[h]} (<b></b>)</button>`).join("")}</div></div></div>`;
+ loadExternalImages();loadSceneImage();setupMediaQuestion();
+ const clock=el('t'),pauseBtn=el('main-timer-toggle'),resetBtn=el('main-timer-reset'),extra=el('extra'),act=el('act');
+ function updateTimer(){
+  clock.textContent=state.remaining>0?String(state.remaining):'انتهى الوقت';
+  clock.classList.toggle('is-expired',state.remaining<=0);
+  pauseBtn.textContent=state.running?'إيقاف مؤقت':'استئناف الوقت';
+  pauseBtn.disabled=state.revealed||!state.actingStarted||(!state.running&&state.remaining<=0);
+  resetBtn.disabled=state.revealed||!state.actingStarted;
+  el('main-timer-status').textContent=state.revealed?'تم إظهار الإجابة':!state.actingStarted?'بانتظار بدء التمثيل':state.running?'الوقت يعمل':state.remaining<=0?'انتهى الوقت': 'متوقف مؤقتًا';
+ }
+ function pause(){
+  if(state.running)state.remaining=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));
+  state.running=false;state.deadline=0;clearInterval(timer);updateTimer();
+ }
+ function run(seconds=state.remaining){
+  clearInterval(timer);state.remaining=seconds;
+  if(state.revealed||!state.actingStarted||seconds<=0){state.running=false;state.deadline=0;updateTimer();return;}
+  state.running=true;state.deadline=Date.now()+seconds*1000;updateTimer();
+  timer=setInterval(()=>{if(!state.running)return;state.remaining=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));if(state.remaining<=0){pause();return;}updateTimer()},180);
+ }
+ function reset(seconds=state.duration){pause();state.duration=seconds;state.remaining=seconds;if(state.actingStarted&&!state.revealed)run(seconds);else updateTimer()}
+ function actingLayout(){
+  const active=actingQuestion&&state.actingStarted&&!state.revealed;
+  el('main-q-panel').classList.toggle('acting-running',active);
+  if(actingQuestion)el('main-question-content').hidden=state.actingStarted||state.revealed;
+ }
+ if(actingQuestion){
+  const box=$.querySelector('.qr-act'),startButton=el('acting');
+  if(!state.actingStarted&&box){const qr=qrcode(0,'M');qr.addData('https://www.google.com/search?udm=2&q='+box.dataset.a);qr.make();box.innerHTML=qr.createSvgTag({cellSize:6,margin:24,scalable:true})}
+  if(startButton)startButton.onclick=()=>{if(state.revealed)return;state.actingStarted=true;actingLayout();run(state.remaining)};
+ }
+ pauseBtn.onclick=()=>{if(state.running)pause();else run()};
+ resetBtn.onclick=()=>reset();
+ el('back-to-questions').onclick=()=>{pause();board()};
+ function saveExtra(html){state.extra+=html;extra.innerHTML=state.extra}
+ const hs=$.querySelectorAll('[data-h]');
+ function refreshHelp(){
+  hs.forEach(b=>{const h=b.dataset.h,n=help[team][h];b.querySelector('b').textContent=n;b.disabled=!n||state.revealed||state.trap||state.spent.includes(h)||(state.hole&&(h==='x'||h==='s'))||(state.twice&&(h==='x'||h==='s'))});
+ }
+ refreshHelp();
+ hs.forEach(b=>b.onclick=()=>{
+  const h=b.dataset.h;if(b.disabled||state.revealed||state.trap||!help[team][h])return;
+  if(h==='h'){
+   state.hole=true;help[team].h--;state.spent.push(h);saveExtra(`<p>🕳️ الحفرة: إذا أجاب ${esc(names[team])} صح يكسب ${v} نقطة ويُخصم ${v} من الفريق الآخر.</p>`);refreshHelp();return;
+  }
+  if(h==='x'){
+   if(state.twice||state.hole)return;
+   state.trap=true;help[team].x--;state.spent.push(h);
+   state.extra=`<p class="q">🪤 الفخ! السؤال انتقل إلى ${esc(names[1-team])}<br>الإجابة الخاطئة أو عدم الإجابة تخصم ${v} نقطة</p>`;extra.innerHTML=state.extra;reset(qTime);refreshHelp();return;
+  }
+  if(h==='t'){state.twice=true;help[team].t--;state.spent.push(h);saveExtra(`<p>✌️ ${esc(names[team])}: لكم جوابان على هذا السؤال</p>`);refreshHelp();return}
+  if(h==='s'){
+   const current=G[k][i]?.[0],inGame=G[k].map((x,j)=>j===i?null:x[0]).filter(Boolean),songs=k==='أغاني'?G[k].map(songKey):[];
+   const rest=pool(k,l).filter(x=>x&&x[0]!==current&&!inGame.includes(x[0])&&!(songs.length&&songs.includes(songKey(x))));
+   const fresh=rest.filter(x=>!seen.has(x[0])),candidates=fresh.length?fresh:rest;
+   if(!candidates.length){b.disabled=true;return}
+   help[team].s--;G[k][i]=mix(candidates)[0];pause();mainQuestionStates.delete(key);ask(k,i);return;
+  }
+  if(h==='c'){const o=choices(state.a,k,state.q,l),label=k==='أغاني'&&choiceSong(state.q)?'<p>تلميح: ما اسم الأغنية؟ (يبقى المطلوب إكمال المقطع)</p>':'';saveExtra(label+`<div class="row">${o.map(x=>`<button disabled style="opacity:1">${esc(x)}</button>`).join('')}</div>`)}
+  else{saveExtra('<p>اتصلوا بصديق، عندكم 30 ثانية</p>');reset(30)}
+  help[team][h]--;state.spent.push(h);refreshHelp();
+ });
+ function settle(w,delta,nextTurn){
+  if(used[key])return;
+  pause();used[key]=1;mainQuestionStates.delete(key);
+  if(w>=0&&w<2)score[w]+=delta;
+  if(state.hole&&w===team&&delta===v)score[1-team]-=v;
+  turn=nextTurn;board();
+ }
+ function reveal(){
+  state.revealed=true;pause();actingLayout();
+  if(activeMedia)activeMedia.pauseForAnswer();
+  if(state.trap){
+   const r=1-team;
+   act.innerHTML=`<p class="q">${state.a}</p><p>هل أجاب ${esc(names[r])} صح؟</p><div class="row"><button data-r="1">نعم (+${v})</button><button data-r="-1">لا (−${v})</button></div>`;
+   addSceneSource(state.q,act);act.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>settle(r,v*+b.dataset.r,r));
+  }else{
+   act.innerHTML=`<p class="q">${state.a}</p><p>من أجاب صح؟</p><div class="row">${[names[0],names[1],'لا أحد'].map((n,j)=>`<button data-w="${j}">${esc(n)}</button>`).join('')}</div>`;
+   addSceneSource(state.q,act);act.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>settle(+b.dataset.w,v,1-team));
+  }
+ }
+ if(el('show'))el('show').onclick=reveal;
+ actingLayout();updateTimer();
+ if(state.revealed)reveal();
+ else if(fresh&&!actingQuestion)run();
+ addReportBox(k,v,state.q,state.a);
 }
 function end(){
  $.dataset.screen="end";
@@ -4558,7 +4658,7 @@ document.getElementById('mode-back').onclick=()=>{
  openModeMenu();
 };
 const letterGame=(()=>{
- const LETTERS=Object.keys(LETTER_DATA),COLORS=['#e8888c','#6dd4c5'];
+ const LETTERS=Object.keys(LETTER_DATA),COLORS=['#a7473f','#287b68'];
  let settings={names:['الفريق الأول','الفريق الثاني'],seconds:30,size:25,style:'open'};
  let state=null,interval=null,deadline=0;
  const el=id=>document.getElementById(id);
@@ -4636,8 +4736,9 @@ const letterGame=(()=>{
   if(state.tiles.every(t=>t.owner!==null))return renderEnd(); 
   $.dataset.screen='letters-board';
   const remaining=state.tiles.filter(t=>t.owner===null).length;
-  $.innerHTML=teamCards(state.turn)+`<section class="letter-board-panel"><div class="letter-board-head"><h2>اختاروا حرفًا: ${teamName(state.turn)}</h2><span>${remaining} حرفًا متاحًا</span></div>${boardMarkup()}<div class="letter-footer"><small>صِلوا بين الحافتين اللتين تحملان لون فريقكم.</small><button type="button" id="lg-end-early">إنهاء الجولة الآن</button></div></section>`;
+  $.innerHTML=teamCards(state.turn)+`<section class="letter-board-panel"><div class="letter-board-head"><h2>اختاروا حرفًا: ${teamName(state.turn)}</h2><span>${remaining} حرفًا متاحًا</span><button type="button" id="lg-switch-turn">⇄ تبديل الدور</button></div>${boardMarkup()}<div class="letter-footer"><small>صِلوا بين الحافتين اللتين تحملان لون فريقكم.</small><button type="button" id="lg-end-early">إنهاء الجولة الآن</button></div></section>`;
   $.querySelectorAll('[data-letter-index]').forEach(b=>b.onclick=()=>askLetter(Number(b.dataset.letterIndex)));
+  el('lg-switch-turn').onclick=()=>{state.turn=1-state.turn;renderBoard()};
   el('lg-end-early').onclick=()=>{if(confirm('هل تريد إنهاء الجولة دون فائز؟'))renderEnd()};
  }
  function askLetter(idx){
@@ -4677,11 +4778,11 @@ const letterGame=(()=>{
  function renderQuestion(){
   const p=state.pending;const result=p.stage==='result',review=p.stage==='review',ask=p.stage==='ask';
   $.dataset.screen='letters-question';
-  $.innerHTML=teamCards(ask?p.team:-1)+`<section class="letter-question"><div class="letter-question-top"><div class="letter-tag"><span class="letter-big">${p.letter}</span><div><strong>${ask?teamName(p.team):'الإجابة'}</strong><small>${ask?(p.attempt?'فرصة الانتقال':'المحاولة الأولى'):'الحرف '+p.letter}</small></div></div>${ask?`<div class="letter-clock" id="lg-clock"><strong>${p.remaining}</strong><small>ثانية</small></div>`:''}</div><h2>${esc(p.q)}</h2>${p.notice?`<p class="letter-note" role="status">${esc(p.notice)}</p>`:''}${ask?'<p class="letter-note">تبدأ الإجابة بحرف السؤال.</p>':''}${p.showOptions?`<div class="letter-options">${p.options.map((o,i)=>`<button type="button" data-letter-choice="${i}" class="${p.wrong.includes(i)?'wrong-option':!ask&&o===p.a?'correct-option':''}" ${!ask||p.wrong.includes(i)?'disabled':''}>${esc(o)}</button>`).join('')}</div>`:''}${!ask?`<div class="letter-result"><small>الإجابة الصحيحة</small><strong>${esc(p.a)}</strong>${result?`<small>${p.award>=0?teamName(p.award)+' امتلك الحرف'+(state.winner===p.award?' — اكتمل مسار الفوز!':''):'عاد الحرف متاحًا بسؤال جديد'}</small>`:''}</div>`:''}<div class="letter-actions">${ask?`${!p.showOptions?'<button id="lg-options" type="button">إظهار الخيارات</button>':''}<button id="lg-good" class="letter-good" type="button">إجابة صحيحة ✓</button><button id="lg-pass" class="letter-pass" type="button">${p.attempt?'إجابة خاطئة / لا أحد':'إجابة خاطئة / نقل الفرصة'}</button><button id="lg-reveal" type="button">إظهار الإجابة</button><button id="lg-pause" type="button">${p.paused?'استئناف الوقت':'إيقاف مؤقت'}</button>`:review?`<button type="button" data-letter-award="0" class="letter-good">امنح الحرف لـ ${teamName(0)}</button><button type="button" data-letter-award="1" class="letter-good">امنح الحرف لـ ${teamName(1)}</button><button type="button" data-letter-award="-1">لا أحد</button>`:`<button type="button" id="lg-next" class="letter-primary">${state.winner!==-1?'عرض مسار الفوز':'متابعة إلى اللوحة ←'}</button>`}</div></section>`;
+  $.innerHTML=teamCards(ask?p.team:-1)+`<section class="letter-question"><div class="letter-question-top"><div class="letter-tag"><span class="letter-big">${p.letter}</span><div><strong>${ask?teamName(p.team):'الإجابة'}</strong><small>${ask?(p.attempt?'فرصة الانتقال':'المحاولة الأولى'):'الحرف '+p.letter}</small></div></div>${ask?`<div class="letter-clock" id="lg-clock"><strong>${p.remaining}</strong><small>ثانية</small></div>`:''}</div><h2>${esc(p.q)}</h2>${p.notice?`<p class="letter-note" role="status">${esc(p.notice)}</p>`:''}${ask?'<p class="letter-note">تبدأ الإجابة بحرف السؤال.</p>':''}${p.showOptions?`<div class="letter-options">${p.options.map((o,i)=>`<button type="button" data-letter-choice="${i}" class="${p.wrong.includes(i)?'wrong-option':!ask&&o===p.a?'correct-option':''}" ${!ask||p.wrong.includes(i)?'disabled':''}>${esc(o)}</button>`).join('')}</div>`:''}${!ask?`<div class="letter-result"><small>الإجابة الصحيحة</small><strong>${esc(p.a)}</strong>${result?`<small>${p.award>=0?teamName(p.award)+' امتلك الحرف'+(state.winner===p.award?' — اكتمل مسار الفوز!':''):'عاد الحرف متاحًا بسؤال جديد'}</small>`:''}</div>`:''}<div class="letter-actions">${ask?`${!p.showOptions?'<button id="lg-options" type="button">إظهار الخيارات</button>':''}<button id="lg-good" class="letter-good" type="button">إجابة صحيحة ✓</button><button id="lg-pass" class="letter-pass" type="button">${p.attempt?'إجابة خاطئة / لا أحد':'إجابة خاطئة / نقل الفرصة'}</button><button id="lg-reveal" type="button">إظهار الإجابة</button><button id="lg-pause" type="button">${p.paused?'استئناف الوقت':'إيقاف مؤقت'}</button><button type="button" id="lg-reset-time">↻ إعادة الوقت</button>`:review?`<button type="button" data-letter-award="0" class="letter-good">امنح الحرف لـ ${teamName(0)}</button><button type="button" data-letter-award="1" class="letter-good">امنح الحرف لـ ${teamName(1)}</button><button type="button" data-letter-award="-1">لا أحد</button>`:`<button type="button" id="lg-next" class="letter-primary">${state.winner!==-1?'عرض مسار الفوز':'متابعة إلى اللوحة ←'}</button>`}</div></section>`;
   if(ask){
    if(el('lg-options'))el('lg-options').onclick=()=>{p.showOptions=true;renderQuestion()};
    $.querySelectorAll('[data-letter-choice]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.letterChoice);if(p.options[i]===p.a)finish(p.team);else failAttempt('اختيار خاطئ',i)});
-   el('lg-good').onclick=()=>finish(p.team);el('lg-pass').onclick=()=>failAttempt('لم تُحتسب إجابة صحيحة');el('lg-reveal').onclick=reveal;el('lg-pause').onclick=togglePause;updateClock();
+   el('lg-good').onclick=()=>finish(p.team);el('lg-pass').onclick=()=>failAttempt('لم تُحتسب إجابة صحيحة');el('lg-reveal').onclick=reveal;el('lg-pause').onclick=togglePause;el('lg-reset-time').onclick=()=>{beginClock(settings.seconds);el('lg-pause').textContent='إيقاف مؤقت'};updateClock();
   }else if(review){$.querySelectorAll('[data-letter-award]').forEach(b=>b.onclick=()=>finish(Number(b.dataset.letterAward)))}
   else el('lg-next').onclick=next;
  }
