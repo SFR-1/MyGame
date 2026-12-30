@@ -4982,7 +4982,7 @@ const letterGame=(()=>{
 const actingGame=(()=>{
  const levels=[200,400,600],counts={12:[4,4,4],18:[6,6,6],21:[7,7,7]},hardTimes=[90,60,45];
  const defaults=['الفريق الأول','الفريق الثاني'],el=id=>document.getElementById(id);
- let settings={names:defaults.slice(),count:12,difficulty:'normal',seconds:60},state=null,interval=null,deadline=0;
+ let settings={names:defaults.slice(),count:12,difficulty:'normal',seconds:60,picks:[[],[]]},state=null,interval=null,deadline=0;
  const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const bank=()=>levels.map((_,i)=>pool('التمثيل',i).filter(row=>Array.isArray(row)&&typeof row[0]==='string'&&row[0].includes('qr-act')&&row[1]));
  const total=()=>bank().reduce((n,rows)=>n+rows.length,0);
@@ -4994,25 +4994,26 @@ const actingGame=(()=>{
   if(p?.running){p.remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));p.running=false}
   clearInterval(interval);interval=null;deadline=0;
  }
+ const freshQuestion=(q,a,l)=>({q,a,remaining:duration(l),duration:duration(l),started:false,running:false,revealed:false,hole:false,trap:false,twice:false,spent:[],extra:''});
  function draw(){
   const picked=new Set();
   return bank().flatMap((rows,l)=>{
    const fresh=shuffle(rows).sort((a,b)=>Number(seen.has(a[0]))-Number(seen.has(b[0])));
-   return fresh.filter(r=>{if(picked.has(r[1]))return false;picked.add(r[1]);return true}).slice(0,counts[settings.count][l]).map(([q,a],i)=>({id:l+'-'+i,l,q,a,done:false,owner:null,remaining:duration(l),started:false,running:false,revealed:false}));
+   return fresh.filter(r=>{if(picked.has(r[1]))return false;picked.add(r[1]);return true}).slice(0,counts[settings.count][l]).map(([q,a],i)=>({id:l+'-'+i,l,done:false,owner:null,...freshQuestion(q,a,l)}));
   });
  }
  function setup(){
   stop();state=null;$.dataset.screen='acting-setup';
   $.innerHTML=`<div class="letter-header"><div class="brand-lockup"><div class="brand-mark" aria-hidden="true">🎭</div><div><h1>تحدّي التمثيل</h1><p>${total()} سؤالًا من بنك التمثيل المشترك</p></div></div></div>
   <div class="letter-setup-layout"><section class="letter-panel"><h2>إعدادات الجولة</h2>
-  ${[0,1].map(i=>`<label for="ag-name${i}">اسم الفريق ${i?'الثاني':'الأول'}</label><input id="ag-name${i}" maxlength="24" value="${teamName(i)}">`).join('')}
+  ${[0,1].map(i=>`<div class="setting-team" style="--c:${C[i]}"><label for="ag-name${i}">اسم الفريق ${i?'الثاني':'الأول'}</label><input id="ag-name${i}" maxlength="24" value="${teamName(i)}"><div class="helps" data-ag-team="${i}" style="--c:${C[i]}"><p class="help-label"><span>اختاروا 3 مساعدات</span><span><b>${settings.picks[i].length}</b>/3</span></p><div class="row">${Object.entries(HELPS).map(([h,n])=>`<button type="button" data-ag-pick="${h}" aria-pressed="${settings.picks[i].includes(h)}">${n}</button>`).join('')}</div></div></div>`).join('')}
   <label for="ag-count">عدد الأسئلة</label><select id="ag-count">${[12,18,21].map(n=>`<option value="${n}" ${n===settings.count?'selected':''}>${n} سؤالًا</option>`).join('')}</select>
   <div class="acting-counts" id="ag-distribution"></div>
   <label for="ag-difficulty">مستوى الصعوبة</label><select id="ag-difficulty"><option value="normal">عادي</option><option value="hard">صعب</option></select>
   <div id="ag-normal-time"><label for="ag-time">وقت كل سؤال</label><select id="ag-time"><option value="60">دقيقة</option><option value="120">دقيقتان</option><option value="180">3 دقائق</option></select></div>
   <div id="ag-hard-time" hidden><div class="acting-counts">${levels.map((v,l)=>`<span><strong>${v}</strong> نقطة<br>${hardTimes[l]} ثانية</span>`).join('')}</div></div>
   <button id="ag-start" class="letter-primary" type="button">ابدأ تحدّي التمثيل</button><p id="ag-error" role="status"></p></section>
-  <section class="letter-panel"><h2>طريقة اللعب</h2><ol class="letter-rules"><li>يتناوب الفريقان على اختيار سؤال بقيمة 200 أو 400 أو 600 نقطة.</li><li>يمسح الممثل رمز QR بجواله ويشرح لفريقه بالإشارة دون كلام.</li><li>ابدأ العد بعد مشاهدة الممثل للمطلوب. يظهر الوقت كبيرًا في منتصف الشاشة.</li><li>أظهر الإجابة وحدد الفريق المستحق للنقاط، أو اختر «لا أحد».</li><li>يمكن إيقاف الوقت وإعادته والعودة للوحة مع حفظ السؤال. يفوز الفريق صاحب أعلى نقاط.</li></ol></section></div>`;
+  <section class="letter-panel"><h2>طريقة اللعب</h2><ol class="letter-rules"><li>يتناوب الفريقان على اختيار سؤال بقيمة 200 أو 400 أو 600 نقطة.</li><li>يمسح الممثل رمز QR بجواله ويشرح لفريقه بالإشارة دون كلام.</li><li>ابدأ العد بعد مشاهدة الممثل للمطلوب. يظهر الوقت كبيرًا في منتصف الشاشة.</li><li>أظهر الإجابة وحدد الفريق المستحق للنقاط، أو اختر «لا أحد».</li><li>يختار كل فريق 3 مساعدات، ولكل مساعدة استخدامان في الجولة. الحفرة تخصم نقاط السؤال من الخصم عند الإجابة الصحيحة، والفخ ينقل السؤال للخصم مع خصم النقاط عند الخطأ.</li><li>يمكن إيقاف الوقت وإعادته والعودة للوحة مع حفظ السؤال والمساعدات. يفوز الفريق صاحب أعلى نقاط.</li></ol></section></div>`;
   el('ag-difficulty').value=settings.difficulty;el('ag-time').value=String(settings.seconds);
   function update(){
    const n=+el('ag-count').value,hard=el('ag-difficulty').value==='hard';
@@ -5020,18 +5021,26 @@ const actingGame=(()=>{
    el('ag-normal-time').hidden=hard;el('ag-hard-time').hidden=!hard;
   }
   el('ag-count').onchange=update;el('ag-difficulty').onchange=update;update();
+  const selected=settings.picks.map(p=>p.slice());
+  $.querySelectorAll('[data-ag-pick]').forEach(b=>b.onclick=()=>{
+   const group=b.closest('[data-ag-team]'),p=selected[+group.dataset.agTeam],h=b.dataset.agPick,i=p.indexOf(h);
+   if(i>=0)p.splice(i,1);else if(p.length<3)p.push(h);else return;
+   b.setAttribute('aria-pressed',i<0);group.querySelector('b').textContent=p.length;el('ag-error').textContent='';
+  });
   el('ag-start').onclick=()=>{
-   settings={names:[0,1].map(i=>el('ag-name'+i).value.trim()||defaults[i]),count:+el('ag-count').value,difficulty:el('ag-difficulty').value,seconds:+el('ag-time').value};
+   if(selected.some(p=>p.length!==3)){el('ag-error').textContent='كل فريق يختار 3 مساعدات.';return}
+   settings={names:[0,1].map(i=>el('ag-name'+i).value.trim()||defaults[i]),count:+el('ag-count').value,difficulty:el('ag-difficulty').value,seconds:+el('ag-time').value,picks:selected.map(p=>p.slice())};
    newRound();
   };
  }
  function newRound(){
   stop();const questions=draw();
   if(questions.length!==settings.count){if(el('ag-error'))el('ag-error').textContent='لا توجد أسئلة كافية في بنك التمثيل.';return}
-  state={questions,score:[0,0],turn:0,pending:null,ended:false};board();
+  state={questions,score:[0,0],help:settings.picks.map(p=>Object.fromEntries(p.map(h=>[h,2]))),turn:0,pending:null,ended:false};board();
  }
  function header(){
-  return `<div class="score-header"><div class="score-brand"><span class="brand-mark" aria-hidden="true">🎭</span>تحدّي التمثيل</div><span class="session-state">${settings.difficulty==='hard'?'صعب':'عادي'}</span></div><div class="teams">${[0,1].map(i=>`<div class="team ${i===state.turn&&!state.ended?'on':''}" style="--c:${C[i]}"><div class="team-info"><div class="team-label"><span class="team-dot"></span>${teamName(i)}</div><small class="score-caption">${i===state.turn&&!state.ended?'دور الفريق الآن':'النقاط الحالية'}</small></div><div class="num">${state.score[i]}</div></div>`).join('')}</div>`;
+  const current=state.pending?.trap?1-state.pending.owner:state.turn;
+  return `<div class="score-header"><div class="score-brand"><span class="brand-mark" aria-hidden="true">🎭</span>تحدّي التمثيل</div><span class="session-state">${settings.difficulty==='hard'?'صعب':'عادي'}</span></div><div class="teams">${[0,1].map(i=>`<div class="team ${i===current&&!state.ended?'on':''}" style="--c:${C[i]}"><div class="team-info"><div class="team-label"><span class="team-dot"></span>${teamName(i)}</div><small class="score-caption">${i===current&&!state.ended?'دور الفريق الآن':'النقاط الحالية'}</small></div><div class="num">${state.score[i]}</div></div>`).join('')}</div>`;
  }
  function editScores(){
   const vals=[];for(let i=0;i<2;i++){const v=prompt('أدخل نقاط '+settings.names[i],String(state.score[i]));if(v===null)return;if(!/^[+-]?\d+$/.test(v.trim())||!Number.isSafeInteger(Number(v))){alert('أدخل رقمًا صحيحًا.');return}vals.push(Number(v))}
@@ -5066,10 +5075,41 @@ const actingGame=(()=>{
   clearInterval(interval);p.running=true;deadline=Date.now()+p.remaining*1000;updateClock();
   interval=setInterval(()=>{if(state?.pending!==p||!p.running){clearInterval(interval);return}p.remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(!p.remaining)stop();updateClock()},180);
  }
+ function helpDisabled(p,h){
+  return !state.help[p.owner][h]||p.revealed||p.trap||p.spent.includes(h)||(p.hole&&(h==='x'||h==='s'))||(p.twice&&(h==='x'||h==='s'));
+ }
+ function useHelp(h){
+  const p=state?.pending;if(!p||helpDisabled(p,h))return;
+  const v=levels[p.l],team=p.owner,stock=state.help[team];
+  const add=html=>p.extra+=html;
+  const reset=seconds=>{stop();p.duration=seconds;p.remaining=seconds};
+  if(h==='s'){
+   const inGame=new Set(state.questions.map(row=>row.a));
+   const rest=bank()[p.l].filter(([q,a])=>!inGame.has(a)&&q!==p.q);
+   const fresh=rest.filter(([q])=>!seen.has(q)),candidate=shuffle(fresh.length?fresh:rest)[0];
+   if(!candidate)return;
+   stock.s--;stop();Object.assign(p,freshQuestion(candidate[0],candidate[1],p.l));seen.add(p.q);render();return;
+  }
+  stock[h]--;p.spent.push(h);
+  if(h==='h'){
+   p.hole=true;add(`<p>🕳️ الحفرة: إذا أجاب ${teamName(team)} صح يكسب ${v} نقطة ويُخصم ${v} من الفريق الآخر.</p>`);
+  }else if(h==='x'){
+   p.trap=true;reset(duration(p.l));p.started=false;
+   p.extra=`<p class="q">🪤 الفخ! السؤال انتقل إلى ${teamName(1-team)}<br>الإجابة الخاطئة أو عدم الإجابة تخصم ${v} نقطة.</p><p>يمسح ممثل الفريق الآخر الرمز ثم يبدأ الوقت.</p>`;
+  }else if(h==='t'){
+   p.twice=true;add(`<p>✌️ ${teamName(team)}: لكم جوابان على هذا السؤال.</p>`);
+  }else if(h==='c'){
+   const o=choices(p.a,'التمثيل',p.q,p.l);
+   add(`<div class="row">${o.map(x=>`<button type="button" disabled style="opacity:1">${esc(x)}</button>`).join('')}</div>`);
+  }else if(h==='f'){
+   add('<p>اتصلوا بصديق، عندكم 30 ثانية.</p>');reset(30);
+  }
+  render();if(h==='f'&&p.started)run();
+ }
  function render(){
   const p=state.pending,v=levels[p.l];
   $.dataset.screen='acting-question';
-  $.innerHTML=header()+`<section class="box question-panel ${p.started&&!p.revealed?'acting-running':''}" id="ag-panel"><div class="session-toolbar"><button type="button" id="ag-back">← العودة إلى لوحة الأسئلة</button><span class="session-state">${p.owner===null?'':teamName(p.owner)}</span></div><div class="question-top"><div class="question-meta">${categoryIcon('التمثيل')}<span>التمثيل</span><span class="question-points">${v} نقطة</span></div><div class="num acting-clock" id="ag-clock" aria-label="الوقت المتبقي">${p.remaining}</div></div><div class="main-timer-controls"><button id="ag-pause" type="button">استئناف الوقت</button><button id="ag-reset" type="button">↻ إعادة الوقت</button><span id="ag-status" class="session-state" role="status"></span></div>${!p.started&&!p.revealed?`<div class="q" id="ag-content">${p.q}</div>`:''}<div class="acting-review" id="ag-review">${p.revealed?`<div class="letter-result"><small>الإجابة</small><strong>${esc(p.a)}</strong></div><p>من أجاب صح؟</p><div class="row">${[0,1].map(i=>`<button type="button" style="color:${C[i]};border-color:${C[i]}" data-ag-award="${i}">${teamName(i)} (+${v})</button>`).join('')}<button type="button" data-ag-award="-1">لا أحد</button></div>`:'<div class="row"><button id="ag-reveal" class="letter-primary" type="button">أظهر الإجابة</button></div>'}</div></section>`;
+  $.innerHTML=header()+`<section class="box question-panel ${p.started&&!p.revealed?'acting-running':''}" id="ag-panel"><div class="session-toolbar"><button type="button" id="ag-back">← العودة إلى لوحة الأسئلة</button><span class="session-state">${p.owner===null?'':teamName(p.trap?1-p.owner:p.owner)}</span></div><div class="question-top"><div class="question-meta">${categoryIcon('التمثيل')}<span>التمثيل</span><span class="question-points">${v} نقطة</span></div><div class="num acting-clock" id="ag-clock" aria-label="الوقت المتبقي">${p.remaining}</div></div><div class="main-timer-controls"><button id="ag-pause" type="button">استئناف الوقت</button><button id="ag-reset" type="button">↻ إعادة الوقت</button><span id="ag-status" class="session-state" role="status"></span></div>${!p.started&&!p.revealed?`<div class="q" id="ag-content">${p.q}</div>`:''}<div id="extra">${p.extra}</div><div class="acting-review" id="act">${p.revealed?`<div class="letter-result"><small>الإجابة</small><strong>${esc(p.a)}</strong></div>${p.trap?`<p>هل أجاب ${teamName(1-p.owner)} صح؟</p><div class="row"><button type="button" data-ag-trap="1">نعم (+${v})</button><button type="button" data-ag-trap="-1">لا (−${v})</button></div>`:`<p>من أجاب صح؟</p><div class="row">${[0,1].map(i=>`<button type="button" style="color:${C[i]};border-color:${C[i]}" data-ag-award="${i}">${teamName(i)} (+${v})</button>`).join('')}<button type="button" data-ag-award="-1">لا أحد</button></div>`}`:`<div class="row"><button id="ag-reveal" class="letter-primary" type="button">أظهر الإجابة</button></div><p>المساعدات المتبقية لفريقكم</p><div class="row">${Object.entries(state.help[p.owner]).map(([h,n])=>`<button type="button" data-h="${h}" ${helpDisabled(p,h)?'disabled':''}>${HELPS[h]} (<b>${n}</b>)</button>`).join('')}</div>`}</div></section>`;
   if(!p.started&&!p.revealed){
    const box=$.querySelector('.qr-act'),startBtn=$.querySelector('#acting');
    if(box){const qr=qrcode(0,'M');qr.addData('https://www.google.com/search?udm=2&q='+box.dataset.a);qr.make();box.innerHTML=qr.createSvgTag({cellSize:6,margin:24,scalable:true})}
@@ -5077,14 +5117,19 @@ const actingGame=(()=>{
   }
   el('ag-back').onclick=board;
   el('ag-pause').onclick=()=>{if(p.running){stop();updateClock()}else run()};
-  el('ag-reset').onclick=()=>{stop();p.remaining=duration(p.l);run()};
+  el('ag-reset').onclick=()=>{stop();p.remaining=p.duration;run()};
   if(el('ag-reveal'))el('ag-reveal').onclick=()=>{stop();p.revealed=true;render()};
+  $.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>useHelp(b.dataset.h));
   $.querySelectorAll('[data-ag-award]').forEach(b=>b.onclick=()=>settle(+b.dataset.agAward));
+  $.querySelectorAll('[data-ag-trap]').forEach(b=>b.onclick=()=>settle(1-p.owner,+b.dataset.agTrap));
   updateClock();
  }
- function settle(w){
+ function settle(w,mult=1){
   const p=state?.pending;if(!p||p.done||!p.revealed)return;
-  stop();p.done=true;if(w===0||w===1)state.score[w]+=levels[p.l];state.turn=1-p.owner;board();
+  stop();p.done=true;const v=levels[p.l];
+  if(p.trap){const target=1-p.owner;state.score[target]+=v*mult;state.turn=target}
+  else{if(w===0||w===1)state.score[w]+=v;if(p.hole&&w===p.owner)state.score[1-p.owner]-=v;state.turn=1-p.owner}
+  board();
  }
  function end(){
   stop();state.pending=null;state.ended=true;$.dataset.screen='acting-end';
