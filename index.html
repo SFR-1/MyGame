@@ -6,6 +6,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>تحدّي المجلس </title>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  let theme='light';
+  try{if(localStorage.getItem('majlis-theme')==='dark')theme='dark'}catch(e){}
+  document.documentElement.dataset.theme=theme;
+})();
+</script>
 <style>
 :root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#1c1b22;--red:#b3202a;--teal:#0f6e66;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17161d;--card:#24222c;--ink:#f1eff5;--red:#e4555e;--teal:#43b5a9}}
@@ -433,10 +440,109 @@ input:not([type=checkbox]),.letter-panel input,.letter-panel select,.report text
 #main-question-content[hidden]{display:none!important}
 @media(max-width:760px){.score-tools{gap:5px}.score-tools button{font-size:.75rem;padding:7px 8px}.main-timer-controls{gap:6px}.main-timer-controls button,.session-toolbar button{font-size:.82rem;padding:8px}.question-panel.acting-running #t{font-size:clamp(5rem,23vw,9rem)!important;min-height:170px}}
 
+/* Theme switch remains outside the game screens, preserving session state. */
+.theme-toolbar{max-width:1380px;margin:0 auto;padding:14px 34px 0;display:flex;justify-content:flex-end}
+#theme-toggle{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:.85rem;box-shadow:0 3px 12px #00000010}
+#theme-toggle svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme-toggle .theme-sun{display:none}
+:root[data-theme=dark] #theme-toggle .theme-sun{display:block}
+:root[data-theme=dark] #theme-toggle .theme-moon{display:none}
+@media(max-width:760px){.theme-toolbar{padding:12px 14px 0}}
+:root[data-theme=dark]{
+ color-scheme:dark;--bg:#211811;--card:#30231a;--panel:#30231a;--surface:#3b2d22;--ink:#f6e7d5;--muted:#c6ad94;--line:#604936;--red:#f19589;--teal:#78d3b7;--gold:#e4b881;--gold-ink:#302012;--shadow:0 12px 32px #0005;
+}
+:root[data-theme=dark] body{background:radial-gradient(ellipse at 95% 0%,#60402555 0,transparent 45%),radial-gradient(ellipse at 4% 93%,#4b342355 0,transparent 48%),var(--bg)}
+:root[data-theme=dark]{scrollbar-color:#987454 var(--bg)}
+:root[data-theme=dark] .sadu{background:repeating-linear-gradient(135deg,#c28b55 0 14px,#755334 14px 20px,#493322 20px 33px,#a77950 33px 39px)}
+:root[data-theme=dark] button:not(:disabled):hover{background:#4b3828;border-color:#aa8058}
+:root[data-theme=dark] input:not([type=checkbox]),:root[data-theme=dark] .letter-panel input,:root[data-theme=dark] .letter-panel select,:root[data-theme=dark] .report textarea{background:#251b14;color:var(--ink);border-color:#75583d}
+:root[data-theme=dark] .brand-mark{background:linear-gradient(145deg,#62462e,#3d2b1d);color:var(--gold);border-color:#916a43;box-shadow:0 5px 14px #0004}
+:root[data-theme=dark] :is(.bank-count,.setting-team,.helps button,.category-counts label){background:#392b20;border-color:#644b36;color:var(--ink)}
+:root[data-theme=dark] .category-counts label:hover{background:#4b3727;border-color:#a47b52}
+:root[data-theme=dark] .category-counts label:has(:checked){background:#503a26;border-color:#d3a16a;box-shadow:inset 0 0 0 1px #d3a16a44}
+:root[data-theme=dark] .category-icon{background:linear-gradient(145deg,#533b26,#3b2b1e);border-color:#765338}
+:root[data-theme=dark] .check-indicator{border-color:#9a7959}
+:root[data-theme=dark] :is(.helps [aria-pressed=true],.timepick [aria-pressed=true]){background:color-mix(in srgb,var(--c,var(--teal)) 18%,#34261b);border-color:var(--c,var(--teal));color:var(--ink)}
+:root[data-theme=dark] :is(#go,#show,#again,.letter-primary){background:#d5a36b!important;color:#2c1b10!important;border-color:#d5a36b!important}
+:root[data-theme=dark] :is(#go,#show,#again,.letter-primary):not(:disabled):hover{background:#e8bc83!important;border-color:#e8bc83!important}
+:root[data-theme=dark] .team{background:linear-gradient(110deg,#392a1f,#2c2118);border-color:#604a36}
+:root[data-theme=dark] .team.on{border-color:var(--c)}
+:root[data-theme=dark] .cat{background:var(--panel);box-shadow:0 5px 18px #0003}
+:root[data-theme=dark] .side button{background:color-mix(in srgb,var(--c) 9%,#30231a);border-color:color-mix(in srgb,var(--c) 44%,#604936);color:var(--c)}
+:root[data-theme=dark] .side button:not(:disabled):hover{background:var(--c);color:#281c13}
+:root[data-theme=dark] .side button.is-used{background:#34291f;border-color:#584838;color:#9d8875}
+:root[data-theme=dark] .question-points{background:#4a3320;border-color:#88623d;color:#f1c18a}
+:root[data-theme=dark] #t{background:#3b2b1d;border-color:#86613c;color:#f0bf85}
+:root[data-theme=dark] #t.is-expired{color:var(--red);border-color:#a56d60}
+:root[data-theme=dark] :is(.q-picture,.q-picture.scene-frame){background:#241a13;border-color:#604936}
+:root[data-theme=dark] .q-picture.external{background:#eee5d9;color:#38281c}
+:root[data-theme=dark] .external-fallback{color:#d9a972}
+:root[data-theme=dark] .q-picture.external .external-fallback{color:#82501f}
+:root[data-theme=dark] :is(.added-topic,#extra:not(:empty),#extra .row button,#act [data-h],.media-card,.report){background:#392b20;border-color:#674e39;color:var(--ink)}
+:root[data-theme=dark] :is(#act>p.q,.letter-result){background:#243c2f;color:#c6f3da;border-color:#4d8065}
+:root[data-theme=dark] :is(#act [data-w="1"],#act [data-r="1"]){background:#253b30;color:#99e4c5;border-color:#599b83}
+:root[data-theme=dark] :is(#act [data-w="0"],#act [data-r="-1"]){background:#4a2c29;color:#ffb6ab;border-color:#9c6258}
+:root[data-theme=dark] #act [data-w="2"]{background:#402e21;color:var(--ink);border-color:#75563d}
+:root[data-theme=dark] .media-card .media-start-button{background:#347b62;color:white}
+:root[data-theme=dark] .media-card .media-replay-button{background:#533d29;color:#f6dfc5}
+:root[data-theme=dark] .media-card button{border-color:#98714c}
+:root[data-theme=dark] .media-card .media-status{color:var(--muted)}
+:root[data-theme=dark] .mode-card,:root[data-theme=dark] .mode-card.letter-mode{background:linear-gradient(145deg,#3c2c20,#2d2118);border-color:#75563d;box-shadow:var(--shadow)}
+:root[data-theme=dark] .mode-card:hover{border-color:var(--gold)}
+:root[data-theme=dark] .mode-card .mode-symbol{background:#573c26;color:#f1bc85;border-color:#93704b}
+:root[data-theme=dark] .mode-card .mode-bottom{border-top-color:#634932}
+:root[data-theme=dark] :is(#mode-bar button,#edit-scores,#switch-turn,.session-toolbar button,.main-timer-controls button){background:#3d2d21;color:#f2d3af;border-color:#76583d}
+:root[data-theme=dark] :is(.letter-panel,.letter-question,.letter-board-panel){background:var(--panel);border-color:var(--line)}
+:root[data-theme=dark] .letter-team{background:#392b20;border-color:#644d39}
+:root[data-theme=dark] .letter-team.current{border-color:var(--lc)}
+:root[data-theme=dark] .letter-board-panel{background:linear-gradient(135deg,#38291e,#2d2118)}
+:root[data-theme=dark] .letter-tile{background:linear-gradient(145deg,#4d3827,#3a2b1f);color:#f2cba2;border-color:#8e6847;box-shadow:0 3px 7px #0003}
+:root[data-theme=dark] .letter-tile:not(:disabled):hover,:root[data-theme=dark] .letter-tile:not(:disabled):focus-visible{background:#66452c;color:#fff1db;border-color:var(--gold)}
+:root[data-theme=dark] .letter-tile.owned-0{background:#883f37;color:#fff2ed;border-color:#e8877a}
+:root[data-theme=dark] .letter-tile.owned-1{background:#215c4b;color:#effff8;border-color:#72cbb1}
+:root[data-theme=dark] .letter-tile.closed{background:#33291f;color:#a18a73;border-color:#66513c}
+:root[data-theme=dark] .letter-connect-row{border-inline-color:var(--red)}
+:root[data-theme=dark] :is(.letter-connect-row.edge-top,.letter-connect-row.edge-bottom){border-block-color:var(--teal)}
+:root[data-theme=dark] .vertical-label{color:var(--teal)}
+:root[data-theme=dark] .horizontal-label{color:var(--red)}
+:root[data-theme=dark] .letter-tag .letter-big{background:#513923;color:#f3c695;border-color:#96724d}
+:root[data-theme=dark] .letter-clock{background:#39291d;border-color:#8b6642}
+:root[data-theme=dark] .letter-clock strong{color:#f0bf85}
+:root[data-theme=dark] .letter-clock.expiring strong{color:var(--red)}
+:root[data-theme=dark] .letter-options button{background:#423023;border-color:#805f42;color:var(--ink)}
+:root[data-theme=dark] :is(.letter-options button.wrong-option,.letter-pass){background:#4a2c29!important;color:#ffb6ab!important;border-color:#9c6258!important}
+:root[data-theme=dark] :is(.letter-options button.correct-option,.letter-good){background:#243c2f!important;color:#b9f4d6!important;border-color:#598b73!important}
+:root[data-theme=dark] .letter-result strong{color:#c6f3da}
+:root[data-theme=dark] .side button.is-pending:not(.is-used){border-color:#d3a16a;background:#52381f;color:#ffcf96}
+:root[data-theme=dark] .side button.is-pending:not(.is-used)::after{color:#ffcf96}
+:root[data-theme=dark] .question-panel.acting-running #t{background:transparent;border:0;color:#f0bf85}
+:root[data-theme=dark] .question-panel.acting-running #t.is-expired{color:var(--red)}
+/* QR and logo images stay on their light, scannable background. */
+:root[data-theme=dark] .qr-act{background:#fff}
+
 </style>
 </head>
 <body>
 <div class="sadu"></div>
+<div class="theme-toolbar"><button type="button" id="theme-toggle" aria-pressed="false" aria-label="التبديل إلى الوضع الداكن"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="theme-toggle-label">الوضع الداكن</span></button></div>
+<script>
+(function(){
+  const root=document.documentElement, button=document.getElementById('theme-toggle'), label=document.getElementById('theme-toggle-label');
+  function sync(){
+    const dark=root.dataset.theme==='dark';
+    button.setAttribute('aria-pressed',String(dark));
+    label.textContent=dark?'الوضع الفاتح':'الوضع الداكن';
+    button.title=dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن';
+    button.setAttribute('aria-label',button.title);
+  }
+  sync();
+  button.addEventListener('click',()=>{
+    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('majlis-theme',root.dataset.theme)}catch(e){}
+    sync();
+  });
+})();
+</script>
 
 <div id="mode-bar" hidden><button id="mode-back" type="button">⌂ العودة إلى اختيار الألعاب</button><span id="mode-label"></span></div>
 <main id="app"></main>
