@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>تحدّي المجلس </title>
+<!-- MAJLIS-LONELYSFR-ORIGINAL
+  Project: تحدّي المجلس / Majlis Challenge
+  Original creator: LonelySFR | https://ko-fi.com/lonelysfr
+  Please retain attribution to the original creator when reusing or adapting the project.
+  Third-party libraries and media remain subject to their respective rights and licenses.
+-->
+<meta name="author" content="LonelySFR">
+<meta name="creator" content="LonelySFR">
+<meta name="original-project" content="MAJLIS-LONELYSFR-ORIGINAL">
+<meta name="creator-url" content="https://ko-fi.com/lonelysfr">
+<title>تحدّي المجلس | LonelySFR</title>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
 <script>
 (function(){
@@ -578,6 +588,13 @@ input:not([type=checkbox]),.letter-panel input,.letter-panel select,.report text
 .kofi-cup{font-size:1.2rem;line-height:1;flex-shrink:0}
 .kofi-arrow{font-size:1rem;color:var(--gold);direction:ltr}
 @media(prefers-reduced-motion:reduce){.kofi-support{transition:none}.kofi-support:hover{transform:none}}
+
+/* Original creator signature — MAJLIS-LONELYSFR-ORIGINAL */
+.creator-byline{color:var(--gold);font-size:.86rem;font-weight:800;line-height:1.6;margin:-4px 0 10px;letter-spacing:.01em}
+.creator-byline bdi,.creator-signature{font-family:system-ui,sans-serif;font-weight:750}
+#sfr.creator-credit{display:flex!important;position:relative!important;inset:auto!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 9px;margin:18px auto 24px!important;padding:9px 14px;font-size:.77rem!important;max-width:min(90%,390px);width:max-content;opacity:1!important;color:var(--muted);border:1px solid var(--line);border-radius:12px;background:var(--card);user-select:none;touch-action:manipulation}
+.creator-signature{color:var(--gold);letter-spacing:.015em}
+.creator-project{border-inline-start:1px solid var(--line);padding-inline-start:9px}
 </style>
 </head>
 <body>
@@ -604,7 +621,36 @@ input:not([type=checkbox]),.letter-panel input,.letter-panel select,.report text
 
 <div id="mode-bar" hidden><button id="mode-back" type="button">⌂ العودة إلى اختيار الألعاب</button><span id="mode-label"></span></div>
 <main id="app"></main>
-<div style="position:fixed;left:24px;bottom:18px;padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px));font-size:.8rem;opacity:.7;pointer-events:auto;user-select:none;touch-action:manipulation" id="sfr">صنعت من قبل <bdi>SFR</bdi></div>
+<div id="sfr" class="creator-credit" data-original-project="MAJLIS-LONELYSFR-ORIGINAL" aria-label="المطوّر الأصلي LonelySFR"><span>المطوّر الأصلي</span><bdi class="creator-signature">LonelySFR</bdi><span class="creator-project">تحدّي المجلس</span></div>
+<script>
+/* Original project attribution: MAJLIS-LONELYSFR-ORIGINAL.
+   Keep this attribution when distributing modified copies.
+   Local startup fallback only: no tracking, external requests or game restrictions. */
+(function(){
+  const creator="LonelySFR";
+  const project="MAJLIS-LONELYSFR-ORIGINAL";
+  document.documentElement.dataset.originalCreator=creator;
+  document.documentElement.dataset.originalProject=project;
+  let credit=document.getElementById("sfr");
+  if(!credit){
+    credit=document.createElement("div");
+    credit.id="sfr";
+    const app=document.getElementById("app");
+    if(app)app.insertAdjacentElement("afterend",credit);
+    else document.body.appendChild(credit);
+  }
+  credit.classList.add("creator-credit");
+  credit.dataset.originalProject=project;
+  credit.setAttribute("aria-label","المطوّر الأصلي "+creator);
+  if(!credit.querySelector(".creator-signature")||credit.querySelector(".creator-signature").textContent!==creator){
+    credit.textContent="";
+    const label=document.createElement("span");label.textContent="المطوّر الأصلي";
+    const name=document.createElement("bdi");name.className="creator-signature";name.textContent=creator;
+    const game=document.createElement("span");game.className="creator-project";game.textContent="تحدّي المجلس";
+    credit.append(label,name,game);
+  }
+})();
+</script>
 <script>
 //---------------------------------------------------------------------
 //
@@ -4972,7 +5018,7 @@ const openModeMenu=()=>{
  clearInterval(timer);stopActiveMedia();letterGame.stop();actingGame.stop();
  currentMode='menu';document.body.classList.remove('mode-active');MODE_BAR.hidden=true;
  $.dataset.screen='mode-menu';
- $.innerHTML=`<div class="mode-hero"><div class="brand-mark" aria-hidden="true">م</div><h1>تحدّي المجلس</h1><p>اختاروا اللعبة التي ترغبون في بدء جولتها.</p><a class="kofi-support" href="https://ko-fi.com/lonelysfr" target="_blank" rel="noopener noreferrer" aria-label="ادعم مطور اللعبة على Ko-fi (يفتح في تبويب جديد)"><span class="kofi-cup" aria-hidden="true">☕</span><span>ادعم اللعبة على <bdi lang="en">Ko-fi</bdi></span><span class="kofi-arrow" aria-hidden="true">↗</span></a></div><div class="mode-grid"><button type="button" class="mode-card" id="choose-main"><span class="mode-symbol" aria-hidden="true">✦</span><h2>التحدّي الأساسي</h2><p>فئات متنوعة، ثلاثة مستويات من النقاط ومساعدات لكل فريق.</p><span class="mode-bottom"><span>${BANK_TOTAL.toLocaleString('en-US')} سؤال • ${CATEGORY_ORDER.length} فئة</span><strong>ابدأ اللعبة ←</strong></span></button><button type="button" class="mode-card letter-mode" id="choose-letters"><span class="mode-symbol" aria-hidden="true">أ ب</span><h2>تحدّي الحروف</h2><p>اختاروا حرفًا، أجيبوا عن سؤال يبدأ جوابه به، وامتلكوا الحروف حتى تصلوا بين طرفي لون فريقكم.</p><span class="mode-bottom"><span>${LETTER_TOTAL} سؤال • ${Object.keys(LETTER_DATA).length} حرفًا</span><strong>ابدأ اللعبة ←</strong></span></button><button type="button" class="mode-card acting-mode" id="choose-acting"><span class="mode-symbol" aria-hidden="true">🎭</span><h2>تحدّي التمثيل</h2><p>مثّلوا بالإشارة، واختاروا عدد الأسئلة والوقت المناسب لمستوى التحدّي.</p><span class="mode-bottom"><span>${actingGame.total()} سؤال • 3 مستويات نقاط</span><strong>ابدأ اللعبة ←</strong></span></button></div><section class="menu-help-guide" aria-labelledby="menu-help-heading"><div class="menu-help-heading"><h2 id="menu-help-heading">شرح المساعدات</h2><p>في التحدّي الأساسي وتحدّي التمثيل: اختاروا ثلاث مساعدات لكل فريق. لكل مساعدة استخدامان في التحدّي الأساسي، وفي التمثيل يمكن تحديد عدد الاستخدامات من 1 إلى 30.</p></div><div class="menu-help-grid"><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">≡</span><div><h3>خيارات</h3><p>تظهر أربعة خيارات للإجابة. في الأغاني قد تظهر أسماء الأغاني كتلميح، وتبقى التكملة شفهية.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">☎</span><div><h3>اتصال بصديق</h3><p>استعينوا بصديق للإجابة، ويُعاد ضبط المؤقّت على 30 ثانية.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">↻</span><div><h3>تغيير السؤال</h3><p>يستبدل السؤال بسؤال آخر من الفئة ومستوى النقاط نفسيهما.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">✌</span><div><h3>جاوب جوابين</h3><p>يسمح للفريق بتقديم إجابتين عن السؤال نفسه.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">🪤</span><div><h3>الفخ</h3><p>ينتقل السؤال إلى الفريق الخصم؛ إذا أجاب صحيحًا يكسب قيمته، وإذا أخطأ أو لم يجب تُخصم منه قيمة السؤال.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">🕳</span><div><h3>الحفرة</h3><p>إذا أجاب فريقك صحيحًا يكسب قيمة السؤال، ويُخصم المقدار نفسه من رصيد الخصم.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">🤫</span><div><h3>اسكت</h3><p>يُفعّلها الفريق في دور الخصم. تمنع عضوًا واحدًا من فريق الخصم من الإجابة حتى نهاية السؤال، من دون إدخال اسمه.</p></div></article></div></section>`;
+ $.innerHTML=`<div class="mode-hero"><div class="brand-mark" aria-hidden="true">م</div><h1>تحدّي المجلس</h1><div class="creator-byline" data-original-project="MAJLIS-LONELYSFR-ORIGINAL">من تطوير <bdi>LonelySFR</bdi></div><p>اختاروا اللعبة التي ترغبون في بدء جولتها.</p><a class="kofi-support" href="https://ko-fi.com/lonelysfr" target="_blank" rel="noopener noreferrer" aria-label="ادعم مطور اللعبة على Ko-fi (يفتح في تبويب جديد)"><span class="kofi-cup" aria-hidden="true">☕</span><span>ادعم اللعبة على <bdi lang="en">Ko-fi</bdi></span><span class="kofi-arrow" aria-hidden="true">↗</span></a></div><div class="mode-grid"><button type="button" class="mode-card" id="choose-main"><span class="mode-symbol" aria-hidden="true">✦</span><h2>التحدّي الأساسي</h2><p>فئات متنوعة، ثلاثة مستويات من النقاط ومساعدات لكل فريق.</p><span class="mode-bottom"><span>${BANK_TOTAL.toLocaleString('en-US')} سؤال • ${CATEGORY_ORDER.length} فئة</span><strong>ابدأ اللعبة ←</strong></span></button><button type="button" class="mode-card letter-mode" id="choose-letters"><span class="mode-symbol" aria-hidden="true">أ ب</span><h2>تحدّي الحروف</h2><p>اختاروا حرفًا، أجيبوا عن سؤال يبدأ جوابه به، وامتلكوا الحروف حتى تصلوا بين طرفي لون فريقكم.</p><span class="mode-bottom"><span>${LETTER_TOTAL} سؤال • ${Object.keys(LETTER_DATA).length} حرفًا</span><strong>ابدأ اللعبة ←</strong></span></button><button type="button" class="mode-card acting-mode" id="choose-acting"><span class="mode-symbol" aria-hidden="true">🎭</span><h2>تحدّي التمثيل</h2><p>مثّلوا بالإشارة، واختاروا عدد الأسئلة والوقت المناسب لمستوى التحدّي.</p><span class="mode-bottom"><span>${actingGame.total()} سؤال • 3 مستويات نقاط</span><strong>ابدأ اللعبة ←</strong></span></button></div><section class="menu-help-guide" aria-labelledby="menu-help-heading"><div class="menu-help-heading"><h2 id="menu-help-heading">شرح المساعدات</h2><p>في التحدّي الأساسي وتحدّي التمثيل: اختاروا ثلاث مساعدات لكل فريق. لكل مساعدة استخدامان في التحدّي الأساسي، وفي التمثيل يمكن تحديد عدد الاستخدامات من 1 إلى 30.</p></div><div class="menu-help-grid"><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">≡</span><div><h3>خيارات</h3><p>تظهر أربعة خيارات للإجابة. في الأغاني قد تظهر أسماء الأغاني كتلميح، وتبقى التكملة شفهية.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">☎</span><div><h3>اتصال بصديق</h3><p>استعينوا بصديق للإجابة، ويُعاد ضبط المؤقّت على 30 ثانية.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">↻</span><div><h3>تغيير السؤال</h3><p>يستبدل السؤال بسؤال آخر من الفئة ومستوى النقاط نفسيهما.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">✌</span><div><h3>جاوب جوابين</h3><p>يسمح للفريق بتقديم إجابتين عن السؤال نفسه.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">🪤</span><div><h3>الفخ</h3><p>ينتقل السؤال إلى الفريق الخصم؛ إذا أجاب صحيحًا يكسب قيمته، وإذا أخطأ أو لم يجب تُخصم منه قيمة السؤال.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">🕳</span><div><h3>الحفرة</h3><p>إذا أجاب فريقك صحيحًا يكسب قيمة السؤال، ويُخصم المقدار نفسه من رصيد الخصم.</p></div></article><article class="menu-help-item"><span class="menu-help-icon" aria-hidden="true">🤫</span><div><h3>اسكت</h3><p>يُفعّلها الفريق في دور الخصم. تمنع عضوًا واحدًا من فريق الخصم من الإجابة حتى نهاية السؤال، من دون إدخال اسمه.</p></div></article></div></section>`;
  document.getElementById('choose-main').onclick=()=>openMode('main');
  document.getElementById('choose-letters').onclick=()=>openMode('letters');
  document.getElementById('choose-acting').onclick=()=>openMode('acting');
